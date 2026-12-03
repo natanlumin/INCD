@@ -16,7 +16,7 @@ ecosystems, derivative contamination at scale).
 
 | Criterion | Where in `scrum293.md` | State |
 |---|---|---|
-| Every threat crossed against every model type | Part 2, Table 2: T1 to T21 × the glossary's three rows; qualifiers in the last column | met, proposed |
+| Every threat crossed against every model type | Part 2, Table 2: T1 to T21 × the glossary's three rows (generative, classification, embedding), each covering every modality; a modality column says which modalities each cell covers | met, proposed |
 | Every threat crossed against every artefact format | Part 3, Table 3: T1 to T21 × four formats and the engine or container column | met, proposed |
 | Scored for applicability | Part 1: est, emg, ne, na, the first two the report's confidence labels | proposed for Dan |
 | Matrix complete with no unexplained blanks | every cell holds a value; Table 4 gives the basis of every row and the reason for every emg, ne and na; `check293.py` fails on a blank | met |
