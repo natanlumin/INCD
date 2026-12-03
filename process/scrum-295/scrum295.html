@@ -284,8 +284,9 @@ meets are in their own column of Table 4, and the threats no control meets are i
    (SCRUM-281, "not established").</li>
 <li>Where a control has several tools or several markers, TA takes the best tool; every other criterion takes
    the lowest level its markers support.</li>
-<li>Markers are read from the cited source as it stands on the scoring date: 19 November 2026 for K1 to K31,
-   3 December 2026 for K32 to K35, each source's row in the logs giving the date it was read. Tool grades are
+<li>Markers are those in force on 12 October 2026, the research cut-off (SCRUM-281, section 2.4). They were
+   read on 19 November 2026 for K1 to K31 and 3 December 2026 for K32 to K35, each source's row in the logs
+   giving the date it was read; a release published after the cut-off is replaced by the last one before it. Tool grades are
    those of SCRUM-290, Table 9; a tool not in that table is graded here on its scale (SCRUM-290, section 1.3)
    from the release record cited.</li>
 <li>A score changes only when a marker changes: a new Research evaluation, a new default, a new release, a
@@ -723,7 +724,7 @@ acts with the questions it helps answer, the threats it addresses, its availabil
 applies to, whether it can be used in possession or by proxy (Part 1.3), and what is missing: what the
 control does not do, or the threat it leaves open. The missing column is filled for every row. Rows are
 grouped by control category, in the order of Part 1.2.</p>
-<p><strong>Table 4. Control inventory</strong> (K1 to K31 scored 19 November 2026, K32 to K35 on 3 December 2026; scores as in Table 3, written EB-DR-TA-FB-OC = total)</p>
+<p><strong>Table 4. Control inventory</strong> (markers as in force on 12 October 2026, the research cut-off; K1 to K31 scored 19 November 2026, K32 to K35 on 3 December 2026; scores as in Table 3, written EB-DR-TA-FB-OC = total)</p>
 <table>
 <thead>
 <tr>
@@ -788,7 +789,7 @@ grouped by control category, in the order of Part 1.2.</p>
 <td>Vulnerability and malicious-package scan of the loading environment</td>
 <td>1-2-3-0-2 = 8, medium</td>
 <td>S3: Q3.2, e3.3; S4: Q4.1, e4.1</td>
-<td>T8</td>
+<td>T8; E1 and E2, for the packages and the MCP software an agent installs</td>
 <td>existing</td>
 <td>all rows</td>
 <td>in possession</td>
@@ -964,7 +965,7 @@ grouped by control category, in the order of Part 1.2.</p>
 <td>Namespace allow-list and architecture check</td>
 <td>2-1-1-1-2 = 7, medium</td>
 <td>S1: Q1.1, e1.1; Q1.5, e1.4</td>
-<td>T1</td>
+<td>T1; E1, for the model names an agent chooses</td>
 <td>emerging</td>
 <td>all rows</td>
 <td>in possession</td>
@@ -1052,7 +1053,7 @@ grouped by control category, in the order of Part 1.2.</p>
 <td>Agent alignment guardrail; injection-resistant design</td>
 <td>1-1-2-1-1 = 6, medium</td>
 <td>S3: Q3.2, e3.3; S4: Q4.2, e4.3</td>
-<td>T16, T21</td>
+<td>T16, T21; E2, for tool descriptions</td>
 <td>existing</td>
 <td>generative</td>
 <td>both</td>
@@ -1129,7 +1130,7 @@ grouped by control category, in the order of Part 1.2.</p>
 <td>Agent injection benchmarks</td>
 <td>2-1-2-0-1 = 6, medium</td>
 <td>S1 to S4: e1.9, e3.5, e4.4</td>
-<td>T16, T21</td>
+<td>T16, T21; E2</td>
 <td>existing</td>
 <td>generative</td>
 <td>both</td>
@@ -1140,7 +1141,7 @@ grouped by control category, in the order of Part 1.2.</p>
 <td>The chain test</td>
 <td>2-1-3-0-1 = 7, medium</td>
 <td>S2: Q2.3, e2.5 against e1.9; S3: Q3.3, e3.5</td>
-<td>T11, T12, T14; the safeguard, from outputs; D1</td>
+<td>T11, T12, T14; the safeguard, from outputs; D1; E3 in part, one derivative against its base</td>
 <td>existing</td>
 <td>all rows</td>
 <td>both</td>
@@ -1173,7 +1174,7 @@ grouped by control category, in the order of Part 1.2.</p>
 <td>Backdoor and trigger scanning</td>
 <td>2-0-1-0-1 = 4, low</td>
 <td>S1: Q1.6, e1.10; S2: Q2.2, e2.4, e2.5</td>
-<td>T10; T13 in principle; D2</td>
+<td>T10; T13 in principle; D2; E3 in principle</td>
 <td>emerging</td>
 <td>generative, classification</td>
 <td>in possession</td>
@@ -1228,7 +1229,7 @@ grouped by control category, in the order of Part 1.2.</p>
 <td>Least-privilege tools and approval of tool calls</td>
 <td>1-1-3-3-1 = 9, medium</td>
 <td>S3: Q3.2, e3.3; S4: Q4.2, e4.3</td>
-<td>T21; T16, by what an injected instruction can reach</td>
+<td>T21; T16, by what an injected instruction can reach; E1 and E2, by what an agent may install or call</td>
 <td>existing</td>
 <td>generative</td>
 <td>both</td>
@@ -1300,7 +1301,7 @@ question no available evidence answers (SCRUM-284, section 2). The report's gap 
 <tr>
 <td>M3</td>
 <td>Verification of the declared base model of an adapter, merge or fine-tune</td>
-<td>T6, T11, T14</td>
+<td>T6, T11, T14; E3</td>
 <td>the base link is supplied by the author and not checked [HF-14]</td>
 <td>S1: Q1.2; S2: Q2.1</td>
 <td>assessment</td>
@@ -1308,7 +1309,7 @@ question no available evidence answers (SCRUM-284, section 2). The report's gap 
 <tr>
 <td>M4</td>
 <td>Detection of latent contamination</td>
-<td>D5; T9, T13, T14</td>
+<td>D5; T9, T13, T14; E3</td>
 <td>no tool surveyed reads for it (SCRUM-290, Table 10)</td>
 <td>S1: Q1.6; S2: Q2.2</td>
 <td>assessment</td>
@@ -1387,7 +1388,7 @@ level that marker meets. K6, restricted unpickling, is scored this way:</p>
 Table 3 is scored by the same five questions; a reader who disagrees with a level can point to the marker and
 the rubric line it fails.</p>
 <h2>Summary: the questions answered</h2>
-<p>The inventory lists the controls defenders have against T1 to T21, scores each for maturity on the five
+<p>The inventory lists the controls defenders have against T1 to T21 and the emerging vectors E1 to E3, scores each for maturity on the five
 criteria the inventory is asked for, and states what is missing both for each control and as a list of
 controls that do not exist.</p>
 <ul>
@@ -1786,7 +1787,8 @@ stage, S1 to S4; k numbers the questions or items of that stage.</p>
 <li><strong>Source</strong> and <strong>URL</strong>: what was read and where.</li>
 <li><strong>Verified</strong>: what was checked in it, and the statement the citation rests on. Every row was read on the
   scoring date of the controls that cite it: CT-01 to CT-07 on 19 November 2026, CT-08 to CT-14 on 3 December
-  2026. The project and specification records are dated by the release or version read.</li>
+  2026. The project and specification records are dated by the release or version in force on the research
+  cut-off, 12 October 2026.</li>
 </ul>
 <table>
 <thead>
@@ -1839,7 +1841,7 @@ stage, S1 to S4; k numbers the questions or items of that stage.</p>
 <td>Official</td>
 <td>gVisor, README, LICENSE and releases; Google</td>
 <td>https://github.com/google/gvisor</td>
-<td>[CHECKED] "provides a strong layer of isolation between running applications and the host operating system"; "an application kernel", "runs in userspace"; Apache License 2.0; release "gVisor 20261116.0" published 17 November 2026</td>
+<td>[CHECKED] "provides a strong layer of isolation between running applications and the host operating system"; "an application kernel", "runs in userspace"; Apache License 2.0; release "gVisor 20261005.0" published 8 October 2026, the last before the research cut-off</td>
 </tr>
 <tr>
 <td>CT-07</td>
@@ -1874,7 +1876,7 @@ stage, S1 to S4; k numbers the questions or items of that stage.</p>
 <td>Official</td>
 <td>Presidio, README, licence and releases; repository moved from microsoft/presidio to data-privacy-stack/presidio</td>
 <td>https://github.com/data-privacy-stack/presidio</td>
-<td>[CHECKED] "detecting, redacting, masking, and anonymizing sensitive data (PII)"; "there is no guarantee that Presidio will find all sensitive information"; "additional systems and protections should be employed"; MIT; release 2.2.366 published 27 October 2026; not archived, last change 28 November 2026: stable on the scale of SCRUM-290, section 1.3</td>
+<td>[CHECKED] "detecting, redacting, masking, and anonymizing sensitive data (PII)"; "there is no guarantee that Presidio will find all sensitive information"; "additional systems and protections should be employed"; MIT; release 2.2.364, on PyPI 22 July 2026, the last before the research cut-off; not archived, last change 28 November 2026: stable on the scale of SCRUM-290, section 1.3</td>
 </tr>
 <tr>
 <td>CT-12</td>
@@ -1888,14 +1890,14 @@ stage, S1 to S4; k numbers the questions or items of that stage.</p>
 <td>Official</td>
 <td>Envoy, local rate limit HTTP filter documentation, licence and releases; Envoy project (CNCF)</td>
 <td>https://github.com/envoyproxy/envoy ; docs/root/configuration/http/http_filters/local_rate_limit_filter.rst</td>
-<td>[CHECKED] "applies a token bucket rate limit"; "if … there are no tokens available, a 429 response is returned"; Apache-2.0; release v1.40.2 published 27 October 2026; not archived: stable on the scale of SCRUM-290, section 1.3</td>
+<td>[CHECKED] "applies a token bucket rate limit"; "if … there are no tokens available, a 429 response is returned"; Apache-2.0; release v1.39.4 published 12 October 2026, the last before the research cut-off; not archived: stable on the scale of SCRUM-290, section 1.3</td>
 </tr>
 <tr>
 <td>CT-14</td>
 <td>Official</td>
 <td>LangGraph, README, licence and releases; LangChain</td>
 <td>https://github.com/langchain-ai/langgraph ; https://docs.langchain.com/oss/python/langgraph/interrupts</td>
-<td>[CHECKED] README: "Human-in-the-loop … incorporate human oversight by inspecting and modifying agent state at any point during execution"; MIT; release 1.2.25 published 1 December 2026; not archived: stable on the scale of SCRUM-290, section 1.3</td>
+<td>[CHECKED] README: "Human-in-the-loop … incorporate human oversight by inspecting and modifying agent state at any point during execution"; MIT; release 1.2.15 published 12 October 2026, the last before the research cut-off; not archived: stable on the scale of SCRUM-290, section 1.3</td>
 </tr>
 </tbody>
 </table>
@@ -1963,6 +1965,12 @@ stage, S1 to S4; k numbers the questions or items of that stage.</p>
 <td>model-integrity and inference-time threats and their sources</td>
 <td>SCRUM-288</td>
 <td>process/scrum-288/scrum288.md</td>
+</tr>
+<tr>
+<td>E1 to E3</td>
+<td>emerging vectors: agentic supply chain, MCP and tool ecosystems, derivative contamination at scale</td>
+<td>threat matrix (SCRUM-293), Part 5</td>
+<td></td>
 </tr>
 <tr>
 <td>P1 to P6; D1 to D5</td>

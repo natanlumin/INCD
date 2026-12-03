@@ -18,7 +18,7 @@ operational fit. Desk-based, no hands-on evaluation at this stage.
 | Survey across the five named categories | Part 2 opens with a bridge to the earlier documents; 2.1 in three groups by the object read (file, shipped code, packages and container, after SCRUM-284 section M "scanners (file, format, code)"); 2.1 to 2.5 in the Jira's order; 2.6 white-box analysis as a sixth category (Decision 3) | met (5 of 5, plus 1) |
 | Compared on coverage, lifecycle stage, maturity, licensing, operational fit | 1.3 defines each comparison dimension and its scale (maturity: stable, pre-release, research code, dormant, retired); Tables 3 to 8 per category; Table 9 has one column per comparison dimension | met (5 of 5) |
 | Desk-based, no hands-on evaluation | 1.4; every tool fact cited to its documentation, TL-01 to TL-48; performance only from papers (SC-18, TH-12, TH-14, TH-50, TH-53) | met |
-| Comparison table with a stated evaluation date and version | Part 3, Table 9: 36 rows; evaluation date 18 November 2026 in the caption; version per row; version and licence per source-log row | met |
+| Comparison table with a stated evaluation date and version | Part 3, Table 9: 36 rows; evaluation date 12 October 2026, the research cut-off, in the caption; version per row; version and licence per source-log row | met |
 | Any tool proposed for the ADV-4 (SCRUM-305) demonstration set is justified from this table | Part 5, Table 11: eleven proposals on four stated conditions, each from its Table 9 row with its threats; every tool not proposed listed with the condition it fails | met |
 | Blocked by ASM-1 | SCRUM-284 drafted; stage-tables.md section M, "Tooling kind to stage", gives the placement rule used here | met |
 | Dan reviews (0.25d) | subtask 5 | pending |
@@ -67,9 +67,12 @@ Table 10; every Qn.k and en.k used is in the annex, Table 12; no em or en dashes
 
 ## Decisions
 
-1. **Evaluation date** is the day versions and licences were read from the tools' release records:
-   18 November 2026. This is later than the research cut-off (12 October 2026); the cut-off governs the
-   literature, the evaluation date governs the versions. Settled: the DoD asks only that the evaluation date be stated.
+1. **Evaluation date** is the research cut-off, 12 October 2026 (style guide §2.4): versions, licences and
+   statuses are those in force on that date. They were first read on 18 November 2026 and restated on
+   3 December 2026 from each tool's release history (PyPI, npm, GitHub releases): the versions in fifteen rows moved back
+   to the last release on or before the cut-off; no licence changed after it; every status classifier held;
+   Counterfit, archived on 26 October, is dormant rather than retired on the evaluation date and stays not
+   proposed. No proposal in Table 11 changed.
 2. **Scope: tools with a public version and licence.** Commercial services publish neither a version nor
    their method; they are named only where the platform documents them (Hub scanners C6, C7) and are not
    rows of the table, because a row without a version would fail the criterion.

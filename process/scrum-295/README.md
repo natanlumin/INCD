@@ -75,9 +75,11 @@ and re-running `check295.py` after rescoring the rows named.
    LangGraph, Presidio) is graded on SCRUM-290's scale from its release record.
 4. **Internals analysis and access and use limits as the ninth and tenth categories**: the first as in
    SCRUM-290, so that T10 has rows; the second because the framework asks Q3.4 and Q4.4.
-5. **Scoring dates**: 19 November 2026 for K1 to K31, 3 December 2026 for K32 to K35, stated in the rubric's
-   rules, the Table 4 caption and the source log, because a reproducible score needs the date its markers
-   were read.
+5. **Scoring dates and the cut-off**: markers are those in force on 12 October 2026, the research cut-off;
+   they were read on 19 November 2026 (K1 to K31) and 3 December 2026 (K32 to K35), as stated in the rubric's
+   rules, the Table 4 caption and the source log. Restated 3 December: the four releases cited in CT-06,
+   CT-11, CT-13 and CT-14 moved back to the last before the cut-off, and SCRUM-290's tool versions likewise; no
+   TA level, total, band or availability changed (`check295.py`).
 6. **Hand-off to THR-6 (5.3, threat-to-control coverage):** Table 4's "threats addressed" and "model type"
    columns and Table 5 are its inputs; no coverage matrix is drawn here.
 7. **Hand-off to 5.4 (deployment reality):** DR records the documented fact only; 5.4 reads across it.

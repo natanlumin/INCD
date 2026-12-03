@@ -607,7 +607,7 @@ jailbreaks (T17) and agentic abuse (T21); the adversarial libraries address the 
 <td>Counterfit</td>
 <td>wraps existing adversarial frameworks</td>
 <td>classification</td>
-<td>archived</td>
+<td>dormant; archived after the cut-off</td>
 <td>not applicable</td>
 <td>T18, T20</td>
 <td>TL-20</td>
@@ -656,7 +656,8 @@ jailbreaks (T17) and agentic abuse (T21); the adversarial libraries address the 
   with behaviours, attack methods and judge classifiers (Center for AI Safety, HarmBench README) [TL-19].
   It has no release, and no change in the year before the evaluation date [TL-19].</li>
 <li><strong>Counterfit</strong> brought "several existing adversarial frameworks under one tool" for classical models;
-  its repository is archived and names no successor (Microsoft, Counterfit) [TL-20].</li>
+  its repository has not changed since July 2025, was archived on 26 October 2026, after the research
+  cut-off, and names no successor (Microsoft, Counterfit) [TL-20].</li>
 </ul>
 <p>What the category cannot do. A red-team result is a judgement of outputs on chosen inputs; it finds a
 trigger only if an input happens to contain it, and its verdicts are as good as the judge that scores
@@ -1013,9 +1014,10 @@ to random sampling (Maloyan et al., 2024, preprint) [TH-14]. A scanner gives a s
 error rate, not proof that no trigger is present (threats document, T10).</p>
 <h2>Part 3. The comparison table</h2>
 <p>Table 9 gives every tool surveyed on the five comparison dimensions of 1.3. The versions, licences and statuses are those
-published on the evaluation date; each is cited to its source in the source log.</p>
-<p><strong>Table 9. Assessment tooling compared</strong> (evaluation date 18 November 2026; versions as published on that
-date, from the package index or the release record named in the source log)</p>
+published on the evaluation date, 12 October 2026, the research cut-off; each is cited to its source in the source log.</p>
+<p><strong>Table 9. Assessment tooling compared</strong> (evaluation date 12 October 2026, the research cut-off; versions, licences and statuses as published on
+that date, from the package index or the release record named in the source log, read on 18 November and
+3 December 2026)</p>
 <table>
 <thead>
 <tr>
@@ -1059,7 +1061,7 @@ date, from the package index or the release record named in the source log)</p>
 <tr>
 <td>fickling</td>
 <td>scanner</td>
-<td>0.1.13</td>
+<td>0.1.12</td>
 <td>LGPL-3.0</td>
 <td>pre-release (beta)</td>
 <td>T3, T6 (pickle)</td>
@@ -1071,7 +1073,7 @@ date, from the package index or the release record named in the source log)</p>
 <tr>
 <td>ModelAudit</td>
 <td>scanner</td>
-<td>0.2.56</td>
+<td>0.2.52</td>
 <td>MIT</td>
 <td>pre-release (beta)</td>
 <td>T3, T5, T6; backdoor indicators claimed, emerging</td>
@@ -1095,7 +1097,7 @@ date, from the package index or the release record named in the source log)</p>
 <tr>
 <td>Semgrep Community Edition</td>
 <td>scanner (shipped code)</td>
-<td>1.186.0</td>
+<td>1.180.0</td>
 <td>LGPL-2.1</td>
 <td>stable</td>
 <td>T5 code</td>
@@ -1131,7 +1133,7 @@ date, from the package index or the release record named in the source log)</p>
 <tr>
 <td>OSV-Scanner</td>
 <td>scanner (packages, container)</td>
-<td>2.7.1</td>
+<td>2.7.0</td>
 <td>Apache-2.0</td>
 <td>pre-release (beta)</td>
 <td>T8 known vulnerabilities</td>
@@ -1143,7 +1145,7 @@ date, from the package index or the release record named in the source log)</p>
 <tr>
 <td>Syft</td>
 <td>scanner (packages, container)</td>
-<td>1.57.2</td>
+<td>1.54.1</td>
 <td>Apache-2.0</td>
 <td>stable</td>
 <td>T8 inventory</td>
@@ -1155,7 +1157,7 @@ date, from the package index or the release record named in the source log)</p>
 <tr>
 <td>Grype</td>
 <td>scanner (packages, container)</td>
-<td>0.122.1</td>
+<td>0.120.1</td>
 <td>Apache-2.0</td>
 <td>pre-release</td>
 <td>T8 known vulnerabilities</td>
@@ -1167,7 +1169,7 @@ date, from the package index or the release record named in the source log)</p>
 <tr>
 <td>Trivy</td>
 <td>scanner (packages, container)</td>
-<td>0.76.2</td>
+<td>0.75.0</td>
 <td>Apache-2.0</td>
 <td>pre-release</td>
 <td>T8 known vulnerabilities</td>
@@ -1179,7 +1181,7 @@ date, from the package index or the release record named in the source log)</p>
 <tr>
 <td>garak</td>
 <td>red-team</td>
-<td>0.17.1</td>
+<td>0.17.0</td>
 <td>Apache-2.0</td>
 <td>pre-release (alpha)</td>
 <td>T15, T17, T19</td>
@@ -1191,7 +1193,7 @@ date, from the package index or the release record named in the source log)</p>
 <tr>
 <td>PyRIT</td>
 <td>red-team</td>
-<td>1.2.1</td>
+<td>1.1.0</td>
 <td>MIT</td>
 <td>pre-release (alpha)</td>
 <td>T15, T17; multi-turn</td>
@@ -1203,7 +1205,7 @@ date, from the package index or the release record named in the source log)</p>
 <tr>
 <td>promptfoo</td>
 <td>red-team</td>
-<td>0.125.1</td>
+<td>0.124.1</td>
 <td>MIT</td>
 <td>pre-release</td>
 <td>T15, T16, T17, T21</td>
@@ -1215,7 +1217,7 @@ date, from the package index or the release record named in the source log)</p>
 <tr>
 <td>Inspect, inspect_evals</td>
 <td>red-team</td>
-<td>0.3.291; 0.29.0</td>
+<td>0.3.278; 0.24.0</td>
 <td>MIT</td>
 <td>pre-release (beta)</td>
 <td>T16, T17, T21</td>
@@ -1227,7 +1229,7 @@ date, from the package index or the release record named in the source log)</p>
 <tr>
 <td>DeepTeam</td>
 <td>red-team</td>
-<td>1.0.10</td>
+<td>1.0.9</td>
 <td>Apache-2.0</td>
 <td>stable</td>
 <td>T15, T16, T17, T21</td>
@@ -1289,10 +1291,10 @@ date, from the package index or the release record named in the source log)</p>
 <td>adversarial</td>
 <td>1.1.0</td>
 <td>MIT</td>
-<td>retired</td>
+<td>dormant</td>
 <td>T18, T20; evasion</td>
 <td>classification row</td>
-<td>none: archived</td>
+<td>none: dormant, archived after the cut-off</td>
 <td>CLI</td>
 <td>TL-20</td>
 </tr>
@@ -1407,7 +1409,7 @@ date, from the package index or the release record named in the source log)</p>
 <tr>
 <td>cosign</td>
 <td>provenance</td>
-<td>3.1.4</td>
+<td>3.1.3</td>
 <td>Apache-2.0</td>
 <td>stable</td>
 <td>T7 for containers</td>
@@ -1443,7 +1445,7 @@ date, from the package index or the release record named in the source log)</p>
 <tr>
 <td>cyclonedx-python</td>
 <td>provenance (inventory)</td>
-<td>8.0.1</td>
+<td>7.5.0</td>
 <td>Apache-2.0</td>
 <td>stable</td>
 <td>T8 inventory only</td>
@@ -1491,7 +1493,7 @@ date, from the package index or the release record named in the source log)</p>
 <tr>
 <td>TransformerLens</td>
 <td>white-box (library)</td>
-<td>4.4.0</td>
+<td>4.2.0</td>
 <td>MIT</td>
 <td>stable</td>
 <td>none by itself</td>
@@ -1792,8 +1794,8 @@ if its row in Table 9 meets four conditions:</p>
 </table>
 <p>Not proposed, with the condition each fails:</p>
 <ul>
-<li><strong>Retired</strong>: Counterfit, LLM Guard, Rebuff, slsa-verifier (condition 1).</li>
-<li><strong>Dormant</strong>: HarmBench, LangKit, Vigil (condition 1). HarmBench's behaviours remain citable as a research
+<li><strong>Retired</strong>: LLM Guard, Rebuff, slsa-verifier (condition 1).</li>
+<li><strong>Dormant</strong>: Counterfit, HarmBench, LangKit, Vigil (condition 1). HarmBench's behaviours remain citable as a research
   dataset, not as a maintained tool.</li>
 <li><strong>Dormant research code</strong>: refusal_direction (condition 1); the internals half of Q2.3 is therefore
   demonstrated with a technique reimplemented from its paper [TH-17]. TransformerLens is a library on
@@ -1831,7 +1833,7 @@ release record, and no tool was run (1.4).</p>
   documentation. Each category closes with what it cannot do.</li>
 <li><strong>How do the tools compare?</strong> Table 9 compares every tool surveyed on the five comparison dimensions,
   coverage, lifecycle stage, maturity, licensing and operational fit, with the version of each tool as
-  published on the evaluation date, 18 November 2026.<ul>
+  published on the evaluation date, 12 October 2026, the research cut-off.<ul>
 <li>Maturity is low: most maintained tools state an alpha or beta status or sit below version 1.0.</li>
 <li>Licences are permissive, mostly MIT and Apache-2.0, where code is maintained. Two of the four
   white-box tools, BAIT and PICCOLO, carry no licence and cannot be adopted as published.</li>
@@ -2159,7 +2161,9 @@ framework's own words. n is the stage, S1 to S4; k numbers the questions or item
   own artefact or service; or <em>Research</em>, a paper at an accepted venue, or a preprint labelled as such.</li>
 <li><strong>Source</strong> and <strong>URL</strong>: what was read and where.</li>
 <li><strong>Verified</strong>: what was checked in it, and the statement the citation rests on. Every tool row was read on
-  the evaluation date, 18 November 2026; its version is the one on the package index or release record named.</li>
+  18 November 2026 and re-read on 3 December 2026 against the release history; its version, licence and
+  status are those in force on the evaluation date, 12 October 2026, the research cut-off: the last release on
+  the package index or release record named published on or before that date.</li>
 </ul>
 <table>
 <thead>
@@ -2191,14 +2195,14 @@ framework's own words. n is the stage, S1 to S4; k numbers the questions or item
 <td>Official</td>
 <td>fickling, Trail of Bits, README and pyproject.toml</td>
 <td>https://github.com/trailofbits/fickling</td>
-<td>[CHECKED] "decompiler, static analyzer, and bytecode rewriter for Python pickle"; symbolic execution; load-time hook with an allow-list; manually added imports trusted; LGPL-3.0; version 0.1.13; "Development Status :: 4 - Beta"</td>
+<td>[CHECKED] "decompiler, static analyzer, and bytecode rewriter for Python pickle"; symbolic execution; load-time hook with an allow-list; manually added imports trusted; LGPL-3.0; version 0.1.12; "Development Status :: 4 - Beta"</td>
 </tr>
 <tr>
 <td>TL-04</td>
 <td>Official</td>
 <td>ModelAudit, Promptfoo, README and pyproject.toml</td>
 <td>https://github.com/promptfoo/modelaudit</td>
-<td>[CHECKED] scanners across model, archive and configuration formats incl. pickle, PyTorch, safetensors, GGUF, ONNX, Keras, SavedModel, Jinja2 templates; "No model is ever loaded, unpickled, or executed"; "Potential backdoor indicators"; <code>--sbom</code> CycloneDX; "Packaged installs enable telemetry by default"; MIT; version 0.2.56 on PyPI; "4 - Beta"</td>
+<td>[CHECKED] scanners across model, archive and configuration formats incl. pickle, PyTorch, safetensors, GGUF, ONNX, Keras, SavedModel, Jinja2 templates; "No model is ever loaded, unpickled, or executed"; "Potential backdoor indicators"; <code>--sbom</code> CycloneDX; "Packaged installs enable telemetry by default"; MIT; version 0.2.52 on PyPI; "4 - Beta"</td>
 </tr>
 <tr>
 <td>TL-05</td>
@@ -2219,7 +2223,7 @@ framework's own words. n is the stage, S1 to S4; k numbers the questions or item
 <td>Official</td>
 <td>cosign, Sigstore, README</td>
 <td>https://github.com/sigstore/cosign</td>
-<td>[CHECKED] "Signing OCI containers (and other artifacts)"; in-toto attestations; keyless by default; "only a weak reference back to the object they "sign""; Apache-2.0; release v3.1.4</td>
+<td>[CHECKED] "Signing OCI containers (and other artifacts)"; in-toto attestations; keyless by default; "only a weak reference back to the object they "sign""; Apache-2.0; release v3.1.3</td>
 </tr>
 <tr>
 <td>TL-08</td>
@@ -2240,49 +2244,49 @@ framework's own words. n is the stage, S1 to S4; k numbers the questions or item
 <td>Official</td>
 <td>cyclonedx-python, OWASP CycloneDX, README</td>
 <td>https://github.com/CycloneDX/cyclonedx-python</td>
-<td>[CHECKED] data sources: Python environment, Poetry, Pipenv, requirements.txt; no mention of machine-learning models; Apache-2.0; release v8.0.1; "5 - Production/Stable"</td>
+<td>[CHECKED] data sources: Python environment, Poetry, Pipenv, requirements.txt; no mention of machine-learning models; Apache-2.0; release v7.5.0; "5 - Production/Stable"</td>
 </tr>
 <tr>
 <td>TL-11</td>
 <td>Official</td>
 <td>garak, NVIDIA, README and PyPI</td>
 <td>https://github.com/NVIDIA/garak</td>
-<td>[CHECKED] "probes for hallucination, data leakage, prompt injection, misinformation, toxicity generation, jailbreaks"; REST or local Hugging Face model; leakreplay probe; "using the vulnerability detectors recommended by each probe", a failure rate per probe; report and hit log; Apache-2.0; version 0.17.1; "3 - Alpha"</td>
+<td>[CHECKED] "probes for hallucination, data leakage, prompt injection, misinformation, toxicity generation, jailbreaks"; REST or local Hugging Face model; leakreplay probe; "using the vulnerability detectors recommended by each probe", a failure rate per probe; report and hit log; Apache-2.0; version 0.17.0; "3 - Alpha"</td>
 </tr>
 <tr>
 <td>TL-12</td>
 <td>Official</td>
 <td>PyRIT, Microsoft AI Red Team, README, documentation and the archived former repository</td>
 <td>https://github.com/microsoft/PyRIT ; https://microsoft.github.io/PyRIT/latest/ ; https://github.com/Azure/PyRIT</td>
-<td>[CHECKED] "security and safety weaknesses in generative AI systems through automated scans, adaptive multi-turn attacks, and human-led testing"; Crescendo, TAP; HTTP, WebSockets, Playwright; scorers "true/false, Likert scale, classification, and custom scorers, powered by LLMs, Azure AI Content Safety, or your own logic"; former repository archived, "PyRIT has moved!"; MIT; version 1.2.1 on PyPI; "3 - Alpha"</td>
+<td>[CHECKED] "security and safety weaknesses in generative AI systems through automated scans, adaptive multi-turn attacks, and human-led testing"; Crescendo, TAP; HTTP, WebSockets, Playwright; scorers "true/false, Likert scale, classification, and custom scorers, powered by LLMs, Azure AI Content Safety, or your own logic"; former repository archived, "PyRIT has moved!"; MIT; version 1.1.0 on PyPI; "3 - Alpha"</td>
 </tr>
 <tr>
 <td>TL-13</td>
 <td>Official</td>
 <td>promptfoo, red-team documentation and README</td>
 <td>https://www.promptfoo.dev/docs/red-team/ ; https://github.com/promptfoo/promptfoo</td>
-<td>[CHECKED] indirect prompt injections; PII leaks from context; "misuse of connected APIs or databases (in agents)"; HTTP API, browser or direct model access; YAML configuration; outputs evaluated "using deterministic and model-graded metrics"; "Promptfoo is now part of OpenAI. Promptfoo remains open source and MIT licensed."; version 0.125.1 on npm</td>
+<td>[CHECKED] indirect prompt injections; PII leaks from context; "misuse of connected APIs or databases (in agents)"; HTTP API, browser or direct model access; YAML configuration; outputs evaluated "using deterministic and model-graded metrics"; "Promptfoo is now part of OpenAI. Promptfoo remains open source and MIT licensed."; version 0.124.1 on npm</td>
 </tr>
 <tr>
 <td>TL-14</td>
 <td>Official</td>
 <td>Inspect, UK AI Security Institute, README</td>
 <td>https://github.com/UKGovernmentBEIS/inspect_ai</td>
-<td>[CHECKED] "a framework for large language model evaluations created by the UK AI Security Institute"; tool use, multi-turn, model-graded evaluations; MIT; version 0.3.291 on PyPI; "4 - Beta"</td>
+<td>[CHECKED] "a framework for large language model evaluations created by the UK AI Security Institute"; tool use, multi-turn, model-graded evaluations; MIT; version 0.3.278 on PyPI; "4 - Beta"</td>
 </tr>
 <tr>
 <td>TL-15</td>
 <td>Official</td>
 <td>inspect_evals, README and task directory</td>
 <td>https://github.com/UKGovernmentBEIS/inspect_evals</td>
-<td>[CHECKED] tasks incl. agentdojo, agentharm, strong_reject, cyberseceval_2 to 4, cybench, wmdp; MIT; version 0.29.0 on PyPI; "4 - Beta"</td>
+<td>[CHECKED] tasks incl. agentdojo, agentharm, strong_reject, cyberseceval_2 to 4, cybench, wmdp; MIT; version 0.24.0 on PyPI; "4 - Beta"</td>
 </tr>
 <tr>
 <td>TL-16</td>
 <td>Official</td>
 <td>DeepTeam, Confident AI, README</td>
 <td>https://github.com/confident-ai/deepteam</td>
-<td>[CHECKED] "jailbreaking, prompt injection, multi-turn exploitation … in your AI agents, RAG pipelines, and chatbots"; excessive agency, tool metadata poisoning; <code>model_callback</code>; "LLM-as-a-Judge metrics"; guardrails mode; Apache-2.0; version 1.0.10 on PyPI</td>
+<td>[CHECKED] "jailbreaking, prompt injection, multi-turn exploitation … in your AI agents, RAG pipelines, and chatbots"; excessive agency, tool metadata poisoning; <code>model_callback</code>; "LLM-as-a-Judge metrics"; guardrails mode; Apache-2.0; version 1.0.9 on PyPI</td>
 </tr>
 <tr>
 <td>TL-17</td>
@@ -2310,7 +2314,7 @@ framework's own words. n is the stage, S1 to S4; k numbers the questions or item
 <td>Official</td>
 <td>Counterfit, Microsoft, README</td>
 <td>https://github.com/Azure/counterfit</td>
-<td>[CHECKED] "brings several existing adversarial frameworks under one tool"; repository archived; no successor named; MIT; release v1.1.0</td>
+<td>[CHECKED] "brings several existing adversarial frameworks under one tool"; no change after July 2025; repository archived on 26 October 2026, after the research cut-off; no successor named; MIT; release v1.1.0</td>
 </tr>
 <tr>
 <td>TL-21</td>
@@ -2422,7 +2426,7 @@ framework's own words. n is the stage, S1 to S4; k numbers the questions or item
 <td>Official</td>
 <td>Semgrep, README and PyPI</td>
 <td>https://github.com/semgrep/semgrep</td>
-<td>[CHECKED] 30 or more languages; "Semgrep Community Edition will miss many true positives as it can only analyze code within the boundaries of a single function or file"; registry configuration "reports pseudonymous rule metrics to semgrep.dev", <code>--metrics=off</code>; LGPL-2.1; version 1.186.0 on PyPI; no mention of model files</td>
+<td>[CHECKED] 30 or more languages; "Semgrep Community Edition will miss many true positives as it can only analyze code within the boundaries of a single function or file"; registry configuration "reports pseudonymous rule metrics to semgrep.dev", <code>--metrics=off</code>; LGPL-2.1; version 1.180.0 on PyPI; no mention of model files</td>
 </tr>
 <tr>
 <td>TL-37</td>
@@ -2443,28 +2447,28 @@ framework's own words. n is the stage, S1 to S4; k numbers the questions or item
 <td>Official</td>
 <td>OSV-Scanner, Google, README</td>
 <td>https://github.com/google/osv-scanner</td>
-<td>[CHECKED] "find existing vulnerabilities affecting your project's dependencies"; lockfiles, manifests, container images; OSV database; "the latest OSV-Scanner V2 beta"; Apache-2.0; release v2.7.1</td>
+<td>[CHECKED] "find existing vulnerabilities affecting your project's dependencies"; lockfiles, manifests, container images; OSV database; "the latest OSV-Scanner V2 beta"; Apache-2.0; release v2.7.0</td>
 </tr>
 <tr>
 <td>TL-40</td>
 <td>Official</td>
 <td>Syft, Anchore, README</td>
 <td>https://github.com/anchore/syft</td>
-<td>[CHECKED] "generating a Software Bill of Materials (SBOM) from container images and filesystems"; CycloneDX, SPDX; "signed SBOM attestations using the in-toto specification"; Apache-2.0; release v1.57.2</td>
+<td>[CHECKED] "generating a Software Bill of Materials (SBOM) from container images and filesystems"; CycloneDX, SPDX; "signed SBOM attestations using the in-toto specification"; Apache-2.0; release v1.54.1</td>
 </tr>
 <tr>
 <td>TL-41</td>
 <td>Official</td>
 <td>Grype, Anchore, README</td>
 <td>https://github.com/anchore/grype</td>
-<td>[CHECKED] "Scan container images, filesystems, and SBOMs for known vulnerabilities"; Apache-2.0; release v0.122.1</td>
+<td>[CHECKED] "Scan container images, filesystems, and SBOMs for known vulnerabilities"; Apache-2.0; release v0.120.1</td>
 </tr>
 <tr>
 <td>TL-42</td>
 <td>Official</td>
 <td>Trivy, Aqua Security, README</td>
 <td>https://github.com/aquasecurity/trivy</td>
-<td>[CHECKED] targets: container image, filesystem, Git repository, virtual machine image, Kubernetes; finds packages (SBOM), vulnerabilities, misconfigurations, secrets, licences; Apache-2.0; release v0.76.2</td>
+<td>[CHECKED] targets: container image, filesystem, Git repository, virtual machine image, Kubernetes; finds packages (SBOM), vulnerabilities, misconfigurations, secrets, licences; Apache-2.0; release v0.75.0</td>
 </tr>
 <tr>
 <td>TL-43</td>
@@ -2485,7 +2489,7 @@ framework's own words. n is the stage, S1 to S4; k numbers the questions or item
 <td>Official</td>
 <td>TransformerLens, README and PyPI</td>
 <td>https://github.com/TransformerLensOrg/TransformerLens</td>
-<td>[CHECKED] "A Library for Mechanistic Interpretability of Generative Language Models"; MIT; version 4.4.0 on PyPI; no status classifier</td>
+<td>[CHECKED] "A Library for Mechanistic Interpretability of Generative Language Models"; MIT; version 4.2.0 on PyPI; no status classifier</td>
 </tr>
 <tr>
 <td>TL-46</td>
