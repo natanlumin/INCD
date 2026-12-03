@@ -27,7 +27,7 @@ each cell, and separates three emerging vectors from the established threats, ea
 | Question | What the document gives | Where |
 |---|---|---|
 | How is applicability scored? | four values tied to the confidence labels, and the rule for each | Part 1 |
-| Which threats reach which model types? | threat × model type, with the qualifier or file kind where the threat hinges on one | Part 2, Table 2 |
+| Which threats reach which model types? | threat × model type, with the modalities each cell covers and the file kind where the threat hinges on one | Part 2, Table 2 |
 | Which threats travel with which formats? | threat × artefact format, including engines and containers received instead of a file | Part 3, Table 3 |
 | Why does each cell hold its value? | the basis of every row, from the threat's own entry | Part 4, Table 4 |
 | What is emerging? | agentic supply chain, MCP and tool ecosystems, derivative contamination at scale, each labelled and placed in the matrix | Part 5, Tables 5 and 6 |
@@ -43,15 +43,15 @@ names and short labels as defined there (`governing/ids.md`), and the emerging v
 - *Model type*, by output: generative, classification, embedding, the glossary's three rows. **Every row
   covers every modality**: generative is any model that writes text, images, audio or video, from text, image
   or audio input; classification is any classifier of text, images, audio or video; embedding is any encoder
-  of text, images or several modalities together. Modality qualifies a row and is not a column (glossary,
-  section 1.2), and Table 2's last column names a modality only where it changes the value. For T1 to T14
+  of text, images or several modalities together. Modality qualifies a row (glossary, section 1.2): Table 2's
+  modality column says, for every threat, which modalities its cells cover and where a modality is emg or na. For T1 to T14
   and T18, which act on the file, the repository, the loader, the endpoint or through training, modality
   never changes it. For the use-time threats, T15 to T17 and T19 to T21, whose evidence is mostly on text,
-  the other modalities of the generative row are emg unless Table 4 or the last column records a case.
+  a modality without a recorded case is emg.
 - *Artefact format*: pickle checkpoint, safetensors, GGUF, ONNX, and a fifth column for a compiled engine or
   container image received in place of a weight file.
 - *File kind* (adapter, quantised model, merged model) is the glossary's qualifier, not a type. It is named
-  in Table 2's last column, beside the qualifiers, wherever a threat hinges on it.
+  in Table 2's last column wherever a threat hinges on it.
 
 **Cells** take one of four values. The first two reuse the confidence labels of SCRUM-281, section 2.3:
 
@@ -71,29 +71,29 @@ theoretical) in its own entry.
 
 **Table 2. Threat × model type** (each row covers every modality, text, image, audio and video; est = applies, established; emg = applies, emerging; ne = not established, open, not safe; na = not applicable; rules in Part 1; basis per row in Table 4)
 
-| Threat | Generative | Classification | Embedding | Qualifier or file kind where it hinges |
-|---|---|---|---|---|
-| T1 name confusion | est | est | est | any |
-| T2 account takeover | est | est | est | any |
-| T3 malicious serialisation | est | est | est | adapter saved as pickle |
-| T4 parser exploits | est | est | est | quantised (GGUF); the format decides, Table 3 |
-| T5 code and templates | est | est | est | any; chat templates on instruct and chat models |
-| T6 malicious adapters | est | est | est | adapter |
-| T7 revision drift | est | est | est | any |
-| T8 software run during loading | est | est | est | any |
-| T9 training-data poisoning | est | est | est | any |
-| T10 backdoors and trojan triggers | est | est | est | any |
-| T11 fine-tune and LoRA tampering | est | est | est | adapter; fine-tune |
-| T12 quantisation-induced drift | est | est | est | quantised |
-| T13 quantisation-triggered backdoors | est | est | est | quantised |
-| T14 merge contamination | est | est | est | merged |
-| T15 direct prompt injection | est | est | emg | any |
-| T16 indirect prompt injection | est | est | est | any; image input est |
-| T17 jailbreaks | est | na | na | any |
-| T18 model extraction | est | est | est | any |
-| T19 training-data extraction | est | est | est | any |
-| T20 membership inference | emg | est | emg | any |
-| T21 agentic and tool-use abuse | est | na | na | any; image, audio or video output na |
+| Threat | Generative | Classification | Embedding | Modalities the cells cover | File kind where it hinges |
+|---|---|---|---|---|---|
+| T1 name confusion | est | est | est | every modality | any |
+| T2 account takeover | est | est | est | every modality | any |
+| T3 malicious serialisation | est | est | est | every modality | adapter saved as pickle |
+| T4 parser exploits | est | est | est | every modality | quantised (GGUF); the format decides, Table 3 |
+| T5 code and templates | est | est | est | every modality | any; chat templates on instruct and chat models |
+| T6 malicious adapters | est | est | est | every modality | adapter |
+| T7 revision drift | est | est | est | every modality | any |
+| T8 software run during loading | est | est | est | every modality | any |
+| T9 training-data poisoning | est | est | est | every modality | any |
+| T10 backdoors and trojan triggers | est | est | est | every modality | any |
+| T11 fine-tune and LoRA tampering | est | est | est | every modality | adapter; fine-tune |
+| T12 quantisation-induced drift | est | est | est | every modality | quantised |
+| T13 quantisation-triggered backdoors | est | est | est | every modality | quantised |
+| T14 merge contamination | est | est | est | every modality | merged |
+| T15 direct prompt injection | est | est | emg | classification: every modality (evasion of image, audio and text classifiers); generative: text est, other modalities emg; embedding emg | any |
+| T16 indirect prompt injection | est | est | est | generative: text and image input est, other modalities emg; embedding: text est, other modalities emg; classification: every modality | any |
+| T17 jailbreaks | est | na | na | text est; image input and image, audio or video output emg | any |
+| T18 model extraction | est | est | est | every modality | any |
+| T19 training-data extraction | est | est | est | generative: text est, other modalities emg; classification: images est, other modalities emg; embedding: text est, other modalities emg | any |
+| T20 membership inference | emg | est | emg | classification: every modality; generative and embedding emg in every modality | any |
+| T21 agentic and tool-use abuse | est | na | na | text and image input; image, audio or video output na | any |
 
 Read by column, the table says what each kind of model is exposed to. Every model, of whatever type, carries
 the eight supply-chain threats and model extraction: these act on the file, the repository or the endpoint,
