@@ -21,12 +21,12 @@ Fields kept per model: repository id and the account that holds it (`author`; a 
 
 | Task tag | Records pulled | Pages | Hub search page total, same day | Difference |
 |---|---|---|---|---|
-| text-generation | 422,885 | 423 | 422,888 | 3 |
-| text-classification | 124,152 | 125 | 124,152 | 0 |
-| feature-extraction | 21,537 | 22 | 21,535 | 2 |
-| sentence-similarity | 20,412 | 21 | 20,412 | 0 |
-| image-text-to-text | 42,143 | 43 | 42,141 | 2 |
-| **total** | **631,129** | 634 | 631,128 | |
+| text-generation | 446,184 | 447 | 446,189 | 5 |
+| text-classification | 130,425 | 131 | 130,425 | 0 |
+| feature-extraction | 22,618 | 23 | 22,619 | 1 |
+| sentence-similarity | 20,917 | 21 | 20,917 | 0 |
+| image-text-to-text | 50,808 | 51 | 50,809 | 1 |
+| **total** | **670,952** | 673 | 670,959 | |
 
 The search-page total is the `numTotalItems` value in the page data of `https://huggingface.co/models?pipeline_tag=<tag>`, read in the same hour. Differences of a few records are models created or removed between the two reads. A model is counted once per task tag; a repository carries one `pipeline_tag`, so the five sets do not overlap.
 

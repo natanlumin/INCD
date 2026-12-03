@@ -217,8 +217,8 @@ A poisoned or backdoored base model, or a malicious adapter, is inherited by eve
 The derivative tree is now most of what is published.
 
 - **Established, measured.** The share of new Hub repositories that declare a typed parent rose from 34 per
-  cent in 2024 to 52 per cent in 2025 and 70 per cent in 2026 to 12 October; ModelScope shows the same rise;
-  adapters grew from 8,517 new repositories in 2025 to 37,419 in 2026 [EC-01].
+  cent in 2024 to 52 per cent in 2025 and 71 per cent in 2026 to 3 December; ModelScope shows the same rise;
+  adapters grew from 8,580 new repositories in 2025 to 42,958 in 2026 [EC-01].
 - **Emerging.** That a planted behaviour survives into the derivatives: SCRUM-288 records persistence through
   further training as emerging (T10) and trojaned adapters as demonstrated (T11, [TH-19]); spread down the
   tree is the extension of both.
