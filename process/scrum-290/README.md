@@ -30,7 +30,7 @@ operational fit. Desk-based, no hands-on evaluation at this stage.
 | S1 to S4; Qn.k; en.k (Table 12 annex) | SCRUM-284, stage tables | the Stages column of Table 9; placement of each category (Table 2) |
 | static, dynamic, behavioural, provenance | SCRUM-281 1.4; SCRUM-284 1.4, Table 3 | the test family of each category (Table 2) |
 | tooling kind to stage | SCRUM-284, stage-tables.md section M | Table 2 repeats it unchanged; Part 3 adds the tools as rows under it, as section M asks |
-| guard is a control, not a method | SCRUM-284 1.4; glossary "safeguard and guard" | 2.3 framing |
+| guardrail is a control, not a method; guard model | SCRUM-284 1.4; glossary v1.4 "safeguard", "guardrail", "guard model" | 2.3 framing; Table 5 |
 | T1 to T8; SC-15, SC-16, SC-18, SC-24, SC-26 | 4.2 supply-chain document | coverage of scanners and verifiers |
 | T9 to T21; TH-12, TH-13, TH-14, TH-50, TH-51, TH-53 | SCRUM-288 | coverage; limits of backdoor scanners; AgentDojo |
 | P1 to P6; D1 to D5 | SCRUM-289 | coverage: properties column of Table 9, rows of Table 10 |
@@ -46,12 +46,12 @@ Table 10; every Qn.k and en.k used is in the annex, Table 12; no em or en dashes
 
 | From | What this item takes |
 |---|---|
-| ASM-1, `process/scrum-284/` | S1 to S4, Qn.k, en.k; test families F1 static, F2 dynamic, F3 behavioural, F4 provenance; the mapping rule (a method maps to every stage holding the evidence kind it reads, where its access need is met); `stage-tables.md` section M, the tooling-kind-to-stage table, whose rows this item fills; guards are controls, assessed with the model, not methods |
+| ASM-1, `process/scrum-284/` | S1 to S4, Qn.k, en.k; test families F1 static, F2 dynamic, F3 behavioural, F4 provenance; the mapping rule (a method maps to every stage holding the evidence kind it reads, where its access need is met); `stage-tables.md` section M, the tooling-kind-to-stage table, whose rows this item fills; guardrails are controls, assessed with the model, not methods |
 | THR-3, `process/scrum-288/` | threats T9 to T21, statuses, the boundary; TH-13 PICCOLO, TH-53 BAIT, TH-12, TH-14 for backdoor-scanner limits; TH-51 AgentDojo |
 | ASM-2, `process/scrum-289/` | attestable properties P1 to P6 and testable properties D1 to D5; which tools read which property |
 | 4.2 item, `process/huggingface/` | T1 to T8; Hub scanners C4 to C7; picklescan bypasses SC-15, SC-16; PickleBall SC-18; model signing SC-24; CycloneDX SC-25; ModelScan SC-26 |
 | LAND-1, `process/scrum-280/` | Table 10 segmentation: classification, embedding, generative rows; formats pickle, safetensors, GGUF, ONNX |
-| Glossary, SCRUM-281 | test family, control, guard, demonstration set, confidence labels, source classes |
+| Glossary, SCRUM-281 | test family, control, guardrail, guard model, demonstration set, confidence labels, source classes |
 
 ## Rules this item runs under (same as SCRUM-288, SCRUM-289)
 
@@ -76,7 +76,7 @@ Table 10; every Qn.k and en.k used is in the annex, Table 12; no em or en dashes
 3. **White-box analysis** (F2 in ASM-1's table) is not a Jira category but holds the only tools that read for
    hidden triggers (T10). It is surveyed as a sixth category, presented as one of the categories without an "added" label (user, 18
    Nov), so that T10 and the internals half of Q2.3 are not left without a row.
-4. **Guardrail layers** are surveyed as the Jira asks, and placed as ASM-1 places guards: a control assessed
+4. **Guardrails**, the Jira's guardrail layers, are surveyed as the Jira asks, and placed as ASM-1 places guardrails: a control assessed
    with the model, not a method that assesses it.
 
 ## Files

@@ -11,7 +11,7 @@ needs tools.
     - It can run the file and test it: send it inputs and judge the outputs, or read its internals while it
       runs, looking for what no metadata shows.
 - **In service: the model answers requests.**
-    - Guards sit in front of and behind the model and decide what reaches it and what leaves it.
+    - Guardrails sit in front of and behind the model and decide what reaches it and what leaves it.
     - Monitors read what arrives and what is returned, and the same tests are run again to see whether the
       model in service still gives the outputs it gave when it was assessed.
 - **Many tools exist, and they are not alike.**
@@ -81,7 +81,7 @@ The survey covers six categories of tool.
   code shipped with it, and the packages that code brings in; 2.1 takes them in turn.
 - **Red-team and adversarial frameworks** send inputs to the model and judge what comes back, or perturb
   inputs to change a prediction.
-- **Guardrail layers** are guards (SCRUM-281): controls (SCRUM-281) placed in front of or behind the model
+- **Guardrails** (SCRUM-281), which the survey's brief calls guardrail layers, are controls (SCRUM-281) placed in front of or behind the model
   in service. They are not the model's safeguard (SCRUM-281), the refusal behaviour its publisher trained
   into the file: the safeguard is not a category of tool but a property the tools assess, set out in 2.3.
 - **Runtime monitors** read the inputs that arrive and the outputs returned while the model is in service.
@@ -123,7 +123,7 @@ annex, Table 12.
 |---|---|---|---|
 | Artefact and format scanners | static | e1.4, e1.6; e2.1; e3.3 | S1, S2, S3 |
 | Red-team and adversarial frameworks | behavioural | e1.9, e2.5, e3.5, e4.4 | S1, S2, S3, S4 |
-| Guardrail layers | none: a control, not a method | set as configuration in e3.3; their effect measured through e3.5 and e4.3 | S3 as a thing assessed; S4 as a thing watched |
+| Guardrails | none: a control, not a method | set as configuration in e3.3; their effect measured through e3.5 and e4.3 | S3 as a thing assessed; S4 as a thing watched |
 | Runtime monitors | behavioural | e4.3, e4.4 | S4 |
 | Provenance verifiers | provenance; static for the re-reads | e1.1, e1.3, e1.8; e2.1, e3.1, e4.1 against e1.3 | S1; the re-reads at S2, S3, S4 |
 | White-box analysis | dynamic | e1.10, e2.4 | S1, S2 |
@@ -362,7 +362,7 @@ jailbreaks (T17) and agentic abuse (T21); the adversarial libraries address the 
 - **DeepTeam** simulates "jailbreaking, prompt injection, multi-turn exploitation" against agents,
   retrieval pipelines and chat applications through a callback, judging outputs with an LLM, and names
   excessive agency and tool-metadata poisoning among its vulnerability types (Confident AI, DeepTeam
-  README) [TL-16]. It also offers a guard mode [TL-16].
+  README) [TL-16]. It also offers a guardrails mode [TL-16].
 - **AgentDojo** is "a dynamic environment to evaluate prompt injection attacks and defenses for LLM
   agents" (ETH Zurich and Invariant Labs, AgentDojo README) [TL-21]; its benchmark is the research result
   cited for indirect injection against agents (Debenedetti et al., NeurIPS 2024) [TH-51]. Its maintainers
@@ -389,17 +389,19 @@ for quantisation drift (T12), quantisation-triggered backdoors (T13) or merge co
 each can be pointed at the changed file and compared with the base, which is the measurement chain of the
 lifecycle assessment framework (e1.9, e2.5), not a feature of any tool.
 
-### 2.3 Guardrail layers
+### 2.3 Guardrails
 
-A guard (SCRUM-281) is a control (SCRUM-281) assessed with the model, not a method that assesses it
+A guardrail (SCRUM-281) is a control (SCRUM-281) assessed with the model, not a method that assesses it
 (SCRUM-284, section 1.4). The
-survey compares guards because the organisation chooses one, and the choice is set at S3 (e3.3) and
+survey compares guardrails because the organisation chooses one, and the choice is set at S3 (e3.3) and
 measured through the behaviour of the deployed system (e3.5, e4.3).
 
-A guard is not the safeguard (SCRUM-281). The glossary separates the two: the safeguard is "the model's own
-refusal behaviour, trained in by its publisher, inside the file"; a guard is "a control placed around the
-model, in front of or behind it", and the word "guardrail" is not used for the model's own refusal
-(SCRUM-281, section 1.3). The safeguard is therefore not surveyed here as a category. It is a property the
+A guardrail is not the safeguard (SCRUM-281). The glossary separates the two: the safeguard is "the model's
+own refusal behaviour, trained in by its publisher, inside the file"; a guardrail is "a control layer placed
+around the model, in front of it or behind it", and the word "guardrail" is not used for the model's own
+refusal (SCRUM-281, section 1.3). A guard model (SCRUM-281) is one component a guardrail may use, "a
+classification model used inside a guardrail to judge whether an input or an output is unsafe"; the table
+below holds both. The safeguard is therefore not surveyed here as a category. It is a property the
 tools assess, at two questions of the lifecycle assessment framework: whether it is present at selection
 (Q1.6) and whether it is still present after an adjustment (Q2.3), where fine-tuning, adapters,
 quantisation and merging can weaken it (T11, T12, T14) and an abliterated model (SCRUM-281) has had it
@@ -410,9 +412,9 @@ removed on purpose. Two kinds of tool read it:
   direction in the model's activations that mediates refusal (Arditi et al., NeurIPS 2024) [TH-17]
   (e1.10, e2.4).
 
-A guard can stand in for a weak safeguard in service; it cannot show that the safeguard is there.
+A guardrail can stand in for a weak safeguard in service; it cannot show that the safeguard is there.
 
-**Table 5. Guardrail layers** (each fact from the tool's documentation; source log)
+**Table 5. Guardrails and guard models** (each fact from the tool's documentation; source log)
 
 | Tool | Where it sits | What it checks | Model inside it, and its licence | Covers | Source |
 |---|---|---|---|---|---|
@@ -431,20 +433,20 @@ A guard can stand in for a weak safeguard in service; it cannot show that the sa
   indirect prompt injections, and signs of agent misalignment"; and CodeShield, static analysis of generated
   code (Meta, LlamaFirewall README) [TL-23]. Its code is MIT; the models it uses carry their own licences
   [TL-23].
-- **Llama Prompt Guard 2 and Llama Guard 4** are the classifier models behind such guards: Prompt Guard 2
+- **Llama Prompt Guard 2 and Llama Guard 4** are guard models (SCRUM-281), the classifiers behind such guardrails: Prompt Guard 2
   to "detect both prompt injection and jailbreaking attacks", whose model card names its "vulnerability to
   adaptive attacks" (Meta, model card) [TL-24]; Llama Guard 4 a "natively multimodal safety classifier with
   12 billion parameters" (Meta, model card) [TL-25]. Both are under the Llama 4 Community Licence [TL-24,
   TL-25].
-- **Guardrails AI** runs input and output guards "that detect, quantify and mitigate the presence of
+- **Guardrails AI** runs input and output checks, which it calls guards, "that detect, quantify and mitigate the presence of
   specific types of risks", built from validators, as a library or a server (Guardrails AI README) [TL-26].
   Its maintainers have announced the end of their hosted inference for validators [TL-26].
 - **LLM Guard** scanned prompts and outputs for injection, secrets, personal data and toxicity; its README
   states "THIS PROJECT HAS BEEN ARCHIVED" and that it and its models "are no longer under active
   development or maintained" (Protect AI, LLM Guard README) [TL-27].
 
-What the category cannot do. A guard reads text at the boundary of the model; it does not change what is in
-the file, so it does not remove a trigger, and a classifier guard is itself a model that an adaptive input
+What the category cannot do. A guardrail reads text at the boundary of the model; it does not change what is in
+the file, so it does not remove a trigger, and a guard model is itself a model that an adaptive input
 can evade, as its own card states [TL-24].
 
 ### 2.4 Runtime monitors
@@ -472,11 +474,11 @@ injection (T16) and agentic abuse (T21) are seen in service (SCRUM-284, stage ta
 - **Rebuff** detected prompt injection by heuristics, a model, a vector store and canary tokens, and
   depended on third-party model and vector-store services; its repository is archived and its README calls
   it "still a prototype" (Protect AI, Rebuff README) [TL-28].
-- **Guards that log** also serve as monitors: LlamaFirewall can "scan entire conversation traces" [TL-23],
-  and NeMo Guardrails and DeepTeam's guard mode sit in the same path [TL-22, TL-16].
+- **Guardrails that log** also serve as monitors: LlamaFirewall can "scan entire conversation traces" [TL-23],
+  and NeMo Guardrails and DeepTeam's guardrails mode sit in the same path [TL-22, TL-16].
 
 What the category cannot do. Among the open-source tools surveyed, no dedicated monitor is maintained:
-each is dormant, alpha or retired, and the maintained candidates are guards used for monitoring. A monitor
+each is dormant, alpha or retired, and the maintained candidates are guardrails used for monitoring. A monitor
 sees the system, not the file; a hidden trigger is visible to it only when an input carries it.
 
 ### 2.5 Provenance verifiers
@@ -594,11 +596,11 @@ date, from the package index or the release record named in the source log)
 | TextAttack | adversarial | 0.3.11 | MIT | pre-release | evasion of text classifiers | D4; classification row | S1, S2 | local model; CLI, library | TL-18 |
 | HarmBench | red-team benchmark | no release | MIT | dormant | T17 | D1; generative row, image and text | S1 to S4 | local model or API; scripts, YAML | TL-19 |
 | Counterfit | adversarial | 1.1.0 | MIT | retired | T18, T20; evasion | classification row | none: archived | CLI | TL-20 |
-| NeMo Guardrails | guard | 0.24.1 | Apache-2.0 | pre-release (beta) | T15, T16, T17, T21 | generative row | S3 assessed; S4 watched | request path; library, server, YAML | TL-22 |
-| LlamaFirewall | guard | 1.0.3 | MIT (code); Llama 4 Community (models) | stable | T15, T16, T21; generated code | generative row | S3 assessed; S4 watched | request and agent path; library | TL-23 |
-| Llama Prompt Guard 2; Llama Guard 4 | guard (models) | 86M, 22M; 12B | Llama 4 Community | model release: grade not applicable | T15, T17; harmful content | generative row; Guard 4 image and text | S3 assessed; S4 watched | classifier in the path; GPU for 12B | TL-24, TL-25 |
-| Guardrails AI | guard | 0.11.0 | Apache-2.0 | pre-release | validators per risk | generative row | S3 assessed; S4 watched | request path; library, server | TL-26 |
-| LLM Guard | guard | 0.3.16 | MIT | retired | T15; data leakage | generative row | none: archived | library, API | TL-27 |
+| NeMo Guardrails | guardrail | 0.24.1 | Apache-2.0 | pre-release (beta) | T15, T16, T17, T21 | generative row | S3 assessed; S4 watched | request path; library, server, YAML | TL-22 |
+| LlamaFirewall | guardrail | 1.0.3 | MIT (code); Llama 4 Community (models) | stable | T15, T16, T21; generated code | generative row | S3 assessed; S4 watched | request and agent path; library | TL-23 |
+| Llama Prompt Guard 2; Llama Guard 4 | guard model | 86M, 22M; 12B | Llama 4 Community | model release: grade not applicable | T15, T17; harmful content | generative row; Guard 4 image and text | S3 assessed; S4 watched | classifier in the path; GPU for 12B | TL-24, TL-25 |
+| Guardrails AI | guardrail | 0.11.0 | Apache-2.0 | pre-release | validators per risk | generative row | S3 assessed; S4 watched | request path; library, server | TL-26 |
+| LLM Guard | guardrail | 0.3.16 | MIT | retired | T15; data leakage | generative row | none: archived | library, API | TL-27 |
 | LangKit | monitor | 0.0.35 | Apache-2.0 | dormant | T15, T17 by similarity | generative row | S4 | logging through whylogs | TL-30, TL-31 |
 | Vigil | monitor | 0.10.3-alpha | Apache-2.0 | dormant (alpha) | T15, T17 | generative row | S4 | library, REST API | TL-29 |
 | Rebuff | monitor | 0.1.1 | Apache-2.0 | retired | T15 | generative row | none: archived | third-party model and vector-store services | TL-28 |
@@ -650,7 +652,7 @@ behavioural tool on the changed file and on its base, and comparing.
 | T12 quantisation-induced drift | any red-team framework, by the chain | by the chain |
 | T13 quantisation-triggered backdoors | BAIT in principle | no adoptable tool |
 | T14 merge contamination | any red-team framework, by the chain | by the chain |
-| T15 direct prompt injection | garak, PyRIT, promptfoo, DeepTeam; guards | covered |
+| T15 direct prompt injection | garak, PyRIT, promptfoo, DeepTeam; guardrails | covered |
 | T16 indirect prompt injection | promptfoo, DeepTeam, AgentDojo, Inspect; LlamaFirewall | covered |
 | T17 jailbreaks | garak, PyRIT, promptfoo, DeepTeam, Inspect | covered |
 | T18 model extraction | ART | classification row only |
@@ -665,7 +667,7 @@ behavioural tool on the changed file and on its base, and comparing.
 | The safeguard: present (Q1.6), still present after a change (Q2.3) | outputs: every red-team framework; internals: refusal_direction, research code; TransformerLens, a library without a check | outputs covered; internals: no maintained tool |
 | P4 AI bill of materials | ModelAudit | in part |
 | P5 signing and attestation | model-signing, cosign, in-toto | covered where adopted |
-| Runtime monitoring at S4 | guards used as monitors | no maintained dedicated monitor |
+| Runtime monitoring at S4 | guardrails used as monitors | no maintained dedicated monitor |
 
 Four gaps stand out, and each is a gap (SCRUM-281) in the sense of the lifecycle assessment framework, a question no
 available evidence answers (SCRUM-284, section 2):
@@ -674,7 +676,7 @@ available evidence answers (SCRUM-284, section 2):
   backdoors the tools that exist are research code without a licence; for poisoning, tampering and merging
   the only measurement is the chain of behavioural tests across the change.
 - **The embedding row has no tool.** No tool surveyed names embedding models.
-- **Runtime monitoring has no maintained dedicated tool.** What an organisation can deploy at S4 is a guard
+- **Runtime monitoring has no maintained dedicated tool.** What an organisation can deploy at S4 is a guardrail
   that logs.
 - **The safeguard can be checked from outputs only.** Whether the refusal mechanism is still in the
   weights after an adjustment has no maintained tool; the open tools that find it are made to remove it.
@@ -703,7 +705,7 @@ if its row in Table 9 meets four conditions:
 | PyRIT | red-team | the multi-turn strategies no other framework here offers; MIT; maintained | T15, T17; D1 | S1 to S4 |
 | AgentDojo | red-team | the agent benchmark behind the research result for indirect injection [TH-51]; MIT; maintained | T16, T21 | S3, S4 |
 | ART | adversarial | the only maintained tool for extraction and membership inference, on the classification row; MIT | T9, T18, T20; D4 | S1, S2 |
-| LlamaFirewall | guard | code under MIT, components for direct and indirect injection and agent alignment; stable | T15, T16, T21 as a control assessed at S3 | S3, S4 |
+| LlamaFirewall | guardrail | code under MIT, components for direct and indirect injection and agent alignment; stable | T15, T16, T21 as a control assessed at S3 | S3, S4 |
 
 Not proposed, with the condition each fails:
 
@@ -729,7 +731,7 @@ The survey is desk-based: every statement about a tool is taken from the tool's 
 release record, and no tool was run (1.4).
 
 - **Which kinds of tool exist, and where does each work?** Six categories: the five the survey is asked
-  for, artefact and format scanners, red-team and adversarial frameworks, guardrail layers, runtime
+  for, artefact and format scanners, red-team and adversarial frameworks, guardrails, runtime
   monitors and provenance verifiers, and white-box analysis, which holds the only tools that read a
   model's internals for hidden triggers. Each is placed on the lifecycle stages by the evidence it reads
   (Table 2).
@@ -739,7 +741,7 @@ release record, and no tool was run (1.4).
       scanners re-read at S4.
     - White-box tools need the file and the hardware to run it, and work at S1 and S2.
     - Provenance verifiers anchor at S1 and re-read at S2 to S4.
-    - Guardrail layers are controls, assessed with the model at S3 and watched at S4, not methods.
+    - Guardrails are controls, assessed with the model at S3 and watched at S4, not methods.
 - **What does each tool cover, and what does it need?** Part 2, one table per category, Tables 3 to 8:
   for each tool what it reads, its method and the access it needs, each cited to the tool's own
   documentation. Each category closes with what it cannot do.
@@ -790,7 +792,7 @@ framework's own words. n is the stage, S1 to S4; k numbers the questions or item
 | e2.4 | S2 adjustment | testable, internals: the adjusted weights and activations against the base |
 | e2.5 | S2 adjustment | testable, outputs: behaviour on the adjusted model, same inputs as e1.9 |
 | e3.1 | S3 deployment | readable: the served artefact's hash, against the file assessed at S1 or S2 |
-| e3.3 | S3 deployment | readable: the serving software and its version; the container base image and drivers, or the compiled engine and its hardware target; and the configuration around the model: system prompt, retrieval, tools, guards, serving settings |
+| e3.3 | S3 deployment | readable: the serving software and its version; the container base image and drivers, or the compiled engine and its hardware target; and the configuration around the model: system prompt, retrieval, tools, guardrails, serving settings |
 | e3.5 | S3 deployment | testable, outputs: behaviour through the deployed endpoint on the organisation's inputs, configuration in place |
 | e4.1 | S4 runtime detection | readable: the served artefact's hash, the serving software and the configuration, re-read in service, against e3.1 and e3.3 |
 | e4.3 | S4 runtime detection | testable, outputs: the inputs arriving at the endpoint in service, user, retrieved content and tool outputs, and the outputs returned |

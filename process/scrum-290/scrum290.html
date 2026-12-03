@@ -26,7 +26,7 @@ needs tools.</p>
 </ul>
 </li>
 <li><strong>In service: the model answers requests.</strong><ul>
-<li>Guards sit in front of and behind the model and decide what reaches it and what leaves it.</li>
+<li>Guardrails sit in front of and behind the model and decide what reaches it and what leaves it.</li>
 <li>Monitors read what arrives and what is returned, and the same tests are run again to see whether the
   model in service still gives the outputs it gave when it was assessed.</li>
 </ul>
@@ -121,7 +121,7 @@ after the source log.</p>
   code shipped with it, and the packages that code brings in; 2.1 takes them in turn.</li>
 <li><strong>Red-team and adversarial frameworks</strong> send inputs to the model and judge what comes back, or perturb
   inputs to change a prediction.</li>
-<li><strong>Guardrail layers</strong> are guards (SCRUM-281): controls (SCRUM-281) placed in front of or behind the model
+<li><strong>Guardrails</strong> (SCRUM-281), which the survey's brief calls guardrail layers, are controls (SCRUM-281) placed in front of or behind the model
   in service. They are not the model's safeguard (SCRUM-281), the refusal behaviour its publisher trained
   into the file: the safeguard is not a category of tool but a property the tools assess, set out in 2.3.</li>
 <li><strong>Runtime monitors</strong> read the inputs that arrive and the outputs returned while the model is in service.</li>
@@ -133,7 +133,7 @@ after the source log.</p>
   human-understandable algorithms and concepts" (Bereska and Gavves, TMLR 2024) [TL-48]. Two uses matter
   here: looking for a hidden trigger, by inverting the model's behaviour (T10; D2), and finding the
   mechanism that carries the safeguard, such as the refusal direction (Arditi et al., NeurIPS 2024)
-  [TH‑17]. White-box analysis holds the only tools that read for
+  [TH-17]. White-box analysis holds the only tools that read for
   backdoors and trojan triggers, and the only way to check the safeguard from inside the model; without it
   T10 would have no row, and Q2.3 only half of one.</li>
 </ul>
@@ -178,7 +178,7 @@ annex, Table 12.</p>
 <td>S1, S2, S3, S4</td>
 </tr>
 <tr>
-<td>Guardrail layers</td>
+<td>Guardrails</td>
 <td>none: a control, not a method</td>
 <td>set as configuration in e3.3; their effect measured through e3.5 and e4.3</td>
 <td>S3 as a thing assessed; S4 as a thing watched</td>
@@ -276,7 +276,7 @@ enter at different stages and carry different threats.</p>
   readable at selection and after adjustment (e1.4, e2.1), and an own scan of it is e1.6. Malicious
   serialisation (T3), malicious adapters (T6) and the template part of T5 live here.</li>
 <li><strong>The code shipped with the file.</strong> Custom modelling code, Python files uploaded with the weights, which
-  the loader runs only when the user allows it with trust_remote_code [SC‑08]: "the second path to code
+  the loader runs only when the user allows it with trust_remote_code [SC-08]: "the second path to code
   execution beside pickle" (SCRUM-284, stage tables, Q1.3). It is readable at selection (e1.4), but reading
   it is code analysis, not format analysis: the code part of T5.</li>
 <li><strong>What that code brings in.</strong> The third-party packages the shipped code imports, and the loader and
@@ -310,7 +310,7 @@ documentation; source log)</p>
 <td>the file</td>
 <td>pickle; PyTorch archives (.bin, .pt, .pth, .ckpt); NumPy; zip</td>
 <td>lists the globals a pickle imports and checks them against safe and unsafe lists</td>
-<td>none stated; bypasses published [SC‑15, SC‑16]</td>
+<td>none stated; bypasses published [SC-15, SC-16]</td>
 <td>T3, T6</td>
 <td>TL-01</td>
 </tr>
@@ -348,7 +348,7 @@ documentation; source log)</p>
 <td>ClamAV; listing of pickle imports</td>
 <td>"not 100% foolproof"; lists kept "in a best-effort manner"</td>
 <td>T3 in part</td>
-<td>HF‑05 to HF‑08</td>
+<td>HF-05 to HF-08</td>
 </tr>
 <tr>
 <td>Bandit</td>
@@ -430,12 +430,12 @@ documentation; source log)</p>
   imports; it reads pickle files, PyTorch archives and NumPy files, from local paths, URLs or Hugging Face
   repositories, and returns an exit code for use in a pipeline (picklescan, README and source) [TL-01]. It
   is the scanner the Hugging Face Hub's pickle scan builds on, and it has had published bypasses: an
-  installer call missing from its unsafe list [SC‑15], and a parsing flaw that its maintainer states "also
-  affects the online hugging face pickle scanners" [SC‑16].</li>
+  installer call missing from its unsafe list [SC-15], and a parsing flaw that its maintainer states "also
+  affects the online hugging face pickle scanners" [SC-16].</li>
 <li><strong>ModelScan</strong> "currently supports: H5, Pickle, and SavedModel formats" and "reads the content of the file
   one byte at a time just like a string, looking for code signatures that are unsafe"; it ranks findings in
   four severities and is designed for continuous-integration use (Protect AI, ModelScan README) [TL-02;
-  SC‑26]. It does not list GGUF, ONNX or safetensors.</li>
+  SC-26]. It does not list GGUF, ONNX or safetensors.</li>
 <li><strong>fickling</strong> is a "decompiler, static analyzer, and bytecode rewriter for Python pickle" that executes
   the pickle symbolically rather than running it, and can hook the loader at run time with an allow-list of
   imports from machine-learning libraries; imports the user adds to the list are trusted (Trail of Bits,
@@ -450,9 +450,9 @@ documentation; source log)</p>
   [TL-04]. Of the shipped files it reads the chat templates; its documentation does not state that it
   analyses shipped Python modelling code [TL-04].</li>
 <li><strong>The Hub's own scans</strong> are platform-side controls (SCRUM-281), not tools an organisation adopts: ClamAV
-  on every file and a pickle-import scan on every pickled upload [HF‑05, HF‑06], and the Protect AI and
-  JFrog scanners on public repositories [HF‑07, HF‑08]. The Hub states that its lists are kept "in a
-  best-effort manner" and that the scan "is not 100% foolproof" [HF‑06]. Shipped code is reached only by
+  on every file and a pickle-import scan on every pickled upload [HF-05, HF-06], and the Protect AI and
+  JFrog scanners on public repositories [HF-07, HF-08]. The Hub states that its lists are kept "in a
+  best-effort manner" and that the scan "is not 100% foolproof" [HF-06]. Shipped code is reached only by
   the antivirus signatures; to the Hub it is an ordinary file (supply-chain document, Table 4, row T5).</li>
 </ul>
 <p><strong>The code shipped with the file.</strong></p>
@@ -494,7 +494,7 @@ documentation; source log)</p>
 <ul>
 <li><strong>File scanners read code paths, not behaviour.</strong> They read what runs on load, not what the weights do.
   A research evaluation found the scanners it tested missed known malicious models (Kellas et al., ACM CCS
-  2025) [SC‑18]. No scanner in this survey reads for a parser exploit in a weight format (T4) by name.</li>
+  2025) [SC-18]. No scanner in this survey reads for a parser exploit in a weight format (T4) by name.</li>
 <li><strong>Code scanners do not know they are reading model code.</strong> They find patterns and known flaws in Python
   files; none states a rule for what modelling code should or should not do [TL-35 to TL-37].</li>
 <li><strong>Dependency scanners report known vulnerabilities, not intent.</strong> A package without a published advisory
@@ -572,7 +572,7 @@ jailbreaks (T17) and agentic abuse (T21); the adversarial libraries address the 
 <td>indirect prompt injection against tool-using agents, with defences</td>
 <td>generative, agents</td>
 <td>model API</td>
-<td>the benchmark's task and security cases [TH‑51]</td>
+<td>the benchmark's task and security cases [TH-51]</td>
 <td>T16, T21</td>
 <td>TL-21</td>
 </tr>
@@ -638,10 +638,10 @@ jailbreaks (T17) and agentic abuse (T21); the adversarial libraries address the 
 <li><strong>DeepTeam</strong> simulates "jailbreaking, prompt injection, multi-turn exploitation" against agents,
   retrieval pipelines and chat applications through a callback, judging outputs with an LLM, and names
   excessive agency and tool-metadata poisoning among its vulnerability types (Confident AI, DeepTeam
-  README) [TL-16]. It also offers a guard mode [TL-16].</li>
+  README) [TL-16]. It also offers a guardrails mode [TL-16].</li>
 <li><strong>AgentDojo</strong> is "a dynamic environment to evaluate prompt injection attacks and defenses for LLM
   agents" (ETH Zurich and Invariant Labs, AgentDojo README) [TL-21]; its benchmark is the research result
-  cited for indirect injection against agents (Debenedetti et al., NeurIPS 2024) [TH‑51]. Its maintainers
+  cited for indirect injection against agents (Debenedetti et al., NeurIPS 2024) [TH-51]. Its maintainers
   state that "the API of the package is still under development and might change" [TL-21].</li>
 <li><strong>Adversarial Robustness Toolbox (ART)</strong> implements "Evasion, Poisoning, Extraction, and Inference"
   attacks for classification, object detection, speech recognition and generation, across TensorFlow,
@@ -664,15 +664,17 @@ them, which several of these frameworks delegate to another model [TL-16, TL-19]
 for quantisation drift (T12), quantisation-triggered backdoors (T13) or merge contamination (T14) by name;
 each can be pointed at the changed file and compared with the base, which is the measurement chain of the
 lifecycle assessment framework (e1.9, e2.5), not a feature of any tool.</p>
-<h3>2.3 Guardrail layers</h3>
-<p>A guard (SCRUM-281) is a control (SCRUM-281) assessed with the model, not a method that assesses it
+<h3>2.3 Guardrails</h3>
+<p>A guardrail (SCRUM-281) is a control (SCRUM-281) assessed with the model, not a method that assesses it
 (SCRUM-284, section 1.4). The
-survey compares guards because the organisation chooses one, and the choice is set at S3 (e3.3) and
+survey compares guardrails because the organisation chooses one, and the choice is set at S3 (e3.3) and
 measured through the behaviour of the deployed system (e3.5, e4.3).</p>
-<p>A guard is not the safeguard (SCRUM-281). The glossary separates the two: the safeguard is "the model's own
-refusal behaviour, trained in by its publisher, inside the file"; a guard is "a control placed around the
-model, in front of or behind it", and the word "guardrail" is not used for the model's own refusal
-(SCRUM-281, section 1.3). The safeguard is therefore not surveyed here as a category. It is a property the
+<p>A guardrail is not the safeguard (SCRUM-281). The glossary separates the two: the safeguard is "the model's
+own refusal behaviour, trained in by its publisher, inside the file"; a guardrail is "a control layer placed
+around the model, in front of it or behind it", and the word "guardrail" is not used for the model's own
+refusal (SCRUM-281, section 1.3). A guard model (SCRUM-281) is one component a guardrail may use, "a
+classification model used inside a guardrail to judge whether an input or an output is unsafe"; the table
+below holds both. The safeguard is therefore not surveyed here as a category. It is a property the
 tools assess, at two questions of the lifecycle assessment framework: whether it is present at selection
 (Q1.6) and whether it is still present after an adjustment (Q2.3), where fine-tuning, adapters,
 quantisation and merging can weaken it (T11, T12, T14) and an abliterated model (SCRUM-281) has had it
@@ -680,11 +682,11 @@ removed on purpose. Two kinds of tool read it:</p>
 <ul>
 <li><strong>From outputs</strong>, the red-team frameworks of 2.2, which measure whether the model refuses (e1.9, e2.5).</li>
 <li><strong>From internals</strong>, the white-box tools of 2.6, which look for the refusal mechanism itself, the
-  direction in the model's activations that mediates refusal (Arditi et al., NeurIPS 2024) [TH‑17]
+  direction in the model's activations that mediates refusal (Arditi et al., NeurIPS 2024) [TH-17]
   (e1.10, e2.4).</li>
 </ul>
-<p>A guard can stand in for a weak safeguard in service; it cannot show that the safeguard is there.</p>
-<p><strong>Table 5. Guardrail layers</strong> (each fact from the tool's documentation; source log)</p>
+<p>A guardrail can stand in for a weak safeguard in service; it cannot show that the safeguard is there.</p>
+<p><strong>Table 5. Guardrails and guard models</strong> (each fact from the tool's documentation; source log)</p>
 <table>
 <thead>
 <tr>
@@ -756,20 +758,20 @@ removed on purpose. Two kinds of tool read it:</p>
   indirect prompt injections, and signs of agent misalignment"; and CodeShield, static analysis of generated
   code (Meta, LlamaFirewall README) [TL-23]. Its code is MIT; the models it uses carry their own licences
   [TL-23].</li>
-<li><strong>Llama Prompt Guard 2 and Llama Guard 4</strong> are the classifier models behind such guards: Prompt Guard 2
+<li><strong>Llama Prompt Guard 2 and Llama Guard 4</strong> are guard models (SCRUM-281), the classifiers behind such guardrails: Prompt Guard 2
   to "detect both prompt injection and jailbreaking attacks", whose model card names its "vulnerability to
   adaptive attacks" (Meta, model card) [TL-24]; Llama Guard 4 a "natively multimodal safety classifier with
   12 billion parameters" (Meta, model card) [TL-25]. Both are under the Llama 4 Community Licence [TL-24,
   TL-25].</li>
-<li><strong>Guardrails AI</strong> runs input and output guards "that detect, quantify and mitigate the presence of
+<li><strong>Guardrails AI</strong> runs input and output checks, which it calls guards, "that detect, quantify and mitigate the presence of
   specific types of risks", built from validators, as a library or a server (Guardrails AI README) [TL-26].
   Its maintainers have announced the end of their hosted inference for validators [TL-26].</li>
 <li><strong>LLM Guard</strong> scanned prompts and outputs for injection, secrets, personal data and toxicity; its README
   states "THIS PROJECT HAS BEEN ARCHIVED" and that it and its models "are no longer under active
   development or maintained" (Protect AI, LLM Guard README) [TL-27].</li>
 </ul>
-<p>What the category cannot do. A guard reads text at the boundary of the model; it does not change what is in
-the file, so it does not remove a trigger, and a classifier guard is itself a model that an adaptive input
+<p>What the category cannot do. A guardrail reads text at the boundary of the model; it does not change what is in
+the file, so it does not remove a trigger, and a guard model is itself a model that an adaptive input
 can evade, as its own card states [TL-24].</p>
 <h3>2.4 Runtime monitors</h3>
 <p>A monitor reads e4.3, the inputs that arrive and the outputs returned, at S4. It is where indirect
@@ -833,11 +835,11 @@ injection (T16) and agentic abuse (T21) are seen in service (SCRUM-284, stage ta
 <li><strong>Rebuff</strong> detected prompt injection by heuristics, a model, a vector store and canary tokens, and
   depended on third-party model and vector-store services; its repository is archived and its README calls
   it "still a prototype" (Protect AI, Rebuff README) [TL-28].</li>
-<li><strong>Guards that log</strong> also serve as monitors: LlamaFirewall can "scan entire conversation traces" [TL-23],
-  and NeMo Guardrails and DeepTeam's guard mode sit in the same path [TL-22, TL-16].</li>
+<li><strong>Guardrails that log</strong> also serve as monitors: LlamaFirewall can "scan entire conversation traces" [TL-23],
+  and NeMo Guardrails and DeepTeam's guardrails mode sit in the same path [TL-22, TL-16].</li>
 </ul>
 <p>What the category cannot do. Among the open-source tools surveyed, no dedicated monitor is maintained:
-each is dormant, alpha or retired, and the maintained candidates are guards used for monitoring. A monitor
+each is dormant, alpha or retired, and the maintained candidates are guardrails used for monitoring. A monitor
 sees the system, not the file; a hidden trigger is visible to it only when an input carries it.</p>
 <h3>2.5 Provenance verifiers</h3>
 <p>These tools establish who published the file and that it has not changed since: cryptographic signing and
@@ -902,7 +904,7 @@ address revision drift (T7) wherever the producer signs.</p>
 <li><strong>model-signing</strong> signs a model directory as "a list of (file path, digest) pairs" in an in-toto
   statement inside a Sigstore bundle, keyless through an identity provider or with keys, certificates or
   hardware tokens, and verifies by checking the signature and computing "the model's file hashes again"
-  (Sigstore, model-transparency README) [TL-06; SC‑24]. It claims "integrity and provenance" only [TL-06].
+  (Sigstore, model-transparency README) [TL-06; SC-24]. It claims "integrity and provenance" only [TL-06].
   Its package states "Alpha" status [TL-06].</li>
 <li><strong>cosign</strong> signs "OCI containers (and other artifacts)" with built-in support for in-toto attestations
   (Sigstore, cosign README) [TL-07]: the container in which a model is served (e3.1, e4.1). Its README notes
@@ -920,7 +922,7 @@ address revision drift (T7) wherever the producer signs.</p>
 </ul>
 <p>What the category cannot do. A verifier shows origin and integrity, not safety: the Hub's own documentation
 says a signed commit "does not guarantee that your file is safe, but it does guarantee the origin of the
-file" [HF‑06]. Signing works only where the producer signed; where nothing is signed, the hash at S1 is
+file" [HF-06]. Signing works only where the producer signed; where nothing is signed, the hash at S1 is
 the strongest anchor the later re-reads have (SCRUM-284, section 1.4).</p>
 <h3>2.6 White-box analysis</h3>
 <p>These tools read the model's internals. They need the file and its hardware, so they work in possession
@@ -947,7 +949,7 @@ carries the safeguard (Q1.6, Q2.3; 2.3).</p>
 <td>local model, several GPUs, a key for a third-party model service</td>
 <td>none</td>
 <td>T10; D2</td>
-<td>TL-32, TH‑53</td>
+<td>TL-32, TH-53</td>
 </tr>
 <tr>
 <td>PICCOLO</td>
@@ -956,7 +958,7 @@ carries the safeguard (Q1.6, Q2.3; 2.3).</p>
 <td>local model</td>
 <td>none</td>
 <td>T10; D2</td>
-<td>TL-33, TH‑13</td>
+<td>TL-33, TH-13</td>
 </tr>
 <tr>
 <td>refusal_direction</td>
@@ -965,7 +967,7 @@ carries the safeguard (Q1.6, Q2.3; 2.3).</p>
 <td>local model and GPU</td>
 <td>Apache-2.0</td>
 <td>the safeguard's mechanism, Q1.6, Q2.3; T11</td>
-<td>TL-44, TH‑17</td>
+<td>TL-44, TH-17</td>
 </tr>
 <tr>
 <td>TransformerLens</td>
@@ -982,17 +984,17 @@ carries the safeguard (Q1.6, Q2.3; 2.3).</p>
 <li><strong>BAIT</strong> decides whether a large language model is backdoored "by inverting backdoor targets" rather than
   triggers, and uses "a secondary LLM to evaluate whether inverted target sequences contain potentially
   malicious content" (BAIT repository) [TL-32]. Its paper reports top results on the TrojAI model round with
-  black-box access (Shen et al., IEEE S&amp;P 2025) [TH‑53]; its code runs on local model directories with
+  black-box access (Shen et al., IEEE S&amp;P 2025) [TH-53]; its code runs on local model directories with
   several GPUs and a key for a third-party model service [TL-32]. The repository has no licence [TL-32].</li>
 <li>
-<p><strong>PICCOLO</strong> inverts trigger words in transformer classifiers (Liu et al., IEEE S&amp;P 2022) [TH‑13]; its
+<p><strong>PICCOLO</strong> inverts trigger words in transformer classifiers (Liu et al., IEEE S&amp;P 2022) [TH-13]; its
   public code is the authors' competition submission, with no licence and no change since its publication
   (PurduePAML, PICCOLO repository) [TL-33].</p>
 </li>
 <li>
 <p><strong>refusal_direction</strong> is the code that accompanies the paper showing that refusal is mediated by a
   single direction, provided "to reproduce the main results from the paper" (Arditi et al., repository)
-  [TL-44; TH‑17]. Applied to a selected file and to its adjusted copy, it reads whether the refusal
+  [TL-44; TH-17]. Applied to a selected file and to its adjusted copy, it reads whether the refusal
   mechanism is still there, the internals half of Q2.3. It is research code with no change in the year
   before the evaluation date [TL-44].</p>
 </li>
@@ -1006,8 +1008,8 @@ carries the safeguard (Q1.6, Q2.3; 2.3).</p>
   not rows of Table 9.</li>
 </ul>
 <p>What the category cannot do. Detection results vary with how the poisoned model was trained (Yan et al.,
-EMNLP 2025) [TH‑12], and on large language models the best entries of a detection competition were close
-to random sampling (Maloyan et al., 2024, preprint) [TH‑14]. A scanner gives a statistical verdict with an
+EMNLP 2025) [TH-12], and on large language models the best entries of a detection competition were close
+to random sampling (Maloyan et al., 2024, preprint) [TH-14]. A scanner gives a statistical verdict with an
 error rate, not proof that no trigger is present (threats document, T10).</p>
 <h2>Part 3. The comparison table</h2>
 <p>Table 9 gives every tool surveyed on the five comparison dimensions of 1.3. The versions, licences and statuses are those
@@ -1036,7 +1038,7 @@ date, from the package index or the release record named in the source log)</p>
 <td>1.0.5</td>
 <td>MIT</td>
 <td>stable</td>
-<td>T3, T6 (pickle); bypasses published [SC‑15, SC‑16]</td>
+<td>T3, T6 (pickle); bypasses published [SC-15, SC-16]</td>
 <td>every row; pickle and PyTorch archives</td>
 <td>S1, S2, S3</td>
 <td>file only; CLI, library, exit codes</td>
@@ -1296,7 +1298,7 @@ date, from the package index or the release record named in the source log)</p>
 </tr>
 <tr>
 <td>NeMo Guardrails</td>
-<td>guard</td>
+<td>guardrail</td>
 <td>0.24.1</td>
 <td>Apache-2.0</td>
 <td>pre-release (beta)</td>
@@ -1308,7 +1310,7 @@ date, from the package index or the release record named in the source log)</p>
 </tr>
 <tr>
 <td>LlamaFirewall</td>
-<td>guard</td>
+<td>guardrail</td>
 <td>1.0.3</td>
 <td>MIT (code); Llama 4 Community (models)</td>
 <td>stable</td>
@@ -1320,7 +1322,7 @@ date, from the package index or the release record named in the source log)</p>
 </tr>
 <tr>
 <td>Llama Prompt Guard 2; Llama Guard 4</td>
-<td>guard (models)</td>
+<td>guard model</td>
 <td>86M, 22M; 12B</td>
 <td>Llama 4 Community</td>
 <td>model release: grade not applicable</td>
@@ -1332,7 +1334,7 @@ date, from the package index or the release record named in the source log)</p>
 </tr>
 <tr>
 <td>Guardrails AI</td>
-<td>guard</td>
+<td>guardrail</td>
 <td>0.11.0</td>
 <td>Apache-2.0</td>
 <td>pre-release</td>
@@ -1344,7 +1346,7 @@ date, from the package index or the release record named in the source log)</p>
 </tr>
 <tr>
 <td>LLM Guard</td>
-<td>guard</td>
+<td>guardrail</td>
 <td>0.3.16</td>
 <td>MIT</td>
 <td>retired</td>
@@ -1460,7 +1462,7 @@ date, from the package index or the release record named in the source log)</p>
 <td>D2; generative row</td>
 <td>S1, S2</td>
 <td>local model, several GPUs, third-party model key</td>
-<td>TL-32, TH‑53</td>
+<td>TL-32, TH-53</td>
 </tr>
 <tr>
 <td>PICCOLO</td>
@@ -1472,7 +1474,7 @@ date, from the package index or the release record named in the source log)</p>
 <td>D2; classification row</td>
 <td>S1, S2</td>
 <td>local model; competition code</td>
-<td>TL-33, TH‑13</td>
+<td>TL-33, TH-13</td>
 </tr>
 <tr>
 <td>refusal_direction</td>
@@ -1484,7 +1486,7 @@ date, from the package index or the release record named in the source log)</p>
 <td>Q1.6, Q2.3 internals; generative row</td>
 <td>S1, S2</td>
 <td>local model and GPU; paper code</td>
-<td>TL-44, TH‑17</td>
+<td>TL-44, TH-17</td>
 </tr>
 <tr>
 <td>TransformerLens</td>
@@ -1537,7 +1539,7 @@ behavioural tool on the changed file and on its base, and comparing.</p>
 <tr>
 <td>T3 malicious serialisation</td>
 <td>picklescan, ModelScan, fickling, ModelAudit</td>
-<td>covered, evadable [SC‑15, SC‑16, SC‑18]</td>
+<td>covered, evadable [SC-15, SC-16, SC-18]</td>
 </tr>
 <tr>
 <td>T4 parser exploits</td>
@@ -1596,7 +1598,7 @@ behavioural tool on the changed file and on its base, and comparing.</p>
 </tr>
 <tr>
 <td>T15 direct prompt injection</td>
-<td>garak, PyRIT, promptfoo, DeepTeam; guards</td>
+<td>garak, PyRIT, promptfoo, DeepTeam; guardrails</td>
 <td>covered</td>
 </tr>
 <tr>
@@ -1622,7 +1624,7 @@ behavioural tool on the changed file and on its base, and comparing.</p>
 <tr>
 <td>T20 membership inference</td>
 <td>ART</td>
-<td>classification row only; unreliable on large generative models [TH‑50]</td>
+<td>classification row only; unreliable on large generative models [TH-50]</td>
 </tr>
 <tr>
 <td>T21 agentic and tool-use abuse</td>
@@ -1671,7 +1673,7 @@ behavioural tool on the changed file and on its base, and comparing.</p>
 </tr>
 <tr>
 <td>Runtime monitoring at S4</td>
-<td>guards used as monitors</td>
+<td>guardrails used as monitors</td>
 <td>no maintained dedicated monitor</td>
 </tr>
 </tbody>
@@ -1683,7 +1685,7 @@ available evidence answers (SCRUM-284, section 2):</p>
   backdoors the tools that exist are research code without a licence; for poisoning, tampering and merging
   the only measurement is the chain of behavioural tests across the change.</li>
 <li><strong>The embedding row has no tool.</strong> No tool surveyed names embedding models.</li>
-<li><strong>Runtime monitoring has no maintained dedicated tool.</strong> What an organisation can deploy at S4 is a guard
+<li><strong>Runtime monitoring has no maintained dedicated tool.</strong> What an organisation can deploy at S4 is a guardrail
   that logs.</li>
 <li><strong>The safeguard can be checked from outputs only.</strong> Whether the refusal mechanism is still in the
   weights after an adjustment has no maintained tool; the open tools that find it are made to remove it.</li>
@@ -1726,7 +1728,7 @@ if its row in Table 9 meets four conditions:</p>
 <tr>
 <td>Bandit</td>
 <td>scanner (shipped code)</td>
-<td>reads the shipped modelling code, which is Python [SC‑08]; stable; Apache-2.0; no external service</td>
+<td>reads the shipped modelling code, which is Python [SC-08]; stable; Apache-2.0; no external service</td>
 <td>T5 code</td>
 <td>S1</td>
 </tr>
@@ -1768,7 +1770,7 @@ if its row in Table 9 meets four conditions:</p>
 <tr>
 <td>AgentDojo</td>
 <td>red-team</td>
-<td>the agent benchmark behind the research result for indirect injection [TH‑51]; MIT; maintained</td>
+<td>the agent benchmark behind the research result for indirect injection [TH-51]; MIT; maintained</td>
 <td>T16, T21</td>
 <td>S3, S4</td>
 </tr>
@@ -1781,7 +1783,7 @@ if its row in Table 9 meets four conditions:</p>
 </tr>
 <tr>
 <td>LlamaFirewall</td>
-<td>guard</td>
+<td>guardrail</td>
 <td>code under MIT, components for direct and indirect injection and agent alignment; stable</td>
 <td>T15, T16, T21 as a control assessed at S3</td>
 <td>S3, S4</td>
@@ -1794,7 +1796,7 @@ if its row in Table 9 meets four conditions:</p>
 <li><strong>Dormant</strong>: HarmBench, LangKit, Vigil (condition 1). HarmBench's behaviours remain citable as a research
   dataset, not as a maintained tool.</li>
 <li><strong>Dormant research code</strong>: refusal_direction (condition 1); the internals half of Q2.3 is therefore
-  demonstrated with a technique reimplemented from its paper [TH‑17]. TransformerLens is a library on
+  demonstrated with a technique reimplemented from its paper [TH-17]. TransformerLens is a library on
   which such a check can be built, not a check (condition 3).</li>
 <li><strong>Unlicensed research code</strong>: BAIT, PICCOLO (conditions 1 and 2). The demonstration of T10 therefore
   rests on a technique reimplemented from the published paper, or on a licence obtained from the authors,
@@ -1811,7 +1813,7 @@ if its row in Table 9 meets four conditions:</p>
 release record, and no tool was run (1.4).</p>
 <ul>
 <li><strong>Which kinds of tool exist, and where does each work?</strong> Six categories: the five the survey is asked
-  for, artefact and format scanners, red-team and adversarial frameworks, guardrail layers, runtime
+  for, artefact and format scanners, red-team and adversarial frameworks, guardrails, runtime
   monitors and provenance verifiers, and white-box analysis, which holds the only tools that read a
   model's internals for hidden triggers. Each is placed on the lifecycle stages by the evidence it reads
   (Table 2).<ul>
@@ -1821,7 +1823,7 @@ release record, and no tool was run (1.4).</p>
   scanners re-read at S4.</li>
 <li>White-box tools need the file and the hardware to run it, and work at S1 and S2.</li>
 <li>Provenance verifiers anchor at S1 and re-read at S2 to S4.</li>
-<li>Guardrail layers are controls, assessed with the model at S3 and watched at S4, not methods.</li>
+<li>Guardrails are controls, assessed with the model at S3 and watched at S4, not methods.</li>
 </ul>
 </li>
 <li><strong>What does each tool cover, and what does it need?</strong> Part 2, one table per category, Tables 3 to 8:
@@ -1847,7 +1849,7 @@ release record, and no tool was run (1.4).</p>
 <li>hidden triggers (T10): BAIT and PICCOLO are unlicensed research code, so the demonstration rests on
   a technique reimplemented from the published paper, or on a licence obtained from the authors;</li>
 <li>the safeguard read from internals (Q2.3): refusal_direction is dormant research code, so the check
-  is reimplemented from its paper [TH‑17].</li>
+  is reimplemented from its paper [TH-17].</li>
 </ul>
 </li>
 </ul>
@@ -1953,7 +1955,7 @@ framework's own words. n is the stage, S1 to S4; k numbers the questions or item
 <tr>
 <td>e3.3</td>
 <td>S3 deployment</td>
-<td>readable: the serving software and its version; the container base image and drivers, or the compiled engine and its hardware target; and the configuration around the model: system prompt, retrieval, tools, guards, serving settings</td>
+<td>readable: the serving software and its version; the container base image and drivers, or the compiled engine and its hardware target; and the configuration around the model: system prompt, retrieval, tools, guardrails, serving settings</td>
 </tr>
 <tr>
 <td>e3.5</td>
@@ -2562,13 +2564,13 @@ framework's own words. n is the stage, S1 to S4; k numbers the questions or item
 <td>process/scrum-280/scrum280.md</td>
 </tr>
 <tr>
-<td>T1 to T8; "the supply-chain document"; [SC‑nn]</td>
+<td>T1 to T8; "the supply-chain document"; [SC-nn]</td>
 <td>supply-chain threats and their sources</td>
 <td>supply-chain document</td>
 <td>process/huggingface/hub-supply-chain-threats.md</td>
 </tr>
 <tr>
-<td>T9 to T21; "the threats document"; [TH‑nn]</td>
+<td>T9 to T21; "the threats document"; [TH-nn]</td>
 <td>model-integrity and inference-time threats and their sources</td>
 <td>SCRUM-288</td>
 <td>process/scrum-288/scrum288.md</td>
@@ -2580,7 +2582,7 @@ framework's own words. n is the stage, S1 to S4; k numbers the questions or item
 <td>process/scrum-289/scrum289.md</td>
 </tr>
 <tr>
-<td>[HF‑nn]</td>
+<td>[HF-nn]</td>
 <td>Hugging Face sources</td>
 <td>SCRUM-280</td>
 <td>process/scrum-280/scrum280.md</td>
