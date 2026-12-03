@@ -1,0 +1,42 @@
+platform,year,kind,models
+Hugging Face Hub,2022,fine-tune,214
+Hugging Face Hub,2022,no typed relation,24644
+Hugging Face Hub,2022,quantised,7
+Hugging Face Hub,2023,adapter,232
+Hugging Face Hub,2023,fine-tune,6479
+Hugging Face Hub,2023,merged,12
+Hugging Face Hub,2023,no typed relation,59359
+Hugging Face Hub,2023,quantised,2442
+Hugging Face Hub,2024,adapter,1297
+Hugging Face Hub,2024,fine-tune,33216
+Hugging Face Hub,2024,merged,6038
+Hugging Face Hub,2024,no typed relation,105109
+Hugging Face Hub,2024,quantised,13773
+Hugging Face Hub,2025,adapter,8580
+Hugging Face Hub,2025,fine-tune,62341
+Hugging Face Hub,2025,merged,5056
+Hugging Face Hub,2025,no typed relation,92384
+Hugging Face Hub,2025,quantised,22674
+Hugging Face Hub,2026,adapter,42958
+Hugging Face Hub,2026,fine-tune,68636
+Hugging Face Hub,2026,merged,1801
+Hugging Face Hub,2026,no typed relation,65322
+Hugging Face Hub,2026,quantised,48378
+ModelScope,2022,no typed relation,68
+ModelScope,2023,fine-tune,3
+ModelScope,2023,no typed relation,659
+ModelScope,2024,adapter,11
+ModelScope,2024,fine-tune,919
+ModelScope,2024,merged,104
+ModelScope,2024,no typed relation,7002
+ModelScope,2024,quantised,1600
+ModelScope,2025,adapter,493
+ModelScope,2025,fine-tune,7030
+ModelScope,2025,merged,1024
+ModelScope,2025,no typed relation,13465
+ModelScope,2025,quantised,8429
+ModelScope,2026,adapter,1382
+ModelScope,2026,fine-tune,4995
+ModelScope,2026,merged,250
+ModelScope,2026,no typed relation,7520
+ModelScope,2026,quantised,11390

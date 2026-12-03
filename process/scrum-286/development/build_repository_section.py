@@ -3,6 +3,7 @@
 place them between the markers <!-- eco:start --> and <!-- eco:end -->. Usage: python3 build_repository_section.py --date D
 """
 import csv, os, sys, collections, re, json
+import datetime as _dt
 a = sys.argv[1:]; date = a[a.index("--date") + 1]
 here = os.path.dirname(os.path.abspath(__file__)); T = os.path.join(here, "tables", date); task = os.path.join(os.path.dirname(here), "scrum286.md")
 def rd(n): return list(csv.DictReader(open(os.path.join(T, n))))
@@ -20,7 +21,7 @@ for r in rd("eco_volume_by_year.csv"): vol[(r["platform"], r["year"])] += int(r[
 for r in rd("eco_kind_by_year.csv"):
     tot[(r["platform"], r["year"])] += int(r["models"])
     if r["kind"] != "no typed relation": kind[(r["platform"], r["year"])] += int(r["models"])
-t8 = "| Year | " + " | ".join(P) + " |\n|---|---|---|\n" + "\n".join(f"| {y}{' (to 12 Oct)' if y=='2026' else ''} | " + " | ".join(f"{vol[(p,y)]:,}" for p in P) + " |" for y in years)
+t8 = "| Year | " + " | ".join(P) + " |\n|---|---|---|\n" + "\n".join(f"| {y}{(' (to ' + _dt.date.fromisoformat(date).strftime('%-d %b') + ')') if y=='2026' else ''} | " + " | ".join(f"{vol[(p,y)]:,}" for p in P) + " |" for y in years)
 t9 = "| Year | " + " | ".join(f"{p}: typed relation, share" for p in P) + " |\n|---|---|---|\n" + "\n".join(f"| {y} | " + " | ".join((f"{kind[(p,y)]/tot[(p,y)]*100:.0f}%" if tot[(p,y)] else "–") for p in P) + " |" for y in years[1:])
 lic = collections.defaultdict(dict)
 for r in rd("eco_licence_families.csv"): lic[r["platform"]][r["licence_family"]] = float(r["share"])
@@ -42,16 +43,22 @@ for r in rd("eco_account_concentration.csv"):
 P3 = P + ["Kaggle Models"]
 t13 = "| Accounts, ranked by models | " + " | ".join(P3) + " |\n|---|---|---|---|\n" + "\n".join(f"| top {n:,} | " + " | ".join((f"{conc[p][n]*100:.1f}%" if n in conc[p] else "–") for p in P3) + " |" for n in (1, 10, 100, 1000, 10000)) + "\n| number of accounts | " + " | ".join(f"{nacc.get(p,0):,}" for p in P3) + " |"
 kp = {r["provenance_sources_present"]: int(r["models"]) for r in rd("eco_kaggle_provenance_sources.csv")}; kag = recs.get("Kaggle Models", 0)
+import datetime as _dt
+DTXT = _dt.date.fromisoformat(date).strftime("%-d %B %Y")
+_log = open(os.path.join(here, "data", date, "modelscope", "pull.log")).read()
+MS_TOTAL = int(re.findall(r"START partitioned text-generation .*?TotalCount=(\d+)", _log)[0])
+_ratio = round(recs.get('Hugging Face Hub', 0) / recs.get('ModelScope', 1))
+FRACTION = {8: "an eighth", 9: "a ninth", 10: "a tenth", 11: "an eleventh", 12: "a twelfth", 13: "a thirteenth", 14: "a fourteenth", 15: "a fifteenth"}.get(_ratio, f"one in {_ratio}")
 section = f"""<!-- eco:start -->
 ## 1a. The other repositories beside the Hub
 
-The sections above are the Hub's series. This section puts ModelScope beside it on the same method, and Kaggle Models where it has the field, so that each finding can be read as a property of the ecosystem or of one repository. Pulls of 12 October 2026, method in the annex; ModelScope's text-generation index is {ms_tg:,} of 48,730 distinct records ({ms_tg/48730*100:.0f}%), assembled from partitioned queries because the interface caps paging at 10,000, and its four other task tags are complete; Kaggle Models is {kag:,} distinct records from three sort orders of a listing that reports at most 10,000 per query.
+The sections above are the Hub's series. This section puts ModelScope beside it on the same method, and Kaggle Models where it has the field, so that each finding can be read as a property of the ecosystem or of one repository. Pulls of {DTXT}, method in the annex; ModelScope's text-generation index is {ms_tg:,} of {MS_TOTAL:,} distinct records ({ms_tg/MS_TOTAL*100:.0f}%), assembled from partitioned queries because the interface caps paging at 10,000, and its four other task tags are complete; Kaggle Models is {kag:,} distinct records from three sort orders of a listing that reports at most 10,000 per query.
 
 **Table 8. Model repositories created per year, Hub and ModelScope** (same five task tags; creation date of the repository record)
 
 {t8}
 
-ModelScope's index under the five tags is {recs.get('ModelScope',0):,} records against the Hub's {recs.get('Hugging Face Hub',0):,}, a fourteenth, and its growth starts two years later: almost nothing before 2024, then a year-on-year rise of the same shape as the Hub's. Kaggle Models lists {kag:,} models in all, without a task field, and its date is the last update rather than creation, so it is not a series here.
+ModelScope's index under the five tags is {recs.get('ModelScope',0):,} records against the Hub's {recs.get('Hugging Face Hub',0):,}, {FRACTION}, and its growth starts two years later: almost nothing before 2024, then a year-on-year rise of the same shape as the Hub's. Kaggle Models lists {kag:,} models in all, without a task field, and its date is the last update rather than creation, so it is not a series here.
 
 **Table 9. Share of new repositories that declare a typed parent relation, Hub and ModelScope**
 
@@ -79,15 +86,15 @@ The widely used fraction holds across the two repositories: with the same defini
 
 {t13}
 
-Concentration is where the repositories differ most. The Hub's index is spread over {nacc.get('Hugging Face Hub',0):,} accounts and its hundred largest hold {conc['Hugging Face Hub'].get(100,0)*100:.0f}%; ModelScope's {nacc.get('ModelScope',0):,} accounts have their hundred largest holding {conc['ModelScope'].get(100,0)*100:.0f}%, and its ten largest {conc['ModelScope'].get(10,0)*100:.0f}%, the producers and mirrors of the Chinese model families. Kaggle Models sits between. For selection this means the account name carries more information on ModelScope than on the Hub, and the forecast on account reputation in section 3 is a Hub finding.
+Concentration is where the repositories differ most. The Hub's index is spread over {nacc.get('Hugging Face Hub',0):,} accounts and its hundred largest hold {conc['Hugging Face Hub'].get(100,0)*100:.0f}%; ModelScope's {nacc.get('ModelScope',0):,} accounts have their hundred largest holding {conc['ModelScope'].get(100,0)*100:.0f}%, and its ten largest {conc['ModelScope'].get(10,0)*100:.0f}%, the producers of the Chinese model families and the accounts that re-upload them. Kaggle Models is as spread at the top as the Hub: its hundred largest accounts hold {conc['Kaggle Models'].get(100,0)*100:.0f}%. For selection this means the account name carries more information on ModelScope than on the Hub, and the forecast on account reputation in section 3 is a Hub finding.
 
 **Figures 4 to 6**, the Hub and ModelScope side by side: models created per year, the typed-relation share per year, and account concentration.
 
-![Models created per year by repository](development/charts/2026-10-12/eco1_volume_by_year_repository.png)
+![Models created per year by repository](development/charts/{date}/eco1_volume_by_year_repository.png)
 
-![Typed relation share by repository](development/charts/2026-10-12/eco2_derivative_share_by_year_repository.png)
+![Typed relation share by repository](development/charts/{date}/eco2_derivative_share_by_year_repository.png)
 
-![Account concentration by repository](development/charts/2026-10-12/eco3_account_concentration_repository.png)
+![Account concentration by repository](development/charts/{date}/eco3_account_concentration_repository.png)
 
 The registry and the redistributors, Ollama, the cloud model gardens, the packaged inference microservices and the hosted inference providers, expose no per-model index of this kind and enter the report with their catalogue sizes in the landscape item; they are the channels through which the repositories' models reach use, not places where models are published first.
 <!-- eco:end -->"""

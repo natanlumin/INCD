@@ -1,0 +1,7 @@
+platform,population,models,licence_field,base_model_field,datasets_field,licence_and_base_model,all_three,download_threshold
+Hugging Face Hub,all,670952,0.5078,0.5083,0.1498,0.3665,0.0864,0
+Hugging Face Hub,top 1000 by downloads,1000,0.897,0.584,0.109,0.559,0.041,129839
+Hugging Face Hub,top 100 by downloads,100,0.97,0.56,0.08,0.56,0.04,1940118
+ModelScope,all,66344,0.7829,0.5662,0.1321,0.4354,0.0699,0
+ModelScope,top 1000 by downloads,1000,0.908,0.488,0.08,0.473,0.034,14272
+ModelScope,top 100 by downloads,100,0.96,0.52,0.04,0.52,0.0,740514

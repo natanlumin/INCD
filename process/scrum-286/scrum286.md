@@ -1,8 +1,8 @@
 # SCRUM-286: the ecosystem in numbers
 
-Version 1, 12 October 2026. Data cut-off 12 October 2026 (the index pull described in `method-note.md`). Not yet reviewed by Lior (engineering plausibility) or Dan (security implications).
+Version 1, 12 October 2026; refreshed 3 December 2026. Data cut-off 3 December 2026 (the index pulls described in `method-note.md`). Not yet reviewed by Lior (engineering plausibility) or Dan (security implications).
 
-Sections 1, 1a, 2 and 3 are the drafted subsections for the skeleton's 3.3, 3.4 and 3.5; 1a belongs to 3.3 and 3.4 at assembly. Section 4 is what the blocked items take from here. Section 5 is the source log; platform-prefixed citations (HF-, TX-) resolve to the SCRUM-280 log. The ecosystem counted here is the platform set of the landscape item: the model repositories (Hugging Face Hub, ModelScope, Kaggle Models), the package registry and local-inference channel (Ollama), and the redistributors, cloud model gardens, packaged inference microservices and hosted inference providers, which expose no per-model index and enter with their catalogue sizes. The task relies on all of them, each with what it exposes; where a platform lacks a field the table says so. Publication counts and the provenance fields come from the repositories, with the Hub and ModelScope as the two series; use-weighted findings come from Hub downloads, the one channel with per-model counts; the registry and the redistributors are named with their catalogue sizes as the channels through which the repositories' models reach use. Sections 1 and 2 carry the Hub's series, 631,129 models across the five task tags of the report's segmentation, as the primary index; section 1a puts ModelScope beside it on the same method and Kaggle Models where it has the field, so that each finding reads as a property of the ecosystem or of one repository. Every count can be re-run with the method and cut-off date stated; figures and tables are numbered locally and renumbered at assembly. Findings in sections 1 and 2 are measured data and carry the established label; section 3 carries the forecast label throughout and is kept apart.
+Sections 1, 1a, 2 and 3 are the drafted subsections for the skeleton's 3.3, 3.4 and 3.5; 1a belongs to 3.3 and 3.4 at assembly. Section 4 is what the blocked items take from here. Section 5 is the source log; platform-prefixed citations (HF-, TX-) resolve to the SCRUM-280 log. The ecosystem counted here is the platform set of the landscape item: the model repositories (Hugging Face Hub, ModelScope, Kaggle Models), the package registry and local-inference channel (Ollama), and the redistributors, cloud model gardens, packaged inference microservices and hosted inference providers, which expose no per-model index and enter with their catalogue sizes. The task relies on all of them, each with what it exposes; where a platform lacks a field the table says so. Publication counts and the provenance fields come from the repositories, with the Hub and ModelScope as the two series; use-weighted findings come from Hub downloads, the one channel with per-model counts; the registry and the redistributors are named with their catalogue sizes as the channels through which the repositories' models reach use. Sections 1 and 2 carry the Hub's series, 670,952 models across the five task tags of the report's segmentation, as the primary index; section 1a puts ModelScope beside it on the same method and Kaggle Models where it has the field, so that each finding reads as a property of the ecosystem or of one repository. Every count can be re-run with the method and cut-off date stated; figures and tables are numbered locally and renumbered at assembly. Findings in sections 1 and 2 are measured data and carry the established label; section 3 carries the forecast label throughout and is kept apart.
 
 ## 1. Release trends and ecosystem growth
 
@@ -66,19 +66,19 @@ The item asks for "publisher concentration". The unit here is the platform accou
 <!-- eco:start -->
 ## 1a. The other repositories beside the Hub
 
-The sections above are the Hub's series. This section puts ModelScope beside it on the same method, and Kaggle Models where it has the field, so that each finding can be read as a property of the ecosystem or of one repository. Pulls of 12 October 2026, method in the annex; ModelScope's text-generation index is 48,461 of 48,730 distinct records (99%), assembled from partitioned queries because the interface caps paging at 10,000, and its four other task tags are complete; Kaggle Models is 16,123 distinct records from three sort orders of a listing that reports at most 10,000 per query.
+The sections above are the Hub's series. This section puts ModelScope beside it on the same method, and Kaggle Models where it has the field, so that each finding can be read as a property of the ecosystem or of one repository. Pulls of 3 December 2026, method in the annex; ModelScope's text-generation index is 51,043 of 51,348 distinct records (99%), assembled from partitioned queries because the interface caps paging at 10,000, and its four other task tags are complete; Kaggle Models is 23,034 distinct records from three sort orders of a listing that reports at most 10,000 per query.
 
 **Table 8. Model repositories created per year, Hub and ModelScope** (same five task tags; creation date of the repository record)
 
 | Year | Hugging Face Hub | ModelScope |
 |---|---|---|
-| 2022 | 24,881 | 68 |
-| 2023 | 68,573 | 662 |
-| 2024 | 160,062 | 9,582 |
-| 2025 | 192,770 | 30,582 |
-| 2026 (to 12 Oct) | 184,843 | 20,706 |
+| 2022 | 24,865 | 68 |
+| 2023 | 68,524 | 662 |
+| 2024 | 159,433 | 9,636 |
+| 2025 | 191,035 | 30,441 |
+| 2026 (to 3 Dec) | 227,095 | 25,537 |
 
-ModelScope's index under the five tags is 61,600 records against the Hub's 631,129, a fourteenth, and its growth starts two years later: almost nothing before 2024, then a year-on-year rise of the same shape as the Hub's. Kaggle Models lists 16,123 models in all, without a task field, and its date is the last update rather than creation, so it is not a series here.
+ModelScope's index under the five tags is 66,344 records against the Hub's 670,952, a tenth, and its growth starts two years later: almost nothing before 2024, then a year-on-year rise of the same shape as the Hub's. Kaggle Models lists 23,034 models in all, without a task field, and its date is the last update rather than creation, so it is not a series here.
 
 **Table 9. Share of new repositories that declare a typed parent relation, Hub and ModelScope**
 
@@ -87,7 +87,7 @@ ModelScope's index under the five tags is 61,600 records against the Hub's 631,1
 | 2023 | 13% | 0% |
 | 2024 | 34% | 27% |
 | 2025 | 52% | 56% |
-| 2026 | 70% | 71% |
+| 2026 | 71% | 71% |
 
 The derivative trend is the ecosystem's, not the Hub's: ModelScope records the same typed relation and shows the same rise, from a quarter of new repositories in 2024 to two thirds in 2026.
 
@@ -95,59 +95,59 @@ The derivative trend is the ecosystem's, not the Hub's: ModelScope records the s
 
 | Licence family | Hugging Face Hub | ModelScope |
 |---|---|---|
-| no licence field | 51.5% | 22.8% |
-| permissive | 37.5% | 43.7% |
-| producer licence | 4.0% | 7.6% |
-| other, stated as 'other' | 4.4% | 8.0% |
-| non-commercial | 1.5% | 2.4% |
+| no licence field | 49.2% | 21.7% |
+| permissive | 39.3% | 45.3% |
+| producer licence | 3.9% | 7.2% |
+| other, stated as 'other' | 4.8% | 7.5% |
+| non-commercial | 1.6% | 2.3% |
 | copyleft | 0.4% | 0.4% |
 | open rail | 0.3% | 0.5% |
-| other named licence | 0.3% | 14.6% |
+| other named licence | 0.3% | 15.0% |
 | stated as unknown | 0.1% | 0.0% |
 
 **Table 11. Card fields present, Hub and ModelScope**
 
 | Field | Hugging Face Hub | ModelScope |
 |---|---|---|
-| licence field | 48% | 77% |
-| base model field | 49% | 55% |
-| datasets field | 14% | 13% |
+| licence field | 51% | 78% |
+| base model field | 51% | 57% |
+| datasets field | 15% | 13% |
 
-The licence field is where the repositories differ. ModelScope's upload flow records a licence on 77% of its index against the Hub's 48%, so a blank licence is a Hub habit, not an ecosystem one. The parent and datasets fields are filled at the same low rates on both, which makes the assessment gap at selection, parent relation and training data, an ecosystem finding. Kaggle Models has one provenance field of its own, a free-text "provenance sources", present on 7% of its models.
+The licence field is where the repositories differ. ModelScope's upload flow records a licence on 78% of its index against the Hub's 51%, so a blank licence is a Hub habit, not an ecosystem one. The parent and datasets fields are filled at the same low rates on both, which makes the assessment gap at selection, parent relation and training data, an ecosystem finding. Kaggle Models has one provenance field of its own, a free-text "provenance sources", present on 9% of its models.
 
 **Table 12. Declared fields present, by population and repository** (downloads are each repository's own counter on the cut-off date)
 
 | Population | Repository | Models | Licence field | Base-model field | Datasets field | Licence and base model | All three | Download threshold |
 |---|---|---|---|---|---|---|---|---|
-| top 100 by downloads | Hugging Face Hub | 100 | 96% | 46% | 10% | 45% | 4% | 1,905,903 |
-| top 100 by downloads | ModelScope | 100 | 96% | 50% | 4% | 50% | 0% | 676,020 |
-| top 1,000 (the widely used sample) | Hugging Face Hub | 1,000 | 88% | 53% | 13% | 49% | 5% | 130,168 |
-| top 1,000 (the widely used sample) | ModelScope | 1,000 | 90% | 46% | 8% | 44% | 3% | 10,776 |
-| all models in the index | Hugging Face Hub | 631,129 | 48% | 49% | 14% | 34% | 8% | 0 |
-| all models in the index | ModelScope | 61,600 | 77% | 55% | 13% | 42% | 7% | 0 |
+| top 100 by downloads | Hugging Face Hub | 100 | 97% | 56% | 8% | 56% | 4% | 1,940,118 |
+| top 100 by downloads | ModelScope | 100 | 96% | 52% | 4% | 52% | 0% | 740,514 |
+| top 1,000 (the widely used sample) | Hugging Face Hub | 1,000 | 90% | 58% | 11% | 56% | 4% | 129,839 |
+| top 1,000 (the widely used sample) | ModelScope | 1,000 | 91% | 49% | 8% | 47% | 3% | 14,272 |
+| all models in the index | Hugging Face Hub | 670,952 | 51% | 51% | 15% | 37% | 9% | 0 |
+| all models in the index | ModelScope | 66,344 | 78% | 57% | 13% | 44% | 7% | 0 |
 
-The widely used fraction holds across the two repositories: with the same definition, a licence and a declared parent both present, the top thousand by downloads give 49% on the Hub and 44% on ModelScope, and the stricter cut with training data is below one in ten on both.
+The widely used fraction holds across the two repositories: with the same definition, a licence and a declared parent both present, the top thousand by downloads give 56% on the Hub and 47% on ModelScope, and the stricter cut with training data is below one in ten on both.
 
 **Table 13. Account concentration, by repository**
 
 | Accounts, ranked by models | Hugging Face Hub | ModelScope | Kaggle Models |
 |---|---|---|---|
-| top 1 | 0.7% | 6.0% | 0.5% |
-| top 10 | 5.6% | 34.3% | 3.5% |
-| top 100 | 18.3% | 63.4% | 13.2% |
-| top 1,000 | 37.4% | 88.7% | 40.3% |
-| top 10,000 | 64.4% | – | – |
-| number of accounts | 131,244 | 5,459 | 8,719 |
+| top 1 | 0.7% | 5.8% | 0.5% |
+| top 10 | 5.3% | 32.5% | 3.4% |
+| top 100 | 17.6% | 60.9% | 11.5% |
+| top 1,000 | 36.2% | 87.6% | 35.1% |
+| top 10,000 | 63.1% | – | 89.7% |
+| number of accounts | 140,893 | 6,057 | 12,363 |
 
-Concentration is where the repositories differ most. The Hub's index is spread over 131,244 accounts and its hundred largest hold 18%; ModelScope's 5,459 accounts have their hundred largest holding 63%, and its ten largest 34%, the producers of the Chinese model families and the accounts that re-upload them. Kaggle Models sits between. For selection this means the account name carries more information on ModelScope than on the Hub, and the forecast on account reputation in section 3 is a Hub finding.
+Concentration is where the repositories differ most. The Hub's index is spread over 140,893 accounts and its hundred largest hold 18%; ModelScope's 6,057 accounts have their hundred largest holding 61%, and its ten largest 32%, the producers of the Chinese model families and the accounts that re-upload them. Kaggle Models is as spread at the top as the Hub: its hundred largest accounts hold 12%. For selection this means the account name carries more information on ModelScope than on the Hub, and the forecast on account reputation in section 3 is a Hub finding.
 
 **Figures 4 to 6**, the Hub and ModelScope side by side: models created per year, the typed-relation share per year, and account concentration.
 
-![Models created per year by repository](development/charts/2026-10-12/eco1_volume_by_year_repository.png)
+![Models created per year by repository](development/charts/2026-12-03/eco1_volume_by_year_repository.png)
 
-![Typed relation share by repository](development/charts/2026-10-12/eco2_derivative_share_by_year_repository.png)
+![Typed relation share by repository](development/charts/2026-12-03/eco2_derivative_share_by_year_repository.png)
 
-![Account concentration by repository](development/charts/2026-10-12/eco3_account_concentration_repository.png)
+![Account concentration by repository](development/charts/2026-12-03/eco3_account_concentration_repository.png)
 
 The registry and the redistributors, Ollama, the cloud model gardens, the packaged inference microservices and the hosted inference providers, expose no per-model index of this kind and enter the report with their catalogue sizes in the landscape item; they are the channels through which the repositories' models reach use, not places where models are published first.
 <!-- eco:end -->
@@ -244,7 +244,7 @@ What this implies for assessment burden, as the authors' assessment:
 
 ## 5. Source log
 
-Research cut-off 12 October 2026. Platform-prefixed citations resolve to the SCRUM-280 log, section 3 of `../scrum-280/scrum280.md` (HF-13 Hub OpenAPI, HF-14 Model cards and licences, HF-15 Getting started with repositories, TX-01 Hub search counts, TX-16 base-only filter).
+Research cut-off 3 December 2026. Platform-prefixed citations resolve to the SCRUM-280 log, section 3 of `../scrum-280/scrum280.md` (HF-13 Hub OpenAPI, HF-14 Model cards and licences, HF-15 Getting started with repositories, TX-01 Hub search counts, TX-16 base-only filter).
 
 | ID | Source | URL | Date or version on page | Verified |
 |---|---|---|---|---|

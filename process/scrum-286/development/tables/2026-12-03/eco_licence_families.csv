@@ -1,0 +1,19 @@
+platform,licence_family,models,share
+Hugging Face Hub,copyleft,2920,0.0044
+Hugging Face Hub,no licence field,330246,0.4922
+Hugging Face Hub,non-commercial,10837,0.0162
+Hugging Face Hub,open rail,2178,0.0032
+Hugging Face Hub,other named licence,1942,0.0029
+Hugging Face Hub,"other, stated as 'other'",32148,0.0479
+Hugging Face Hub,permissive,263930,0.3934
+Hugging Face Hub,producer licence,26249,0.0391
+Hugging Face Hub,stated as unknown,502,0.0007
+ModelScope,copyleft,260,0.0039
+ModelScope,no licence field,14401,0.2171
+ModelScope,non-commercial,1525,0.023
+ModelScope,open rail,338,0.0051
+ModelScope,other named licence,9965,0.1502
+ModelScope,"other, stated as 'other'",4980,0.0751
+ModelScope,permissive,30057,0.453
+ModelScope,producer licence,4796,0.0723
+ModelScope,stated as unknown,22,0.0003

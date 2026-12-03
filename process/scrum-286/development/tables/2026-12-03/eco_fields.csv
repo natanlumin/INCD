@@ -1,0 +1,13 @@
+platform,field,present,models,share
+Hugging Face Hub,base model field,False,329935,0.4917
+Hugging Face Hub,base model field,True,341017,0.5083
+Hugging Face Hub,datasets field,False,570433,0.8502
+Hugging Face Hub,datasets field,True,100519,0.1498
+Hugging Face Hub,licence field,False,330246,0.4922
+Hugging Face Hub,licence field,True,340706,0.5078
+ModelScope,base model field,False,28783,0.4338
+ModelScope,base model field,True,37561,0.5662
+ModelScope,datasets field,False,57583,0.8679
+ModelScope,datasets field,True,8761,0.1321
+ModelScope,licence field,False,14401,0.2171
+ModelScope,licence field,True,51943,0.7829

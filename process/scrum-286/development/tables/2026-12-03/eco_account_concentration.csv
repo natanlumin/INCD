@@ -1,0 +1,18 @@
+platform,top_n_accounts,models,share
+Hugging Face Hub,1,4566,0.0068
+Hugging Face Hub,10,35755,0.0533
+Hugging Face Hub,100,118114,0.176
+Hugging Face Hub,1000,243183,0.3624
+Hugging Face Hub,10000,423467,0.6311
+Hugging Face Hub,number of accounts,140893,
+ModelScope,1,3815,0.0575
+ModelScope,10,21531,0.3245
+ModelScope,100,40414,0.6092
+ModelScope,1000,58109,0.8759
+ModelScope,number of accounts,6057,
+Kaggle Models,1,124,0.0054
+Kaggle Models,10,775,0.0336
+Kaggle Models,100,2656,0.1153
+Kaggle Models,1000,8079,0.3507
+Kaggle Models,10000,20671,0.8974
+Kaggle Models,number of accounts,12363,

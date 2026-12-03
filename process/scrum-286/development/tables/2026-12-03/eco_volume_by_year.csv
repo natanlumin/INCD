@@ -1,0 +1,53 @@
+platform,year,task,models
+Hugging Face Hub,2022,feature-extraction,2239
+Hugging Face Hub,2022,image-text-to-text,229
+Hugging Face Hub,2022,sentence-similarity,1095
+Hugging Face Hub,2022,text-classification,12521
+Hugging Face Hub,2022,text-generation,8781
+Hugging Face Hub,2023,feature-extraction,3153
+Hugging Face Hub,2023,image-text-to-text,1575
+Hugging Face Hub,2023,sentence-similarity,1630
+Hugging Face Hub,2023,text-classification,29970
+Hugging Face Hub,2023,text-generation,32196
+Hugging Face Hub,2024,feature-extraction,4125
+Hugging Face Hub,2024,image-text-to-text,4179
+Hugging Face Hub,2024,sentence-similarity,4649
+Hugging Face Hub,2024,text-classification,32775
+Hugging Face Hub,2024,text-generation,113705
+Hugging Face Hub,2025,feature-extraction,5541
+Hugging Face Hub,2025,image-text-to-text,10774
+Hugging Face Hub,2025,sentence-similarity,7045
+Hugging Face Hub,2025,text-classification,30926
+Hugging Face Hub,2025,text-generation,136749
+Hugging Face Hub,2026,feature-extraction,7560
+Hugging Face Hub,2026,image-text-to-text,34051
+Hugging Face Hub,2026,sentence-similarity,6498
+Hugging Face Hub,2026,text-classification,24233
+Hugging Face Hub,2026,text-generation,154753
+Kaggle Models,2023,all,283
+Kaggle Models,2024,all,8954
+Kaggle Models,2025,all,3271
+Kaggle Models,2026,all,10526
+ModelScope,2022,feature-extraction,1
+ModelScope,2022,sentence-similarity,13
+ModelScope,2022,text-classification,23
+ModelScope,2022,text-generation,31
+ModelScope,2023,feature-extraction,4
+ModelScope,2023,sentence-similarity,38
+ModelScope,2023,text-classification,35
+ModelScope,2023,text-generation,585
+ModelScope,2024,feature-extraction,329
+ModelScope,2024,image-text-to-text,518
+ModelScope,2024,sentence-similarity,266
+ModelScope,2024,text-classification,602
+ModelScope,2024,text-generation,7921
+ModelScope,2025,feature-extraction,639
+ModelScope,2025,image-text-to-text,3030
+ModelScope,2025,sentence-similarity,314
+ModelScope,2025,text-classification,1140
+ModelScope,2025,text-generation,25318
+ModelScope,2026,feature-extraction,399
+ModelScope,2026,image-text-to-text,6771
+ModelScope,2026,sentence-similarity,379
+ModelScope,2026,text-classification,871
+ModelScope,2026,text-generation,17117

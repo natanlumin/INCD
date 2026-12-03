@@ -32,7 +32,7 @@ vol = collections.Counter()
 for r in rd("eco_volume_by_year.csv"):
     if r["platform"] != "Kaggle Models": vol[(r["platform"], r["year"])] += int(r["models"])
 series = [p for p in ("Hugging Face Hub", "ModelScope") if any(k[0] == p for k in vol)]
-grouped("eco1_volume_by_year_repository", "Model repositories created per year, by model repository", f"Five task tags of the report's segmentation; creation date of the repository record. Pulls of {date}.", years, series, vol, lambda v: f"{v:,.0f}", "2026 covers 1 January to 12 October. Higher = more models created.")
+grouped("eco1_volume_by_year_repository", "Model repositories created per year, by model repository", f"Five task tags of the report's segmentation; creation date of the repository record. Pulls of {date}.", years, series, vol, lambda v: f"{v:,.0f}", f"2026 covers 1 January to {datetime.date.fromisoformat(date).strftime('%-d %B')}. Higher = more models created.")
 kind = collections.Counter(); tot = collections.Counter()
 for r in rd("eco_kind_by_year.csv"):
     tot[(r["platform"], r["year"])] += int(r["models"])
