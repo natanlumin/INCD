@@ -4,7 +4,7 @@ Cut-off date: 12 October 2026 for all three repositories. Hub pull 14:50 to 15:0
 
 ## What was pulled
 
-The model index for the five task tags that the segmentation of SCRUM-280 (Table 4) counts: the generative row (`text-generation`), its modality qualifier (`image-text-to-text`), the classification row (`text-classification`) and the embedding row (`feature-extraction`, `sentence-similarity`). Everything else on the Hub, image generation, speech, vision, and so on, is outside the report's segmentation and was not pulled.
+The model index for the five task tags that the segmentation of SCRUM-280 (Table 4) counts: the generative row (`text-generation`), its input qualifier (`image-text-to-text`), the classification row (`text-classification`) and the embedding row (`feature-extraction`, `sentence-similarity`). Everything else on the Hub, image generation, speech, vision, and so on, is outside the report's segmentation and was not pulled.
 
 Request, one per task tag, followed through the `Link: rel="next"` cursor until exhausted:
 
