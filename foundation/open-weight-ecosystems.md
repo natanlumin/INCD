@@ -77,14 +77,14 @@ release. Where a producer's releases sit under different licences, the row says 
 
 | Producer | Open releases | Licence class | In possession, commercial use | By proxy |
 |---|---|---|---|---|
-| Meta | Llama family, Llama 4 current | open weights under a community licence with use restrictions, one per generation | yes, within the licence | third-party hosts; no Meta-hosted Llama endpoint found at the cut-off |
-| Mistral | Mistral Large, Small, Medium, Ministral and successors | split: permissive (Apache 2.0) for most current releases; a modified MIT licence with a revenue cut-off for one; non-commercial or research-only licences for others | yes for the Apache releases; within the cut-off or not at all for the others | own endpoint and third-party hosts |
+| Meta | Muse Spark Open current; Llama family, Llama 4 | open weights with use restrictions: the Muse Model License, an MIT-style grant with a Model-as-a-Service clause, for Muse Spark Open; a community licence per Llama generation | yes, within the licence | own endpoint for Muse, none for Llama; third-party hosts |
+| Mistral | Mistral Large, Small, Medium, Ministral and successors | split: permissive (Apache 2.0) for most current releases; modified MIT licences, with a Model-as-a-Service clause for Large 4 and a revenue cut-off for Medium 3.5; non-commercial or research-only licences for others | yes for the Apache releases; within the licence or not at all for the others | own endpoint and third-party hosts |
 | Cohere | Command A family, Command A+, Aya | split: non-commercial (CC BY-NC 4.0) for Command A and its variants; permissive (Apache 2.0) for Command A+ | no for the CC BY-NC releases; yes for Command A+ | own endpoint |
 | Alibaba (Qwen) | Qwen family | split: permissive (Apache 2.0) for most sizes; the largest under Qwen's own licences with use restrictions | yes for the Apache releases; within the restrictions for the others | own endpoint (Alibaba Cloud Model Studio) and third-party hosts |
 | DeepSeek | V3, R1 and successors | permissive (MIT) | yes | own endpoint and third-party hosts |
 | Google | Gemma family, Gemma 4 current | split by generation: permissive (Apache 2.0) for Gemma 4; open weights under the Gemma Terms of Use for earlier generations | yes for Gemma 4; within the terms for earlier generations | own endpoint and third-party hosts |
 | Microsoft | Phi family, Phi-4 current | permissive (MIT) | yes | own endpoint (Microsoft Foundry) and third-party hosts |
-| NVIDIA | Nemotron family, Nemotron 3 current | NVIDIA's own licences: the NVIDIA Nemotron Open Model License for Nemotron 3; the NVIDIA Open Model License for earlier releases, whose rights end if a safety guardrail is bypassed without a similar one | yes, within the licence | own endpoint (NIM) and third-party hosts |
+| NVIDIA | Nemotron family, Nemotron 3.5 current | permissive OpenMDW-1.1 for Nemotron 3.5; NVIDIA's own licences for earlier releases: the NVIDIA Nemotron Open Model License for Nemotron 3; the NVIDIA Open Model License before it, whose rights end if a safety guardrail is bypassed without a similar one | yes, within the licence | own endpoint (NIM) and third-party hosts |
 
 The licence column is the one that earns the table: "open" spans permissive, restricted-commercial
 and research-only, and an organisation that buys accelerators needs to know which it holds before it
