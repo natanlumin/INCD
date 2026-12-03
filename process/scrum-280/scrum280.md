@@ -35,7 +35,7 @@ glossary is the place where the expansions are listed for the whole report.
 | ARN | Amazon Resource Name |
 | AUP | acceptable-use policy |
 | AWS | Amazon Web Services |
-| BYOK | bring your own key, calling a hosted model with the customer's own provider key |
+| BYOK | bring your own key, calling a hosted model with the customer's own serving provider key |
 | CDN | content delivery network |
 | CLI | command-line interface |
 | CN | ModelScope's China site (modelscope.cn) as against its international site |
@@ -104,14 +104,14 @@ the platform enforces or verifies; a field the publisher fills in freely is mark
 Between the repository and the organisation that runs a model sit redistributors, which repackage a
 published model for a particular way of running it. What they hand over is either a file or a key: the
 organisation then holds the model in possession, running it on an inference server it operates, or by
-proxy, calling a provider's copy through an API. The licence is the same in both cases; what differs is
+proxy, calling a serving provider's copy through an API. The licence is the same in both cases; what differs is
 what the organisation can inspect, what it is accountable for and which tests it can run at all. The
 line runs through platforms, not between them: Hugging Face hands out files and sells an API over them
 [HF-18], NVIDIA ships containers and hosts endpoints for the same models [CG-13], and the cloud gardens
 do both [CG-01, CG-04, CG-08].
 
 Table 2 records the same four properties for the redistributors, one row per kind the glossary names,
-and Table 3 opens the cloud-garden row into its four providers, whose controls differ more than any
+and Table 3 opens the cloud-garden row into its four redistributors, whose controls differ more than any
 other group's. Together AI stands for the hosted inference providers; Fireworks, Groq and OpenRouter,
 named beside it in the foundation document, were not examined.
 
@@ -188,7 +188,7 @@ the model-type table, 2.3, Table 7. A cell holds one of three values:
 
 The share is read from Table 5, the Hub's model search by task tag and library tag as at 6 October 2026
 [TX-01]; the PyTorch tag marks repositories that carry pickle weights. The generative row is measured
-on text-generation, the embedding row on both of its tags, the modality qualifier on image-text-to-text
+on text-generation, the embedding row on both of its tags, the input qualifier on image-text-to-text
 and the precision qualifier on the 4-bit tag across all tasks.
 
 **Table 4. The segmentation: model type against artefact format.** Row and column terms as the glossary

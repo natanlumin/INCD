@@ -159,7 +159,7 @@ assessment of a model meets them.</p>
 <p><em>Read at: S1, Q1.1, on e1.1 and e1.2 (SCRUM-284).</em></p>
 <p>The repository guarantees which account uploaded a file (SCRUM-281) and when (SCRUM-284, section 1.1). It does not
 guarantee that the account is the producer (SCRUM-281) whose name appears in the repository's title: organisations group
-accounts with no identity-proof step on the documentation page (Hugging Face, Organizations) [SC‑29]. The one
+accounts with no identity-proof step on the documentation page (Hugging Face, Organizations) [SC-29]. The one
 verification the platform documents is a badge for organisations on its paid plans that verify a domain name
 and require admin approval for members with matching e-mail addresses (Hugging Face, Advanced Security)
 [AT-05]. Signed commits bind a commit to a key on the account, treated under P5. A publisher can also plant an
@@ -188,7 +188,7 @@ training data cannot be tested reliably either (Part 5).</p>
 <p>A model card reports a model's intended use and its evaluation across conditions (Mitchell et al., FAT*
 2019) [AT-16]. On the primary model repository (SCRUM-281) it is a README with machine-read metadata, licence,
 datasets, base model, which the platform uses for filters and to infer the relation to a parent (Hugging
-Face, Model Cards) [AT-04]. The card is best practice, not a requirement (Hugging Face, Getting Started with Repositories) [HF‑15]. The structured fields can be
+Face, Model Cards) [AT-04]. The card is best practice, not a requirement (Hugging Face, Getting Started with Repositories) [HF-15]. The structured fields can be
 checked for presence and form; their content, the base model included, is the uploader's statement
 (SCRUM-286, section 1.1). Whether a declared parent is the real one can be tested in part: black-box
 provenance testing identified derived models with high precision where the derivation preserves output
@@ -210,14 +210,14 @@ it; the minimum-elements report names SPDX and CycloneDX among them [AT-27].</p>
 <ul>
 <li><strong>CycloneDX</strong>, published as an international standard by Ecma International (ECMA-424) [AT-28].
   Machine-learning models have been a component type since its version 1.5, with a model card section recording
-  datasets, training parameters and provenance (CycloneDX ML-BOM) [SC‑25, AT-06].</li>
+  datasets, training parameters and provenance (CycloneDX ML-BOM) [SC-25, AT-06].</li>
 <li><strong>SPDX</strong>, published as an international standard by ISO and IEC (ISO/IEC 5962:2021, as its maintainers
   state) [AT-29]. Its version 3.0.1 has an AI profile and a dataset profile recording training information,
   limitations, known bias and data collection (SPDX 3.0.1) [AT-07].</li>
 </ul>
 <p><strong>Who asks for one, and who ships one.</strong> The secure development profile for generative and foundation models asks producers to track the
 provenance of a model, its components and derivatives, and to consider disclosing the provenance of training
-data (NIST SP 800-218A, PS.3.2) [AT-09]. A vendor channel ships one with each image it publishes (NVIDIA NGC)
+data (NIST SP 800-218A, PS.3.2) [AT-09]. A redistributor ships one with each image it publishes (NVIDIA NGC)
 [CG-11]. How many open-source models (SCRUM-281) ship one is not established.</p>
 <p><strong>Rating: moderate.</strong> The format can be validated; the content is declared by whoever wrote it.</p>
 <h3>P5. Cryptographic signing and attestation</h3>
@@ -226,7 +226,7 @@ data (NIST SP 800-218A, PS.3.2) [AT-09]. A vendor channel ships one with each im
 model was published by the expected source and has not been changed since (OpenSSF Model Signing) [AT-10,
 AT-11]. A commit on the primary repository is marked verified when it is signed with a key on the uploading
 account; unsigned commits carry no status, and git itself does not authenticate commit authors (Hugging Face,
-Signing commits with GPG) [AT-03, HF‑11]. One vendor signs every model it publishes on its catalogue with the
+Signing commits with GPG) [AT-03, HF-11]. One redistributor signs every model it publishes on its catalogue with the
 OpenSSF format (NVIDIA NGC and NIM) [AT-12]; a code platform signs build attestations with Sigstore and
 states that they are not a guarantee that an artefact is secure (GitHub artifact attestations) [AT-13]. The
 build-provenance standard does not address models or training data (SLSA v1.1) [AT-14]. On the primary model
@@ -238,7 +238,7 @@ present.</p>
 <h3>P6. Licence lineage</h3>
 <p><em>Read at: S1, Q1.4, on e1.7 (SCRUM-284).</em></p>
 <p>A licence field can be added to any repository, and <code>unknown</code> and <code>other</code> are valid values (Hugging Face,
-Licenses) [AT-08]; the field may be left blank (Hugging Face, Getting Started with Repositories) [HF‑15]. Lineage is the chain of licences from a base model
+Licenses) [AT-08]; the field may be left blank (Hugging Face, Getting Started with Repositories) [HF-15]. Lineage is the chain of licences from a base model
 through its derivatives, and it runs along the declared parent relation, which nothing verifies (P3). On
 dataset hosting sites, licences were omitted for more than 70 per cent of datasets and wrong for more than
 half (Longpre et al., Nature Machine Intelligence 2024) [AT-20]; licences were found inconsistent between
@@ -262,10 +262,10 @@ and the susceptibility half of direct injection and jailbreaks (T15, T17). The t
 <p>Behaviour that appears only on a trigger the planter chose (T10), including one that appears only once the
 model is quantised (T13). No record carries it, since the only party who knows it is the one who planted it.
 Statistical scanners exist for both. A search can find a trigger in a classifier (Liu et al., IEEE S&amp;P 2022)
-[TH‑13], and a scan that inverts the backdoor's target rather than its trigger finds backdoors in generative
-models with black-box access (Shen et al., IEEE S&amp;P 2025) [TH‑53]. Recovering the planted trigger itself in a
-generative model is close to random (Maloyan et al. 2024, preprint) [TH‑14], and detectors fail when the
-backdoor is trained differently (Yan et al., EMNLP 2025) [TH‑12]. A quantisation trigger is found, if at all,
+[TH-13], and a scan that inverts the backdoor's target rather than its trigger finds backdoors in generative
+models with black-box access (Shen et al., IEEE S&amp;P 2025) [TH-53]. Recovering the planted trigger itself in a
+generative model is close to random (Maloyan et al. 2024, preprint) [TH-14], and detectors fail when the
+backdoor is trained differently (Yan et al., EMNLP 2025) [TH-12]. A quantisation trigger is found, if at all,
 by testing the quantised copy against full precision. A scan gives evidence with an error rate, within the
 kinds of backdoor and the search it covers: it can find a backdoor, and a clean result lowers the likelihood
 of one, but it cannot show that none is there.</p>
@@ -282,8 +282,8 @@ safeguard's boundary moves under jailbreaks (T17) and is removed by tampering (T
 <p>Whether the model's behaviour holds under adversarial inputs, changed generation settings and reduced
 precision. No record carries it, because it depends on inputs and settings the producer did not try. The
 official taxonomy records that quantised models inherit the original's weaknesses and add their own (NIST AI
-100-2, section 4.2.4) [TH‑03], and that changing generation settings alone can break a safeguard (Huang et
-al., ICLR 2024) [TH‑42]. Robustness is tested against the attacks the tester knows (T16, T17) and holds only
+100-2, section 4.2.4) [TH-03], and that changing generation settings alone can break a safeguard (Huang et
+al., ICLR 2024) [TH-42]. Robustness is tested against the attacks the tester knows (T16, T17) and holds only
 for them; every defence in the cited jailbreak literature was broken by a later attack (threats document,
 T17).</p>
 <h3>D5. Latent contamination</h3>
@@ -294,7 +294,7 @@ record carries it, because the training data is declared at best (P2). Poisoning
 tested as behaviour, D1 and D2. Evaluation contamination is tested by comparing performance across benchmarks,
 and existing detection methods for it can be evaded and fail to quantify it (Dekoninck et al., NeurIPS 2024)
 [AT-15]; whether a given record was in the training data cannot be established reliably on large generative
-models (Duan et al., COLM 2024) [TH‑50].</p>
+models (Duan et al., COLM 2024) [TH-50].</p>
 <h2>Part 4. The split table</h2>
 <p>Table 3 places the eleven properties on the line. "In possession" and "by proxy (SCRUM-281)" say whether the evidence
 exists for an organisation that holds the file (SCRUM-281) and for one that holds only a key (SCRUM-284, Table 1).</p>
@@ -437,12 +437,12 @@ internals.</p>
 <ul>
 <li><strong>The training data actually used.</strong> It is declared at best, in a summary if the law requires one
   (EU AI Act, Article 53; European Commission template) [AT-01, AT-02]; it cannot be read from the file (SCRUM-281); and testing whether a given record was used is not
-  reliable on large generative models (Duan et al., COLM 2024) [TH‑50].</li>
+  reliable on large generative models (Duan et al., COLM 2024) [TH-50].</li>
 <li><strong>That a model carries no trigger, as a certainty.</strong> Statistical scanners exist and find backdoors in
   classifiers and generative models with the error rates their evaluations report (Liu et al., IEEE S&amp;P 2022;
-  Shen et al., IEEE S&amp;P 2025) [TH‑13, TH‑53]. A clean scan is evidence within the kinds of backdoor and the
+  Shen et al., IEEE S&amp;P 2025) [TH-13, TH-53]. A clean scan is evidence within the kinds of backdoor and the
   search it covers, not proof: a planted trigger may not be recoverable, and detectors fail on backdoors
-  trained differently (Maloyan et al. 2024, preprint; Yan et al., EMNLP 2025) [TH‑14, TH‑12]. Absence is
+  trained differently (Maloyan et al. 2024, preprint; Yan et al., EMNLP 2025) [TH-14, TH-12]. Absence is
   testable statistically and attestable not at all.</li>
 <li><strong>The full extent of what a model can do.</strong> A capability test gives a lower bound, and a model can be made
   to hide what it can do (van der Weij et al., ICLR 2025) [AT-24].</li>
@@ -661,14 +661,14 @@ stage, S1 to S4; k numbers the questions or items of that stage.</p>
 <td>Official</td>
 <td>Signing commits with GPG; Hugging Face Hub documentation</td>
 <td>https://huggingface.co/docs/hub/security-gpg</td>
-<td>[CHECKED] git "does not authenticate the actual commit authors"; verified when signed and the key is on the account. Live page, read after the research cut-off; the feature is recorded before it in HF‑11</td>
+<td>[CHECKED] git "does not authenticate the actual commit authors"; verified when signed and the key is on the account. Live page, read after the research cut-off; the feature is recorded before it in HF-11</td>
 </tr>
 <tr>
 <td>AT-04</td>
 <td>Official</td>
 <td>Model Cards; Hugging Face Hub documentation</td>
 <td>https://huggingface.co/docs/hub/model-cards</td>
-<td>[CHECKED] README with YAML metadata: license, datasets, base_model; the Hub infers the relation (adapter, merge, quantized, finetune); metadata entered by the author. Recorded before the cut-off in HF‑14 and EC‑02</td>
+<td>[CHECKED] README with YAML metadata: license, datasets, base_model; the Hub infers the relation (adapter, merge, quantized, finetune); metadata entered by the author. Recorded before the cut-off in HF-14 and EC-02</td>
 </tr>
 <tr>
 <td>AT-05</td>
@@ -682,7 +682,7 @@ stage, S1 to S4; k numbers the questions or items of that stage.</p>
 <td>Official</td>
 <td>CycloneDX 1.6 JSON reference, modelCard; ML-BOM capability; OWASP CycloneDX</td>
 <td>https://cyclonedx.org/docs/1.6/json/ ; https://cyclonedx.org/capabilities/mlbom/</td>
-<td>[CHECKED] model card section "typically contain[s] the training parameters, which datasets were used to train the model"; datasets "used to train and evaluate the model"; documents provenance of datasets. ML-BOM introduced in 1.5 (SC‑25)</td>
+<td>[CHECKED] model card section "typically contain[s] the training parameters, which datasets were used to train the model"; datasets "used to train and evaluate the model"; documents provenance of datasets. ML-BOM introduced in 1.5 (SC-25)</td>
 </tr>
 <tr>
 <td>AT-07</td>
@@ -696,7 +696,7 @@ stage, S1 to S4; k numbers the questions or items of that stage.</p>
 <td>Official</td>
 <td>Licenses; Hugging Face Hub documentation</td>
 <td>https://huggingface.co/docs/hub/repositories-licenses</td>
-<td>[CHECKED] a licence can be added to any repository; identifiers include unknown and other. Recorded before the cut-off in HF‑14</td>
+<td>[CHECKED] a licence can be added to any repository; identifiers include unknown and other. Recorded before the cut-off in HF-14</td>
 </tr>
 <tr>
 <td>AT-09</td>
@@ -717,7 +717,7 @@ stage, S1 to S4; k numbers the questions or items of that stage.</p>
 <td>Official</td>
 <td>model-transparency (model_signing); Sigstore and OpenSSF</td>
 <td>https://github.com/sigstore/model-transparency</td>
-<td>[CHECKED] signs (path, digest) pairs in an in-toto statement; aims to show the model "hasn't been tampered with after training"; no claim about behaviour. See also SC‑24</td>
+<td>[CHECKED] signs (path, digest) pairs in an in-toto statement; aims to show the model "hasn't been tampered with after training"; no claim about behaviour. See also SC-24</td>
 </tr>
 <tr>
 <td>AT-12</td>
@@ -905,19 +905,19 @@ a peer-reviewed count of models on a public repository carrying an OpenSSF or Si
 <td>process/scrum-286/scrum286.md</td>
 </tr>
 <tr>
-<td>T9 to T21; "the threats document"; [TH‑nn]</td>
+<td>T9 to T21; "the threats document"; [TH-nn]</td>
 <td>model-integrity and inference-time threats and their sources</td>
 <td>SCRUM-288</td>
 <td>process/scrum-288/scrum288.md</td>
 </tr>
 <tr>
-<td>[SC‑nn]</td>
+<td>[SC-nn]</td>
 <td>supply-chain sources</td>
 <td>supply-chain document, source log</td>
 <td>process/huggingface/hub-supply-chain-threats.md</td>
 </tr>
 <tr>
-<td>[HF‑nn], [CG-nn]</td>
+<td>[HF-nn], [CG-nn]</td>
 <td>Hugging Face and NVIDIA sources</td>
 <td>SCRUM-280</td>
 <td>process/scrum-280/scrum280.md</td>

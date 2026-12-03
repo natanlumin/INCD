@@ -22,7 +22,7 @@ The Hugging Face Hub, the main model repository, held 631,129 model repositories
 
 ![Models created per quarter by task tag](development/charts/2026-10-12/chart1_volume_by_quarter.png)
 
-Three things in the quarterly series matter for assessment. Text generation is the volume: about 40,000 new repositories a quarter through 2026. Image-and-text input, the modality qualifier of the segmentation, is the growth: 2,840 in the third quarter of 2025, 10,695 in the third quarter of 2026, nearly fourfold in a year, and already a quarter of the text-generation rate. Classification and embedding models are flat to falling in count while remaining the bulk of what is deployed by download, which is where the widely used sample of section 2 looks.
+Three things in the quarterly series matter for assessment. Text generation is the volume: about 40,000 new repositories a quarter through 2026. Image-and-text input, the input qualifier of the segmentation, is the growth: 2,840 in the third quarter of 2025, 10,695 in the third quarter of 2026, nearly fourfold in a year, and already a quarter of the text-generation rate. Classification and embedding models are flat to falling in count while remaining the bulk of what is deployed by download, which is where the widely used sample of section 2 looks.
 
 ### 1.1 Derivative and quantised variants
 
@@ -139,7 +139,7 @@ The widely used fraction holds across the two repositories: with the same defini
 | top 10,000 | 64.4% | – | – |
 | number of accounts | 131,244 | 5,459 | 8,719 |
 
-Concentration is where the repositories differ most. The Hub's index is spread over 131,244 accounts and its hundred largest hold 18%; ModelScope's 5,459 accounts have their hundred largest holding 63%, and its ten largest 34%, the producers and mirrors of the Chinese model families. Kaggle Models sits between. For selection this means the account name carries more information on ModelScope than on the Hub, and the forecast on account reputation in section 3 is a Hub finding.
+Concentration is where the repositories differ most. The Hub's index is spread over 131,244 accounts and its hundred largest hold 18%; ModelScope's 5,459 accounts have their hundred largest holding 63%, and its ten largest 34%, the producers of the Chinese model families and the accounts that re-upload them. Kaggle Models sits between. For selection this means the account name carries more information on ModelScope than on the Hub, and the forecast on account reputation in section 3 is a Hub finding.
 
 **Figures 4 to 6**, the Hub and ModelScope side by side: models created per year, the typed-relation share per year, and account concentration.
 

@@ -184,7 +184,7 @@ it; the minimum-elements report names SPDX and CycloneDX among them [AT-27].
 
 **Who asks for one, and who ships one.** The secure development profile for generative and foundation models asks producers to track the
 provenance of a model, its components and derivatives, and to consider disclosing the provenance of training
-data (NIST SP 800-218A, PS.3.2) [AT-09]. A vendor channel ships one with each image it publishes (NVIDIA NGC)
+data (NIST SP 800-218A, PS.3.2) [AT-09]. A redistributor ships one with each image it publishes (NVIDIA NGC)
 [CG-11]. How many open-source models (SCRUM-281) ship one is not established.
 
 **Rating: moderate.** The format can be validated; the content is declared by whoever wrote it.
@@ -197,7 +197,7 @@ A model signature covers a manifest listing every file by its hash, so that a re
 model was published by the expected source and has not been changed since (OpenSSF Model Signing) [AT-10,
 AT-11]. A commit on the primary repository is marked verified when it is signed with a key on the uploading
 account; unsigned commits carry no status, and git itself does not authenticate commit authors (Hugging Face,
-Signing commits with GPG) [AT-03, HF-11]. One vendor signs every model it publishes on its catalogue with the
+Signing commits with GPG) [AT-03, HF-11]. One redistributor signs every model it publishes on its catalogue with the
 OpenSSF format (NVIDIA NGC and NIM) [AT-12]; a code platform signs build attestations with Sigstore and
 states that they are not a guarantee that an artefact is secure (GitHub artifact attestations) [AT-13]. The
 build-provenance standard does not address models or training data (SLSA v1.1) [AT-14]. On the primary model

@@ -2,7 +2,8 @@
 
 **Scope.** This document covers the supply-chain and artefact-level threats to an open-source model, read
 through the primary model repository (SCRUM-281), the Hugging Face Hub. The Hub is the primary repository by
-the ecosystem quantification (SCRUM-286), the other repositories examined are largely mirrors of it, and every
+the ecosystem quantification (SCRUM-286): ModelScope's index is about a fourteenth of the Hub's, and mirroring
+between the repositories is not established (SCRUM-280, section 1.1). Every
 research study cited here measured the Hub. Whether the same threats exist on the other repositories is
 treated in its own part rather than assumed, because the repositories differ in what they guarantee and in
 what they scan.
@@ -67,7 +68,7 @@ published to [CG-12, GH-06].
 
 **The organisation may never hold the file.** By proxy, a serving provider (SCRUM-281) does the downloading and the loading,
 and the organisation inherits every choice above without seeing it. The Hub itself is now also a serving
-provider: a request to a model on the Hub can be routed to one of eighteen partner providers, with the fastest
+provider: a request to a model on the Hub can be routed to one of eighteen partner serving providers, with the fastest
 selected by default, and Inference Endpoints pull the weights into a container the organisation never sees
 [SC-27, HF-18]. "Download" and "call" are no longer different acts with different threats; they are the same
 supply chain with the loading step moved out of sight.
@@ -103,7 +104,7 @@ assumed either way.
 | Gating and visibility | the owner may require login and a request before download, approve manually or automatically, restrict by geography, and revoke without notice; the owner may make the repository private | the owning account | that an ungated download of a gated repository is refused; that a private repository is not served to others | who the approved requesters are beyond the username and e-mail they share; that access, once granted, persists | HF-12 |
 | Access tokens and secrets scanning | tokens with read, write or fine-grained roles that authenticate the client; a scan on each push for leaked secrets in uploaded content | the uploader; the platform for the scan | that a token's role bounds what the client may do; that a verified leaked secret triggers an e-mail to the owner | that a leaked token is noticed before it is used; the secrets scan notifies and does not block | SC-03, SC-04 |
 | Distribution mechanism | the hub client library, the hf command line, or git with the storage extensions; also the libraries that download implicitly when given a model name | the organisation, through software the Hub publishes | that the bytes received match the recorded hash; that a pinned revision returns that revision | that an unpinned name returns the reviewed file; the libraries advise pinning a full commit hash and most callers do not | HF-17, SV-15 |
-| Inference Providers and Inference Endpoints | the Hub's own serving: a request to a model page or API routed to one of eighteen partner providers, the fastest selected by default; or a managed endpoint that pulls the weights into a container | the platform and its partners | that the request was served under the Hub's account and billing | which partner served it unless the caller pins one; what the partner loaded and how; the organisation receives an API, not a file, and holds the model by proxy (SCRUM-281) | SC-27, HF-18 |
+| Inference Providers and Inference Endpoints | the Hub's own serving: a request to a model page or API routed to one of eighteen partner serving providers, the fastest selected by default; or a managed endpoint that pulls the weights into a container | the platform and its partners | that the request was served under the Hub's account and billing | which partner served it unless the caller pins one; what the partner loaded and how; the organisation receives an API, not a file, and holds the model by proxy (SCRUM-281) | SC-27, HF-18 |
 | Moderation and takedown | the content policy with five prohibited categories including malware, a report channel, graduated actions from an edit request to removal, and a public log of takedown notices | the platform, at its sole discretion | that the takedown log is public | that a reported repository is removed, or when; that a repository the organisation depends on will remain available | HF-01, HF-02, HF-04 |
 
 ### 1.3 Reading the table
@@ -278,7 +279,7 @@ run on the organisation's machine.
 
 The first is custom modelling code. A model whose architecture is not in the transformers library ships its
 own modelling and configuration modules in the repository, and loading it requires the caller to set
-trust_remote_code [SC-08, LC-01]. The vendors describe the option in plain terms: it "will execute on your
+trust_remote_code [SC-08, LC-01]. The maintainers describe the option in plain terms: it "will execute on your
 local machine arbitrary code present in the model repository (SCRUM-281)" [SV-14]. The Hub displays these files like any
 other and scans them with the antivirus pass only; nothing marks a repository as one that requires the option
 except the card, if the uploader wrote it there. A preprint study of custom model loading across platforms
@@ -357,7 +358,7 @@ the artefact, and the half it left loose is the half that executes.
 Inference Endpoints pull the weights from the Hub into a container and hand the organisation an API [HF-18].
 Inference Providers route a request to one of eighteen partner serving providers, the fastest selected by
 default unless the caller pins one [SC-27]. In both, the loader, its version, its options and its fall-backs
-are the provider's, the revision loaded is the provider's choice, and the organisation holds the model by
+are the serving provider's, the revision loaded is the serving provider's choice, and the organisation holds the model by
 proxy with none of the evidence items e1.1 to e1.10 in hand. This is not a ninth threat. It is the same eight
 with the loading step performed by a party the organisation did not select and cannot inspect, which is why
 the lifecycle framework passes every question to the serving provider in that state.
@@ -405,7 +406,7 @@ because the difference decides whether an organisation may rely on it.
 - **Advisory.** The platform applies it and shows a result, and nothing follows from the result: every
   scan.
 - **Optional.** The platform offers it and the publisher or the organisation must switch it on: two-factor
-  authentication, commit signing, revision pinning, provider pinning.
+  authentication, commit signing, revision pinning, serving provider pinning.
 
 An enforced control guarantees something. An advisory control produces evidence. An optional control
 guarantees something only for the repositories whose owners adopted it, and the Hub publishes no figure for
@@ -511,10 +512,10 @@ note, *measured*, marks the one case in which the threat was measured on that pl
 | T2 account takeover | not established: one account per user; no statement on a second factor found [KG-02] | not established: one account; no statement found [MS-01] | present: a registered public key is required to push, so the key is the account [OL-03] | present: write permission on the repository [GH-01] | absent for outsiders: no community publishing [CG-11] | present: any account may push to its own namespace [DK-03] |
 | T3 malicious serialisation | present: pickle files are hosted and no scanning is documented [KG-04] | present: no scanning documented [MS-05] | absent for the served model, which is GGUF [TX-07] | present: any asset may be attached; no scanning of release assets [GH-10] | present in part: the inference microservice mounts adapters (SCRUM-281) saved as pickle [TX-12, TX-14] | absent for the packaged model, which the runner serves as GGUF [TX-11]; not established for other artefacts |
 | T4 parser exploits | present wherever GGUF or ONNX is hosted; follows the format, not the platform | as Kaggle | present: the engine is llama.cpp, the parser with the published overflow [TX-07, SC-14] | present wherever GGUF or ONNX is attached | not established: the engine is NVIDIA's own and was not surveyed | present: the runner's engine is llama.cpp [TX-11, SC-14] |
-| T5 code and templates | present: Hub-format repositories carry custom code and templates [KG-01] | present: transformers-format repositories | present in part: the chat template travels inside the GGUF metadata, the route of the llama.cpp binding defect [SC-13] | present: any file may be attached | not established: what runs inside the container is the vendor's, under its signing and bill of materials [CG-12, CG-11] | present in part: as Ollama, through the GGUF template |
+| T5 code and templates | present: Hub-format repositories carry custom code and templates [KG-01] | present: transformers-format repositories | present in part: the chat template travels inside the GGUF metadata, the route of the llama.cpp binding defect [SC-13] | present: any file may be attached | not established: what runs inside the container is the redistributor's, under its signing and bill of materials [CG-12, CG-11] | present in part: as Ollama, through the GGUF template |
 | T6 malicious adapters | present: adapter repositories as on the Hub | present | not established: adapter support exists in the runtime, its artefact path was not surveyed | present | present: the microservice mounts adapters of either format into its container [TX-12] | not established |
 | T7 revision drift | present: numbered versions exist and a version may be pinned; per-file digest not established [KG-05] | present: git history and revision pinning; per-file hash only through the API; re-uploads carry ModelScope's own hashes, not the producer (SCRUM-281)'s [MS-06, MS-07] | present for tags; a content-addressed manifest with layer digests verified on pull lets a digest be pinned [OL-04, OL-03] | present unless adopted: SHA-256 per asset; immutable releases with a Sigstore attestation are opt-in [GH-05, GH-06, GH-07] | reduced: images signed since 2023 and models since 2025, checksums verified at start; a branch lifecycle moves what a branch serves [CG-12, CG-13, CG-14] | present: nothing documented on signing or digests for model artefacts [DK-01] |
-| T8 software during loading | present: in possession (SCRUM-281), the organisation's loader | present | present, with the vendor's loader: the model arrives packaged with llama.cpp [TX-07] | present: in possession | present, with the vendor's loader and container, signed, scanned on a schedule, with a bill of materials by digest [CG-11, CG-12] | present, with the vendor's loader; no scanning or signing documented [DK-01, DK-03] |
+| T8 software during loading | present: in possession (SCRUM-281), the organisation's loader | present | present, with the redistributor's loader: the model arrives packaged with llama.cpp [TX-07] | present: in possession | present, with the redistributor's loader and container, signed, scanned on a schedule, with a bill of materials by digest [CG-11, CG-12] | present, with the redistributor's loader; no scanning or signing documented [DK-01, DK-03] |
 
 ### 4.2 What transfers and what does not
 
@@ -569,7 +570,7 @@ forecast (SCRUM-281) label.
 | T5 code and templates shipped with the model | artefact | system | in possession | every format when the loader honours custom code; chat templates on instruct and chat models | established | SC-08, LC-01, SV-14, SC-06, SC-07, SC-13, SC-21 |
 | T6 malicious adapters | artefact | system; model for the change | in possession | adapter files of every model type | established | TX-14, TX-12, SV-12, HF-14 |
 | T7 revision drift | artefact | system | in possession; by proxy the provider's choice | every model type and format | established for the mechanism; frequency of unpinned deployments not measured | HF-17, SV-15, HF-15 |
-| T8 software installed or executed during loading | loading | system | in possession, including vendor-packaged; by proxy through the Hub's own serving | every model type and format; engines and containers received instead of a file (SCRUM-281) | established | SC-15, LC-01, SV-12, SV-16, SV-18, SV-23, SC-09 to SC-12, SV-11, SV-13, SV-17, SC-27, HF-18 |
+| T8 software installed or executed during loading | loading | system | in possession, including packaged by a redistributor; by proxy through the Hub's own serving | every model type and format; engines and containers received instead of a file (SCRUM-281) | established | SC-15, LC-01, SV-12, SV-16, SV-18, SV-23, SC-09 to SC-12, SV-11, SV-13, SV-17, SC-27, HF-18 |
 
 **Table 7. Orchestration complexity** (forecast; higher is harder for the attacker)
 
