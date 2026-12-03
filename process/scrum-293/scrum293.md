@@ -40,12 +40,14 @@ names and short labels as defined there (`governing/ids.md`), and the emerging v
 
 **Columns** are the segmentation of SCRUM-280, Table 4, in the glossary's terms (version 1.4):
 
-- *Model type*, by output: generative, classification, embedding, the glossary's three rows. Input and output
-  modality qualify a row and are not columns: image input (a model that reads an image and writes text) and
-  image, audio or video output (a generator) take the generative cell, as emg where the entry's evidence is
-  text only, unless Table 2's last column names another value; for T1 to T14 and T18, which act on the file,
-  the repository, the loader, the endpoint or through training, they take the cell as it stands. Audio and video input are not
-  treated separately, as in SCRUM-280, Table 7.
+- *Model type*, by output: generative, classification, embedding, the glossary's three rows. **Every row
+  covers every modality**: generative is any model that writes text, images, audio or video, from text, image
+  or audio input; classification is any classifier of text, images, audio or video; embedding is any encoder
+  of text, images or several modalities together. Modality qualifies a row and is not a column (glossary,
+  section 1.2), and Table 2's last column names a modality only where it changes the value. For T1 to T14
+  and T18, which act on the file, the repository, the loader, the endpoint or through training, modality
+  never changes it. For the use-time threats, T15 to T17 and T19 to T21, whose evidence is mostly on text,
+  the other modalities of the generative row are emg unless Table 4 or the last column records a case.
 - *Artefact format*: pickle checkpoint, safetensors, GGUF, ONNX, and a fifth column for a compiled engine or
   container image received in place of a weight file.
 - *File kind* (adapter, quantised model, merged model) is the glossary's qualifier, not a type. It is named
@@ -67,7 +69,7 @@ theoretical) in its own entry.
 
 ## Part 2. Threats by model type
 
-**Table 2. Threat × model type** (est = applies, established; emg = applies, emerging; ne = not established, open, not safe; na = not applicable; rules in Part 1; basis per row in Table 4)
+**Table 2. Threat × model type** (each row covers every modality, text, image, audio and video; est = applies, established; emg = applies, emerging; ne = not established, open, not safe; na = not applicable; rules in Part 1; basis per row in Table 4)
 
 | Threat | Generative | Classification | Embedding | Qualifier or file kind where it hinges |
 |---|---|---|---|---|
