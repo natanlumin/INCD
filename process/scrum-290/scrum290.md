@@ -645,7 +645,7 @@ behavioural tool on the changed file and on its base, and comparing.
 | T5 code and templates | ModelAudit, for chat templates; Bandit, Semgrep, GuardDog, for shipped code as ordinary Python | in part: general code tools, none specific to model code |
 | T6 malicious adapters | the T3 scanners, for pickle adapters | in part |
 | T7 revision drift | model-signing, cosign, in-toto | covered where the producer signs |
-| T8 software during loading | pip-audit, OSV-Scanner, Grype, Trivy, for known vulnerabilities; GuardDog, for malicious packages; Syft, cyclonedx-python, in-toto, for inventory | covered for known vulnerabilities; in part for malicious packages; only once the environment is built (S3) |
+| T8 software run during loading | pip-audit, OSV-Scanner, Grype, Trivy, for known vulnerabilities; GuardDog, for malicious packages; Syft, cyclonedx-python, in-toto, for inventory | covered for known vulnerabilities; in part for malicious packages; only once the environment is built (S3) |
 | T9 training-data poisoning | ART, on the classification row | none for generative models |
 | T10 backdoors and trojan triggers | BAIT, PICCOLO, unlicensed research code; ModelAudit indicators, emerging | no adoptable tool |
 | T11 fine-tune and LoRA tampering | any red-team framework, by the chain | by the chain |

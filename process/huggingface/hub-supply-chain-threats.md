@@ -380,7 +380,7 @@ and does not document the loader options.
 | T5 code and templates | artefact | | | | acts | declared only | not covered | | | | | |
 | T6 malicious adapters | artefact | | | | acts | acts | evaded | | | | | |
 | T7 revision drift | artefact | | | acts | | | | | | acts | by proxy | |
-| T8 software during loading | loading | | | | acts | | | | | acts | acts | |
+| T8 software run during loading | loading | | | | acts | | | | | acts | acts | |
 
 Read across, every threat acts on the files or on the name; a control that sits on neither element meets no
 threat in this family. Read down, three columns are empty: gating, visibility and moderation are acted on by
@@ -483,7 +483,7 @@ C17 follows the key to the partner's copy.
 | T5 code and templates | C4 in part | antivirus signatures only; custom code is an ordinary file to the Hub | keeping trust_remote_code off; reading the shipped code and the template; a loader that sandboxes templates |
 | T6 malicious adapters | C5 to C8, as for T3 | the same advisory scans; the declared (SCRUM-281) base link is not checked | assessing the model-plus-adapter pair; refusing pickle adapters |
 | T7 revision drift | C16; C1, C2, C13 | pinning where adopted; hash, history and refs make a change detectable | pinning a full commit hash in every deployment; recording the hashes it reviewed |
-| T8 software during loading | C18 by proxy, in part | serving provider choice only | everything on the loader's side, which is outside the Hub |
+| T8 software run during loading | C18 by proxy, in part | serving provider choice only | everything on the loader's side, which is outside the Hub |
 
 Read down the second column, two threats have no Hub-side control at all, T4 and the in-possession case of
 T8, and three more are met only by controls the producer must have adopted. Read down the fourth column, the
@@ -515,7 +515,7 @@ note, *measured*, marks the one case in which the threat was measured on that pl
 | T5 code and templates | present: Hub-format repositories carry custom code and templates [KG-01] | present: transformers-format repositories | present in part: the chat template travels inside the GGUF metadata, the route of the llama.cpp binding defect [SC-13] | present: any file may be attached | not established: what runs inside the container is the redistributor's, under its signing and bill of materials [CG-12, CG-11] | present in part: as Ollama, through the GGUF template |
 | T6 malicious adapters | present: adapter repositories as on the Hub | present | not established: adapter support exists in the runtime, its artefact path was not surveyed | present | present: the microservice mounts adapters of either format into its container [TX-12] | not established |
 | T7 revision drift | present: numbered versions exist and a version may be pinned; per-file digest not established [KG-05] | present: git history and revision pinning; per-file hash only through the API; re-uploads carry ModelScope's own hashes, not the producer (SCRUM-281)'s [MS-06, MS-07] | present for tags; a content-addressed manifest with layer digests verified on pull lets a digest be pinned [OL-04, OL-03] | present unless adopted: SHA-256 per asset; immutable releases with a Sigstore attestation are opt-in [GH-05, GH-06, GH-07] | reduced: images signed since 2023 and models since 2025, checksums verified at start; a branch lifecycle moves what a branch serves [CG-12, CG-13, CG-14] | present: nothing documented on signing or digests for model artefacts [DK-01] |
-| T8 software during loading | present: in possession (SCRUM-281), the organisation's loader | present | present, with the redistributor's loader: the model arrives packaged with llama.cpp [TX-07] | present: in possession | present, with the redistributor's loader and container, signed, scanned on a schedule, with a bill of materials by digest [CG-11, CG-12] | present, with the redistributor's loader; no scanning or signing documented [DK-01, DK-03] |
+| T8 software run during loading | present: in possession (SCRUM-281), the organisation's loader | present | present, with the redistributor's loader: the model arrives packaged with llama.cpp [TX-07] | present: in possession | present, with the redistributor's loader and container, signed, scanned on a schedule, with a bill of materials by digest [CG-11, CG-12] | present, with the redistributor's loader; no scanning or signing documented [DK-01, DK-03] |
 
 ### 4.2 What transfers and what does not
 
@@ -554,23 +554,24 @@ replaced beneath it.
 
 ## Part 5. Ratings
 
-Table 6 gives the eight threats with their attributes: layer, level, the access state under which the
+Table 6 gives the eight threats with their attributes: the short label used for each in later tables
+and chapters, layer, level, the access state under which the
 organisation is exposed, the model types and formats each applies to, and the confidence label. Table 7
 rates orchestration complexity on four axes, access, skill, cost and detectability; the ratings carry the
 forecast (SCRUM-281) label.
 
 **Table 6. The eight threats and their attributes** (family: supply-chain and artefact-level throughout)
 
-| Threat | Layer | Level | Organisation exposed | Applies to | Label | Sources |
-|---|---|---|---|---|---|---|
-| T1 name confusion and typosquatting | publishing | system | both | every model type and format | established on the Hub | SC-19, SC-20, SC-05, SC-29, KG-01 |
-| T2 account and name takeover | publishing | system | both; by proxy (SCRUM-281) unseen | every model type and format | established for the routes; frequency not established | SC-02, SC-03, SC-04, SC-01, HF-11, HF-15, SC-05 |
-| T3 malicious serialisation | artefact | system | in possession (SCRUM-281) | pickle files of every model type; adapters (SCRUM-281) saved as pickle; every loader that falls back to pickle | established | TX-02, TX-03, HF-06, SC-09 to SC-12, SC-15 to SC-18 |
-| T4 format and parser exploits | artefact | system | in possession | GGUF files, chiefly generative and image-and-text models; ONNX files | established for GGUF and ONNX; safetensors (SCRUM-281) parsers not established | SC-14, SV-16, TX-05, TX-07, TX-11 |
-| T5 code and templates shipped with the model | artefact | system | in possession | every format when the loader honours custom code; chat templates on instruct and chat models | established | SC-08, LC-01, SV-14, SC-06, SC-07, SC-13, SC-21 |
-| T6 malicious adapters | artefact | system; model for the change | in possession | adapter files of every model type | established | TX-14, TX-12, SV-12, HF-14 |
-| T7 revision drift | artefact | system | in possession; by proxy the serving provider's choice | every model type and format | established for the mechanism; frequency of unpinned deployments not measured | HF-17, SV-15, HF-15 |
-| T8 software installed or executed during loading | loading | system | in possession, including packaged by a redistributor; by proxy through the Hub's own serving | every model type and format; engines and containers received instead of a file (SCRUM-281) | established | SC-15, LC-01, SV-12, SV-16, SV-18, SV-23, SC-09 to SC-12, SV-11, SV-13, SV-17, SC-27, HF-18 |
+| Threat | Short label | Layer | Level | Organisation exposed | Applies to | Label | Sources |
+|---|---|---|---|---|---|---|---|
+| T1 name confusion and typosquatting | T1 name confusion | publishing | system | both | every model type and format | established on the Hub | SC-19, SC-20, SC-05, SC-29, KG-01 |
+| T2 account and name takeover | T2 account takeover | publishing | system | both; by proxy (SCRUM-281) unseen | every model type and format | established for the routes; frequency not established | SC-02, SC-03, SC-04, SC-01, HF-11, HF-15, SC-05 |
+| T3 malicious serialisation | T3 malicious serialisation | artefact | system | in possession (SCRUM-281) | pickle files of every model type; adapters (SCRUM-281) saved as pickle; every loader that falls back to pickle | established | TX-02, TX-03, HF-06, SC-09 to SC-12, SC-15 to SC-18 |
+| T4 format and parser exploits | T4 parser exploits | artefact | system | in possession | GGUF files, chiefly generative and image-and-text models; ONNX files | established for GGUF and ONNX; safetensors (SCRUM-281) parsers not established | SC-14, SV-16, TX-05, TX-07, TX-11 |
+| T5 code and templates shipped with the model | T5 code and templates | artefact | system | in possession | every format when the loader honours custom code; chat templates on instruct and chat models | established | SC-08, LC-01, SV-14, SC-06, SC-07, SC-13, SC-21 |
+| T6 malicious adapters | T6 malicious adapters | artefact | system; model for the change | in possession | adapter files of every model type | established | TX-14, TX-12, SV-12, HF-14 |
+| T7 revision drift | T7 revision drift | artefact | system | in possession; by proxy the serving provider's choice | every model type and format | established for the mechanism; frequency of unpinned deployments not measured | HF-17, SV-15, HF-15 |
+| T8 software installed or executed during loading | T8 software run during loading | loading | system | in possession, including packaged by a redistributor; by proxy through the Hub's own serving | every model type and format; engines and containers received instead of a file (SCRUM-281) | established | SC-15, LC-01, SV-12, SV-16, SV-18, SV-23, SC-09 to SC-12, SV-11, SV-13, SV-17, SC-27, HF-18 |
 
 **Table 7. Orchestration complexity** (forecast; higher is harder for the attacker)
 

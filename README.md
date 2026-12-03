@@ -58,6 +58,8 @@ Where the material answers a section of the report, and where it does not yet.
 - **Theory text carries no results, no numbers and no file references.** Results are quoted only from
   the latest runs, and only in technical sections.
 - **Door 1 is indicated, never measured, by the six tests.**
+- **Identifiers are defined once.** `governing/ids.md` names the owner table of every identifier set (S, Qn.k,
+  en.k, F, T, C, P, D, K, M, source ids) and every short label; other documents quote them and point there.
 - **Terms are checked, not remembered.** `python3 governing/check_terms.py` must report 0 candidate hits before
   report text is committed. Research files under `landscape/` keep their dated wording and are not checked.
 
