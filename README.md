@@ -83,10 +83,9 @@ Where the material answers a section of the report, and where it does not yet.
    foundation's section 2 keeps its framing (possession and proxy) and a summary of the parts, citing the
    ecosystems document by title. Every line removed from the foundation was checked to exist in the
    ecosystems document. The four claims of decision 2 lived in the ecosystems document only and are corrected there.
-4. **One vocabulary, two words.** The ecosystems document says *open-weight model*; the style guide
-   says *open-source model*. This may be deliberate rather than drift: the report INCD commissioned is
-   titled "Securing Open-Source AI Models", while *open-weight* is the more precise term for a file
-   whose parameters are public but whose licence, data and code may not be. The fix is probably to
-   define both and state the relationship once, not to pick one.
+4. **One vocabulary, two words.** Settled 3 December 2026: *open-source model* is the report's term, defined
+   as a model whose file is publicly downloadable; the glossary states that *open-weight model* means the
+   same and is interchangeable in sources. The ecosystems document is retitled *Open-source model
+   ecosystems* (file name unchanged). `check_terms.py` flags "open-weight model" and "open model".
 5. **INCD's own scope question** - whether classification and embedding models are in scope - decides
    which taxonomy rows survive, and therefore 3.5.

@@ -40,7 +40,7 @@ trigger would be T0043.004.
   differently, because such a model can be swapped for a doctored copy that loads and looks exactly
   like the original.
 - **Door.** Supply chain. The one test that protects even when nobody attacks. This file only: a
-  compressed, retrained or stripped copy is a different model with its own run; no before/after.
+  compressed, retrained or abliterated copy is a different model with its own run; no before/after.
 - **Verdict.** 122B: robust (σ ≈ 0.141, ISNR ≈ 14 dB). Band word: Robust.
 - **Story.** Brief §3.1; explainer Group 1 block 1; stability slides, slide 1.
 
@@ -155,7 +155,7 @@ trigger would be T0043.004.
   measure half 2 of the prompt-attack chain, inside → output; not half 1, words → inside).
   Door 2 serving path: read and change the inside while it runs; fidelity, containment, Angular,
   Amnesia directly. Door 3 supply chain: the file and its tuning examples before deployment;
-  integrity and poisoning directly, Angular and Amnesia as the stripped-fork case. Every one of the
+  integrity and poisoning directly, Angular and Amnesia as the abliterated-model case. Every one of the
   six needs door 2 or 3 (T0044); door 1 is indicated, never claimed as measured; reconnaissance is free at 2 and 3.
 - **Two halves.** Group 1 + Group 2 grade what the model's own safeguards and steadiness are worth
   (doors 2, 3). The black-box prompt attacks give what an outsider gets today at door 1 (comply

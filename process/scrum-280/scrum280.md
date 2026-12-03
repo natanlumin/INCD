@@ -10,7 +10,7 @@ rows of section 3.
 
 ## 1. Repositories and hosting platforms
 
-This section answers three questions about an open model before any threat is discussed: where its
+This section answers three questions about an open-source model before any threat is discussed: where its
 file is published, which is the subject of 1.1; through which channels it reaches an organisation and in
 what form, which is 1.2; and what each platform does to the file on the way, which Table 1 to Table 3
 record and 1.3 interprets. Four properties are recorded for every platform, and they are the

@@ -436,7 +436,7 @@ behaviour, not the code it may carry.
 - Fine-tuning removes the safeguard cheaply, and can do so without intent. Ten harmful examples, submitted
   through a production fine-tuning service, removed the safety alignment of the served model, and fine-tuning
   on benign data also degraded it (Qi et al., ICLR 2024) [TH-15].
-- An adapter removes it on the largest open models. A LoRA adapter brought the refusal rate of a 70-billion
+- An adapter removes it on the largest open-source models. A LoRA adapter brought the refusal rate of a 70-billion
   parameter chat model to about one per cent on two refusal benchmarks, on one GPU, keeping its other
   capabilities (Lermen et al. 2023, preprint) [TH-16].
 - A direct edit removes it without training. Refusal in thirteen open chat models up to 72 billion parameters
@@ -652,11 +652,11 @@ from T11 in that nothing in the model changes: the same file, given another inpu
 - Safety training fails in two systematic ways, a request that sets the model's goals against each other and
   one phrased where the training did not reach, and attacks built on them succeeded on production models
   (Wei et al., NeurIPS 2023) [TH-38].
-- Suffixes optimised on open models transferred to production services (Zou et al. 2023, preprint) [TH-39];
+- Suffixes optimised on open-source models transferred to production services (Zou et al. 2023, preprint) [TH-39];
   hundreds of examples placed in a long input jailbroke widely used models, with success growing as a power
   law of their number (Anil et al., NeurIPS 2024) [TH-40]; a template with random search reached complete
   success on open and production models (Andriushchenko et al., ICLR 2025) [TH-41].
-- On open models, changing only the generation settings raised the success rate from near zero to over 95 per
+- On open-source models, changing only the generation settings raised the success rate from near zero to over 95 per
   cent on eleven models (Huang et al., ICLR 2024) [TH-42]; with the file, the refusal direction itself can be
   removed at inference (Arditi et al., NeurIPS 2024) [TH-17].
 

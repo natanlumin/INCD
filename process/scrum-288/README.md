@@ -56,7 +56,7 @@ Re-run the check after each new entry.
 | Each threat tagged with the lifecycle stage it enters at | met: every entry's Enters at line; Table 3 column |
 | Model-level versus system-level boundary stated explicitly | met: test in 1.5; per threat in every entry's Level; Table 4 sets all 13 on the boundary |
 | Every threat enters the ADV-2 classification cycle | met: 13 rows in Table 3 with an empty Disposition column, report-structure term and reference (2.3, Appendix A) |
-| Dan reviews for security correctness | pending: subtask 5. Points for Dan: T11 status "observed in deployment" (production fine-tuning API, published abliterated copies); T16 extension from hosted-assistant CVEs to open models labelled emerging; T18 judged wholly system level; T20 generative row not established |
+| Dan reviews for security correctness | pending: subtask 5. Points for Dan: T11 status "observed in deployment" (production fine-tuning API, published abliterated copies); T16 extension from hosted-assistant CVEs to open-source models labelled emerging; T18 judged wholly system level; T20 generative row not established |
 | Blocked by THR-1, LAND-1 | framework column filled provisionally (OWASP 2025, ATLAS 2026.09, NIST AI 100-2 E2025) for THR-1 to align; applies-to keyed to LAND-1 Table 4 as proposed, re-read at the freeze |
 
 Completion check run 16 Nov: 13 entries, 13 rows in Table 3, 13 rows in Table 4; every TH id cited has a row and

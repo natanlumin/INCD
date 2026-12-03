@@ -1,4 +1,4 @@
-# Open-weight ecosystems
+# Open-source model ecosystems
 
 How a publicly downloadable language model moves from the laboratory that trained it to the system
 that runs it: producers, repositories, redistributors, the two ways to consume a model, model
@@ -8,28 +8,28 @@ classes, artefact formats, derivatives, and what each step does and does not gua
 
 ## Definition
 
-An **open-weight ecosystem** is the set of actors, channels, formats and derivation relations
+An **open-source model ecosystem** is the set of actors, channels, formats and derivation relations
 through which a language model whose weights are publicly downloadable moves from the organisation
-that trained it to the organisation that runs it. "Open weight" means the file of parameters is
-public; it does not by itself mean the training data, the training code or the licence terms are
+that trained it to the organisation that runs it. "Open source" in this sense means the file of parameters is
+public, which is why the term open-weight model is used interchangeably; it does not by itself mean the training data, the training code or the licence terms are
 open, and it does not mean the organisation consuming the model possesses the file. The ecosystem
 has five kinds of participant: producers, who train and publish; repositories, which host files and
 metadata; redistributors, which repackage a published model for a particular way of running it;
 consumers, who run the model in possession or by proxy; and the derivative publishers, who form
-most of the long tail by producing compressed, retrained, merged or stripped copies of someone
+most of the long tail by producing compressed, retrained, merged or abliterated copies of someone
 else's model. Two facts organise the whole: a file is either in the consumer's possession or it is
 not, and every derivative is a different model from its parent.
 
 ---
 
-An open language model is not a product an organisation buys from one supplier. It is a file that
+An open-source model is not a product an organisation buys from one supplier. It is a file that
 moves through an ecosystem of producers, repositories, redistributors, runtimes and serving
 providers, changing hands and sometimes changing form at each step.
 
 One distinction frames everything in this section, and it is the one most often lost when an
 organisation says "we use open models". The same open file can be consumed in two ways.
 
-- **An open model in possession.** The organisation downloads the file and runs it on accelerators
+- **An open-source model in possession.** The organisation downloads the file and runs it on accelerators
   it pays for: GPUs it has bought for its own data centre, or, far more often, GPUs it rents by the
   hour from a cloud provider or a GPU cloud. It chooses the serving software and operates it.
   Examples: a model pulled from the Hugging Face Hub and served with vLLM on rented GPUs in AWS, GCP
@@ -37,9 +37,9 @@ organisation says "we use open models". The same open file can be consumed in tw
   account; an NVIDIA NIM container run on an on-premises cluster managed with a platform such as
   Rafay; a quantised copy run on a single workstation with Ollama. In every case the organisation
   holds the file, the hardware bill and the serving stack.
-- **An open model by proxy.** The organisation holds an API key to a serving provider's copy of the same
+- **An open-source model by proxy.** The organisation holds an API key to a serving provider's copy of the same
   file. It pays per token, sends requests, receives answers, and never touches the file or the
-  software that serves it. Examples: calling an open model through Together AI, Fireworks, Groq or
+  software that serves it. Examples: calling an open-source model through Together AI, Fireworks, Groq or
   OpenRouter; using a laboratory's own hosted endpoint for its open release; using NVIDIA's hosted
   NIM endpoints instead of pulling the container. In every case the serving provider holds the file, the
   hardware and the serving stack, and the organisation holds a key.
@@ -59,7 +59,7 @@ of what is downloaded.
 
 ## 1. Producers
 
-Open models are produced by a small number of well-resourced laboratories and a long tail of
+Open-source models are produced by a small number of well-resourced laboratories and a long tail of
 everyone else. The laboratories, commercial and academic, train base models from scratch and
 publish them under licences that range from permissive open-source licences to bespoke "open
 weights" licences with use restrictions. The long tail does not train from scratch. It takes a
@@ -135,12 +135,12 @@ the organisation a key rather than a file.
 Between the repository and the organisation that runs a model sit redistributors, which take a
 published model and repackage it for a particular way of running it. They fall into five kinds.
 
-- **Cloud model gardens.** The major cloud providers curate catalogues of open models that deploy
+- **Cloud model gardens.** The major cloud providers curate catalogues of open-source models that deploy
   into a customer's cloud account with a few clicks: Amazon Bedrock and SageMaker JumpStart, Google
   Vertex AI Model Garden (Vertex AI is now Gemini Enterprise Agent Platform), the Azure AI model
   catalogue (Azure AI Foundry is now Microsoft Foundry). The cloud provider selects which models to list,
   sometimes converts or optimises them, and hosts the copy that the customer deploys.
-- **Packaged inference microservices.** NVIDIA's NIM distributes open models as containers in which
+- **Packaged inference microservices.** NVIDIA's NIM distributes open-source models as containers in which
   the model file, an optimised inference runtime and a standard serving API are bundled. A container
   can be pulled and run on an organisation's own accelerators, or the same model can be consumed from
   NVIDIA's hosted endpoints.
@@ -153,10 +153,10 @@ published model and repackage it for a particular way of running it. They fall i
   organisation chooses the model and the serving stack; the platform provisions, schedules and
   operates the infrastructure.
 - **Serving providers.** Together AI, Fireworks, Groq, OpenRouter and the Hub's own
-  inference endpoints serve open models behind a pay-per-token API. The organisation sends requests
+  inference endpoints serve open-source models behind a pay-per-token API. The organisation sends requests
   and receives answers, exactly as it would with a closed model, and never handles the file.
 
-## 4. Four ways to consume an open model
+## 4. Four ways to consume an open-source model
 
 The redistributors above resolve into four consumption modes, distinguished by where the model
 runs and who handles the file and the software that serves it. The first is the model by proxy; the
@@ -237,7 +237,7 @@ section 2 apply to it, because it does not travel through those repositories.
 
 ## 6. Large and small models
 
-Open models span several orders of magnitude in size, and size determines where a model can run.
+Open-source models span several orders of magnitude in size, and size determines where a model can run.
 Large language models, from tens to hundreds of billions of parameters, need multi-accelerator
 servers and are the models most often consumed through hosted APIs or cloud gardens; the largest
 open releases now use mixture-of-experts designs in which only a fraction of the parameters is
@@ -245,7 +245,7 @@ active for any one token, which lowers the cost of serving without lowering the 
 Small language models, from under one billion to a few billion parameters, are built to run on a
 single accelerator, a workstation or a device, and are the models most often self-hosted or run
 locally. Small models are very often derivatives: distilled, quantised or retrained from a larger
-parent for a narrower purpose. Alongside size, open models divide by what they output, their model type:
+parent for a narrower purpose. Alongside size, open-source models divide by what they output, their model type:
 generative models, which produce text, images, audio or video; classification models, which assign
 labels; and embedding models, which produce vectors for search and retrieval. What a model takes in,
 text, images or audio, qualifies the type rather than making a type of its own: a model that reads an
@@ -291,13 +291,13 @@ trained from scratch. Four kinds account for nearly all of them.
   different safety posture.
 - **Merged models** combine the numbers of two or more parents, by averaging or by more elaborate
   schemes, to obtain a model with properties of each.
-- **Stripped forks** (abliterated or "uncensored" models) are copies from which the publisher's
+- **Abliterated models** (often labelled "uncensored") are copies from which the publisher's
   refusal behaviour has been deliberately removed, then published, often with a name that advertises
   the removal as a feature.
 
 Each derivative is a different model from its parent. The repository records the relation when the
 publisher declares it; the publisher need not, and many do not, so the model tree is a partial map.
-Licensing follows the tree in principle, since most open-weights licences bind derivatives to the
+Licensing follows the tree in principle, since most licences of open-source models bind derivatives to the
 parent's terms, and diverges from it in practice, since enforcement is rare and relabelling is easy.
 Provenance, the chain from a base model through each derivation to the file in hand, is therefore
 something an organisation reconstructs for itself, from hashes, declared relations and the
@@ -310,15 +310,15 @@ publisher's reputation, rather than something the ecosystem supplies.
 
 | Term | Meaning here |
 |---|---|
-| open-weight model, open model | a model whose parameter file is publicly downloadable, whatever its licence |
+| open-source model | a model whose parameter file is publicly downloadable, whatever its licence; open-weight model means the same |
 | in possession | the organisation holds the file and runs it on accelerators it pays for, with serving software it operates |
 | by proxy | the organisation holds an API key to a serving provider's copy; it never handles the file or the serving software |
 | producer | the organisation that trained and published the model |
 | repository | a service that hosts model files, their metadata and their revision history |
 | redistributor | a service that repackages a published model for a particular way of running it: a garden, a packaged microservice, a local runtime library, a deployment platform, a serving provider |
 | model tree | the graph of declared parent relations between entries: fine-tune, adapter, merge, quantisation |
-| derivative | any file produced from another model file: compressed copy, retrained copy, merged model, stripped fork |
-| stripped fork | a copy from which the publisher's refusal behaviour was deliberately removed, then published; often labelled "uncensored" or "abliterated" |
+| derivative | any file produced from another model file: compressed copy, retrained copy, merged model, abliterated model |
+| abliterated model | a copy from which the publisher's refusal behaviour was deliberately removed, then published; often labelled "uncensored" |
 | large language model, small language model | tens to hundreds of billions of parameters, run on multi-accelerator servers; under one to a few billion, run on a single accelerator, a workstation or a device |
 | artefact format | how the parameters are stored on disk: pickle checkpoint, safetensors, GGUF, ONNX, container image |
 | inference server | software that loads a published model file and executes it, embedded as a library or run as a service exposing an API; chosen and patched separately from the model, and not part of what was received with it |
@@ -402,7 +402,7 @@ Which engine runs underneath which product:
 
 - Ollama, supported backends (llama.cpp): https://github.com/ollama/ollama
 - NVIDIA NIM, model profiles and selection: https://docs.nvidia.com/nim/large-language-models/latest/deployment/model-profiles-and-selection.html
-- Google, open models serving options: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/choose-serving-option
+- Google, open-source models serving options: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/choose-serving-option
 - Microsoft Foundry, managed compute: https://learn.microsoft.com/en-us/azure/foundry/concepts/managed-compute-overview
 - Amazon SageMaker, large model inference containers: https://docs.aws.amazon.com/sagemaker/latest/dg/large-model-inference-container-docs.html and https://docs.djl.ai/master/docs/serving/serving/docs/lmi/index.html
 - Hugging Face Inference Endpoints: https://huggingface.co/docs/inference-endpoints
@@ -432,4 +432,4 @@ The specific statements cited in section 5:
 - Hugging Face Hub, base-model relations and the model tree (model card metadata): https://huggingface.co/docs/hub/model-cards#specifying-a-base-model
 - Hugging Face PEFT (adapters): https://huggingface.co/docs/peft
 - Model merging, mergekit: https://github.com/arcee-ai/mergekit
-- Arditi et al., Refusal in Language Models Is Mediated by a Single Direction (S3, preprint; basis of the "stripped fork" notion): https://arxiv.org/abs/2406.11717
+- Arditi et al., Refusal in Language Models Is Mediated by a Single Direction (S3, preprint; basis of the abliterated model): https://arxiv.org/abs/2406.11717

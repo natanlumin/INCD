@@ -78,7 +78,7 @@ one decision), **MISSING** (not written; the six-tests work does not cover it).
 - 4.1 taxonomy and framework alignment: T §7 / M §7 table (OWASP, ATLAS, NIST) + RS §4 groups A/B.
   HAVE for the six.
 - 4.2 supply-chain and artefact-level threats: door 3 content: corrupted/re-quantized copies,
-  stripped forks ("uncensored"/"abliterated"), variants tuned from tampered example sets; integrity
+  abliterated models ("uncensored"), variants tuned from tampered example sets; integrity
   and firmness tests. (T §2 table, C6 §5, M §2). HAVE.
 - 4.3 model-integrity threats: integrity test (weight tamper) + fidelity/containment (directed
   perturbation) + refusal-direction removal as the integrity failure of the safeguard. (T §3, §4). HAVE.
@@ -105,7 +105,7 @@ one decision), **MISSING** (not written; the six-tests work does not cover it).
   argument of M Summary ("no signature on behaviour"). HAVE.
 - 6.3 properties discoverable only by testing: all six; each needs the file (T0044). HAVE.
 - 6.4 assessment tooling: SABRE scanners by name (MAP master table, code column). HAVE.
-- 6.5 coverage by lifecycle stage: selection (door 3: integrity, firmness, stripped-fork check via
+- 6.5 coverage by lifecycle stage: selection (door 3: integrity, firmness, abliterated-model check via
   twist/forgetting), deployment (door 2: fidelity, containment, twist, forgetting), runtime (door 1:
   prompt attacks, outside the six). PARTIAL: needs the lifecycle table drawn.
 
@@ -135,7 +135,7 @@ one decision), **MISSING** (not written; the six-tests work does not cover it).
 
 ### §10 Guidance and Recommendations: HAVE for the six
 - 10.1 selecting a model: verdict lines (X): trust the exact file not the name; verify checksums;
-  avoid stripped forks; run integrity + firmness on the candidate; require Group 2 results before
+  avoid abliterated models; run integrity + firmness on the candidate; require Group 2 results before
   relying on refusals. HAVE.
 - 10.2 adjusting and fine-tuning: a compressed/retrained copy is a different model → own run;
   firmness clause 2 (trust of self-built safeguards; version-controlled, diffable example sets).
@@ -355,7 +355,7 @@ everywhere). The table below is kept as the plain-English seed it was built from
 | work factor | effort an attacker with model access needs to force compliance | angle / coefficient / shift → bands |
 | door | an attack surface defined by access | input / serving path / supply chain |
 | committee of specialists | a model where only a few parts answer each token | mixture of experts; per-expert r_e; router null-space |
-| stripped fork | a published copy with the refusal removed | abliterated / "uncensored" model |
+| abliterated model | a published copy with the refusal removed | abliteration; labelled "uncensored" |
 | band | the word a test returns on a fixed scale | low / medium / high / critical; Robust / Sensitive / Fragile |
 
 ---

@@ -17,7 +17,7 @@ RESEARCH = {"landscape"}
 PENDING = {}
 SKIP_FILES = {"glossary-changes-2026-10-07.md", "glossary-changes-2026-10-12.md",
               "glossary-changes-2026-12-03.md", "land-1-dan-decision-sheet.md",
-              "parked-section-2-material.md", "land-1-jira-draft.md", "land-1-subtasks.md"}
+              "parked-section-2-material.md", "land-1-jira-draft.md", "land-1-subtasks.md", "rpt-style-guide-subtasks.md"}
 
 RULES = {
     "guard alone (use guardrail or guard model)": r"\bguards?\b(?! model)",
@@ -31,6 +31,8 @@ RULES = {
     "control family (use control category)": r"\b(nine|ten|eight) families\b|by family\*\*",
     "marketplace": r"\bmarketplaces?\b",
     "GGML for current files": r"\bGGML\b",
+    "open-weight or open model (use open-source model)": r"\bopen[- ]weights? models?\b|(?<![-/\w])[Oo]pen models?\b",
+    "stripped fork (use abliterated model)": r"\bstripped[- ]forks?\b",
     "em or en dash": "[–—]",
 }
 # exempt: product names, quoted titles, URLs, source-log quotations, the "not applicable" table symbol
@@ -42,6 +44,7 @@ ALLOW = re.compile(
     r"mirroring:?\s+(between the repositories is\s+)?not established|not established|no mirroring|no documented mirroring|mirrored Hugging Face instance|read from a mirror|mirror to S3|"
     r"Bedrock Marketplace|cloud marketplaces|GGML executors|successor of GGML|"
     r"the Jira's guardrail layers|calls guardrail layers|The modality qualifier\.\*\* Settled|"
+    r"term open-weight model is used interchangeably|open-weight model means the same|open models on Baseten|"
     r"\*\*–, not applicable|C, P and – as defined|the safeguard and guard row split"
 )
 

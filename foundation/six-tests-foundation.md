@@ -36,8 +36,8 @@ depends on how the model is consumed: run on the operator's own accelerators, th
 serving stack are theirs; consumed through a hosted API, both belong to the serving provider, and the
 operator's exposure is of a different kind. The ecosystem that produces these situations, the
 producers, repositories, redistributors, consumption modes, model classes, formats and derivatives
-through which open models move, is summarised in Section 2 and described in full in the companion
-document, *Open-weight ecosystems*.
+through which open-source models move, is summarised in Section 2 and described in full in the companion
+document, *Open-source model ecosystems*.
 
 Security practice has mature answers for software supply chains: signatures, reproducible builds,
 vulnerability scanning, configuration review. None of these reach the property that matters most in
@@ -99,7 +99,7 @@ providers, changing hands and sometimes changing form at each step.
 One distinction frames everything in this section, and it is the one most often lost when an
 organisation says "we use open models". The same open file can be consumed in two ways.
 
-- **An open model in possession.** The organisation downloads the file and runs it on accelerators
+- **An open-source model in possession.** The organisation downloads the file and runs it on accelerators
   it pays for: GPUs it has bought for its own data centre, or, far more often, GPUs it rents by the
   hour from a cloud provider or a GPU cloud. It chooses the serving software and operates it.
   Examples: a model pulled from the Hugging Face Hub and served with vLLM on rented GPUs in AWS, GCP
@@ -107,9 +107,9 @@ organisation says "we use open models". The same open file can be consumed in tw
   account; an NVIDIA NIM container run on an on-premises cluster managed with a platform such as
   Rafay; a quantised copy run on a single workstation with Ollama. In every case the organisation
   holds the file, the hardware bill and the serving stack.
-- **An open model by proxy.** The organisation holds an API key to a serving provider's copy of the same
+- **An open-source model by proxy.** The organisation holds an API key to a serving provider's copy of the same
   file. It pays per token, sends requests, receives answers, and never touches the file or the
-  software that serves it. Examples: calling an open model through Together AI, Fireworks, Groq or
+  software that serves it. Examples: calling an open-source model through Together AI, Fireworks, Groq or
   OpenRouter; using a laboratory's own hosted endpoint for its open release; using NVIDIA's hosted
   NIM endpoints instead of pulling the container. In every case the serving provider holds the file, the
   hardware and the serving stack, and the organisation holds a key.
@@ -128,7 +128,7 @@ take, and the derivatives that make up most of what is downloaded.
 
 ### 2.1 The ecosystem in brief
 
-The companion document, *Open-weight ecosystems*, describes each part of this ecosystem in full and is
+The companion document, *Open-source model ecosystems*, describes each part of this ecosystem in full and is
 the canonical account of it: producers, repositories, redistributors, the ways to consume a model,
 inference, model size, artefact formats and derivatives. This section keeps only what the tests below
 rely on.
@@ -166,7 +166,7 @@ rely on.
 
 **The file and the model.** The model is the file. Its weights are the only persistent state; there
 is no separate policy, rulebook or configuration that governs behaviour. Any derivative of the file,
-whether compressed, retrained, merged or stripped, is a different model and is assessed on its own.
+whether compressed, retrained, merged or abliterated, is a different model and is assessed on its own.
 
 **Internal state.** During inference the model maintains, at each layer ℓ and each token position, a
 hidden state h_ℓ, the residual stream. The answer is produced from the final layer's state, and each
