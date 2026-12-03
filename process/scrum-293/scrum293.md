@@ -67,7 +67,7 @@ theoretical) in its own entry.
 
 ## Part 2. Threats by model type
 
-**Table 2. Threat × model type** (values as in Part 1; basis per row in Table 4)
+**Table 2. Threat × model type** (est = applies, established; emg = applies, emerging; ne = not established, open, not safe; na = not applicable; rules in Part 1; basis per row in Table 4)
 
 | Threat | Generative | Classification | Embedding | Qualifier or file kind where it hinges |
 |---|---|---|---|---|
@@ -106,7 +106,7 @@ and embedding.
 
 ## Part 3. Threats by artefact format
 
-**Table 3. Threat × artefact format** (values as in Part 1; basis per row in Table 4)
+**Table 3. Threat × artefact format** (est = applies, established; emg = applies, emerging; ne = not established, open, not safe; na = not applicable; rules in Part 1; basis per row in Table 4)
 
 | Threat | Pickle checkpoint | safetensors | GGUF | ONNX | Engine or container received instead |
 |---|---|---|---|---|---|
@@ -240,7 +240,7 @@ Label: established for the trend; emerging for inheritance; forecast for contami
 | E2 MCP and tool ecosystems | CVEs in MCP software [EM-04, EM-05, TH-36] | tool poisoning [EM-01, EM-02, EM-03] | tool servers as a distribution channel | T16, T21, T1, T2, T7 |
 | E3 derivative contamination at scale | the derivative trend [EC-01] | inheritance of planted behaviour | contamination across a tree | T6, T9, T10, T11 |
 
-**Table 6. The emerging vectors in the matrix** (values as in Part 1)
+**Table 6. The emerging vectors in the matrix** (est = applies, established; emg = applies, emerging; ne = not established, open, not safe; na = not applicable; rules in Part 1)
 
 | Vector | Generative | Classification | Embedding | Pickle | safetensors | GGUF | ONNX | Engine or container |
 |---|---|---|---|---|---|---|---|---|
