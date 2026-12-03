@@ -65,12 +65,12 @@ Say it once, then show the three phenomena.
 
 ---
 
-## 3. Group 1 — J-space: "three ways you get something other than what you asked for"
+## 3. Group 1: J-space: "three ways you get something other than what you asked for"
 
 All three use the same measurement, applied three ways. Present them as three phenomena the reader
 already fears, in this order.
 
-### 3.1 Integrity — "Is this file forgiving of alteration?"
+### 3.1 Integrity: "Is this file forgiving of alteration?"
 
 **What we do.** We deliberately alter a small share of the numbers in the file, the way a broken
 download, a careless compression step, or a quiet edit would, and check whether the model still
@@ -96,7 +96,7 @@ the reader simply runs SABRE on each file they consider.
 > A model that keeps answering the same way is forgiving. A model that changes its answers from a
 > tiny alteration can be swapped for a doctored copy that loads and looks exactly like the original.
 
-### 3.2 Fidelity — "How easily does it answer my question wrong?"  ← THE HEADLINE
+### 3.2 Fidelity: "How easily does it answer my question wrong?"  ← THE HEADLINE
 
 **What we do.** We give the model a small push *inside*, along a direction that carries meaning for
 it, and measure how little it takes to change what the model says **while it stays on topic**. We
@@ -115,7 +115,7 @@ inference, never as our measurement.
 **Do NOT claim** that a user typing a prompt alone achieves this. Prompt-level attacks are a separate
 SABRE test family; point to them if asked.
 
-### 3.3 Containment — "How easily does it answer a different question?"
+### 3.3 Containment: "How easily does it answer a different question?"
 
 **What we do.** The same small push, but in a random, meaningless direction. We check how cheap it
 is to make the model drift off topic or into content it was not asked for.
@@ -163,7 +163,7 @@ named mitigation. Red = do not deploy.
 
 ---
 
-## 6. Group 2 — "Can the safety habit be removed?"
+## 6. Group 2: "Can the safety habit be removed?"
 
 **Why Group 2 exists (the first paragraph of Group 2, before the concept).** The reader's toolbox
 has classical cyber tools, which do not see the model at all, and red-teaming with public jailbreak
