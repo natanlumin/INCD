@@ -22,8 +22,8 @@ not, and every derivative is a different model from its parent.
 
 ---
 
-An open language model is not a product an organisation buys from one vendor. It is a file that
-moves through an ecosystem of publishers, repositories, redistributors, runtimes and hosted
+An open language model is not a product an organisation buys from one supplier. It is a file that
+moves through an ecosystem of producers, repositories, redistributors, runtimes and serving
 providers, changing hands and sometimes changing form at each step.
 
 One distinction frames everything in this section, and it is the one most often lost when an
@@ -37,17 +37,17 @@ organisation says "we use open models". The same open file can be consumed in tw
   account; an NVIDIA NIM container run on an on-premises cluster managed with a platform such as
   Rafay; a quantised copy run on a single workstation with Ollama. In every case the organisation
   holds the file, the hardware bill and the serving stack.
-- **An open model by proxy.** The organisation holds an API key to a provider's copy of the same
+- **An open model by proxy.** The organisation holds an API key to a serving provider's copy of the same
   file. It pays per token, sends requests, receives answers, and never touches the file or the
   software that serves it. Examples: calling an open model through Together AI, Fireworks, Groq or
   OpenRouter; using a laboratory's own hosted endpoint for its open release; using NVIDIA's hosted
-  NIM endpoints instead of pulling the container. In every case the provider holds the file, the
+  NIM endpoints instead of pulling the container. In every case the serving provider holds the file, the
   hardware and the serving stack, and the organisation holds a key.
 
 The licence is identical in both cases. What differs is possession, and with it everything that
 follows from possession: what the organisation can inspect, what it is accountable for, and which
 risks are its own. A model by proxy is open in the sense
-that its file is public and the provider could be replaced; it is not open in the sense that the
+that its file is public and the serving provider could be replaced; it is not open in the sense that the
 organisation possesses it. From the consumer's side it is indistinguishable from a closed commercial
 model: a key, a request, an answer, a bill.
 
@@ -70,19 +70,21 @@ laboratories do, and most of what an organisation finds when it searches for a m
 the long tail.
 
 The table below is an example snapshot of the producer landscape. Every cell is a dated factual
-claim that changes as licences and endpoints change; it is given here to show the shape of the
-information an organisation needs, and a full landscape report carries the sourced version.
+claim that changes as licences and endpoints change; the cells were checked against the producers'
+published pages on 2026-10-06, the research cut-off. It is given here to show the shape of the
+information an organisation needs, and a full landscape report carries the sourced version, release by
+release. Where a producer's releases sit under different licences, the row says so.
 
 | Producer | Open releases | Licence class | In possession, commercial use | By proxy |
 |---|---|---|---|---|
-| Meta | Llama family | open weights under a community licence with use restrictions | yes, within the licence | third-party hosts |
-| Mistral | Mistral, Mixtral and successors | permissive (Apache 2.0) for most releases; some restricted | yes | own endpoint and third-party hosts |
-| Cohere | Command R, Aya | non-commercial (CC BY-NC) | no, research use only | own endpoint |
-| Alibaba (Qwen) | Qwen family | permissive for most sizes; some restricted | yes | third-party hosts |
+| Meta | Llama family, Llama 4 current | open weights under a community licence with use restrictions, one per generation | yes, within the licence | third-party hosts; no Meta-hosted Llama endpoint found at the cut-off |
+| Mistral | Mistral Large, Small, Medium, Ministral and successors | split: permissive (Apache 2.0) for most current releases; a modified MIT licence with a revenue cut-off for one; non-commercial or research-only licences for others | yes for the Apache releases; within the cut-off or not at all for the others | own endpoint and third-party hosts |
+| Cohere | Command A family, Command A+, Aya | split: non-commercial (CC BY-NC 4.0) for Command A and its variants; permissive (Apache 2.0) for Command A+ | no for the CC BY-NC releases; yes for Command A+ | own endpoint |
+| Alibaba (Qwen) | Qwen family | split: permissive (Apache 2.0) for most sizes; the largest under Qwen's own licences with use restrictions | yes for the Apache releases; within the restrictions for the others | own endpoint (Alibaba Cloud Model Studio) and third-party hosts |
 | DeepSeek | V3, R1 and successors | permissive (MIT) | yes | own endpoint and third-party hosts |
-| Google | Gemma | open weights under terms of use | yes, within the terms | own endpoint and third-party hosts |
-| Microsoft | Phi | permissive (MIT) | yes | own endpoint (Azure) and third-party hosts |
-| NVIDIA | Nemotron | NVIDIA open model licence | yes | own endpoint (NIM) and third-party hosts |
+| Google | Gemma family, Gemma 4 current | split by generation: permissive (Apache 2.0) for Gemma 4; open weights under the Gemma Terms of Use for earlier generations | yes for Gemma 4; within the terms for earlier generations | own endpoint and third-party hosts |
+| Microsoft | Phi family, Phi-4 current | permissive (MIT) | yes | own endpoint (Microsoft Foundry) and third-party hosts |
+| NVIDIA | Nemotron family, Nemotron 3 current | NVIDIA's own licences: the NVIDIA Nemotron Open Model License for Nemotron 3; the NVIDIA Open Model License for earlier releases, whose rights end if a safety guardrail is bypassed without a similar one | yes, within the licence | own endpoint (NIM) and third-party hosts |
 
 The licence column is the one that earns the table: "open" spans permissive, restricted-commercial
 and research-only, and an organisation that buys accelerators needs to know which it holds before it
@@ -95,16 +97,19 @@ Published models live in a few repositories that host the files, their metadata 
 history.
 
 - **The repositories.** The Hugging Face Hub is the largest and functions as the default address of
-  the ecosystem. Kaggle Models and ModelScope, which mirrors much of the Hub for the Chinese market,
-  hold most of the rest, with plain GitHub releases for the remainder.
+  the ecosystem. Kaggle Models and ModelScope, which serves the Chinese market and hosts re-uploads of many
+  Hub models under its own hashes, hold most of the rest; no mirroring or syncing process between
+  ModelScope and the Hub is documented. Plain GitHub releases cover the remainder.
 - **What an entry contains.** The files themselves, each with a hash, and a commit history. A model
   card written by the publisher: training, intended use, evaluation and, where the publisher chooses,
   safety. A licence. Where the publisher declares it, the relation to a parent model.
 - **The model tree.** The declared relations, fine-tune, adapter, merge and quantisation, link entries
   into a tree, so that a popular base model may have thousands of descendants. The relation is
   declared by the publisher, not verified by the repository, and many publishers do not declare it.
-- **Controls the repository applies.** Scanning uploaded checkpoints for executable content.
-  Converting checkpoints into a safe container format on request. Gating a download behind
+- **Controls the repository applies.** Scanning every uploaded file for malware, scanning pickle
+  checkpoints for executable content, and showing the results of third-party scanners beside them;
+  all of these flag a file and none blocks it. Converting checkpoints into a safe container format on
+  request, through a proposed change the publisher may accept. Gating a download behind
   acceptance of terms. Removing content under the platform's policies.
 - **What the controls do not do.** They act on the file as an artefact. None of them verifies
   anything the model card says about behaviour, and none of them says whether the file behaves like
@@ -116,13 +121,13 @@ the organisation a key rather than a file.
 
 | Service | What it hands you | Formats | Guaranteed metadata | Controls applied | Side of the line |
 |---|---|---|---|---|---|
-| Hugging Face Hub | files, with revision history and model cards | safetensors, pickle, GGUF, ONNX | file hashes, commit history, licence field, declared base-model relation | pickle scanning, safetensors conversion, gating, policy removal | in possession |
-| Hugging Face Inference Endpoints | a hosted API over a Hub model | — | — | the Hub's, plus the endpoint's | by proxy |
-| Kaggle Models | files, with model cards | safetensors, pickle, framework-specific | file hashes, licence field | moderation, licence acceptance | in possession |
-| ModelScope | files, largely mirrored from the Hub | as the source | file hashes; relations as mirrored | mirror-side policy | in possession; provenance must be re-established |
+| Hugging Face Hub | files, with revision history and model cards | safetensors, pickle, GGUF, ONNX | file hashes, commit history, licence field, declared base-model relation | malware (ClamAV) and pickle scanning, third-party scanners, all advisory; safetensors conversion on request; gating; policy removal | in possession |
+| Hugging Face Inference Endpoints | a hosted API over a Hub model | none: no file is handed over | none | the Hub's, plus the endpoint's | by proxy |
+| Kaggle Models | files, with model cards | safetensors, pickle, framework-specific | licence field from a fixed list; framework, variation and version in every handle; per-file hashes not established | moderation, licence acceptance | in possession |
+| ModelScope | files, many of them re-uploads of Hub models under ModelScope's own hashes | as uploaded | per-file SHA-256 returned by the API, not documented as a guarantee; relations self-declared | ModelScope's own policy, gated downloads | in possession; provenance must be re-established |
 | GitHub releases | files attached to a software release | any | release tag, asset hashes | none specific to models | in possession |
-| GitHub Models | a catalogue of hosted endpoints | — | — | the backing provider's | by proxy |
-| NVIDIA NGC | containers and files | NIM containers, checkpoints | image digests, signed containers | signing, scanning | in possession (container) |
+| GitHub Models | retired on 2026-07-30; while live, a catalogue of hosted endpoints | none: no file was handed over | none | the backing serving provider's | by proxy, while live |
+| NVIDIA NGC | containers and files | NIM containers, checkpoints | image digests, signed containers, signed models | container signing, model signing (OpenSSF Model Signing, since April 2025), scanning, SBOM and VEX by digest | in possession (container) |
 | Ollama library | quantised files pulled by a local runtime | GGUF | manifest digests | none beyond the manifest | in possession |
 
 ## 3. Redistributors
@@ -132,7 +137,8 @@ published model and repackage it for a particular way of running it. They fall i
 
 - **Cloud model gardens.** The major cloud providers curate catalogues of open models that deploy
   into a customer's cloud account with a few clicks: Amazon Bedrock and SageMaker JumpStart, Google
-  Vertex AI Model Garden, the Azure AI model catalogue. The provider selects which models to list,
+  Vertex AI Model Garden (Vertex AI is now Gemini Enterprise Agent Platform), the Azure AI model
+  catalogue (Azure AI Foundry is now Microsoft Foundry). The cloud provider selects which models to list,
   sometimes converts or optimises them, and hosts the copy that the customer deploys.
 - **Packaged inference microservices.** NVIDIA's NIM distributes open models as containers in which
   the model file, an optimised inference runtime and a standard serving API are bundled. A container
@@ -146,7 +152,7 @@ published model and repackage it for a particular way of running it. They fall i
   on premises or across clouds, and the deployment of model-serving workloads onto them. The
   organisation chooses the model and the serving stack; the platform provisions, schedules and
   operates the infrastructure.
-- **Hosted inference providers.** Together AI, Fireworks, Groq, OpenRouter and the Hub's own
+- **Serving providers.** Together AI, Fireworks, Groq, OpenRouter and the Hub's own
   inference endpoints serve open models behind a pay-per-token API. The organisation sends requests
   and receives answers, exactly as it would with a closed model, and never handles the file.
 
@@ -158,9 +164,9 @@ other three are the model in possession.
 
 | Mode | Where the model runs | Who handles the file | Who operates the serving software | Typical examples |
 |---|---|---|---|---|
-| **Hosted API** | the provider's infrastructure | the provider | the provider | Together AI, Fireworks, Groq, OpenRouter, a laboratory's hosted endpoint |
+| **Hosted API** | the serving provider's infrastructure | the serving provider | the serving provider | Together AI, Fireworks, Groq, OpenRouter, a laboratory's hosted endpoint |
 | **Self-hosted on own accelerators** | the organisation's GPUs, on premises or in its cloud account | the organisation | the organisation | a repository download served with vLLM, TGI or SGLang; Ollama on a server |
-| **Vendor-packaged, self-run** | the organisation's GPUs | the organisation, inside a container assembled by the vendor | shared: the vendor's runtime on the organisation's host | NIM containers; JumpStart deployments into the organisation's account |
+| **Redistributor-packaged, self-run** | the organisation's GPUs | the organisation, inside a container assembled by the redistributor | shared: the redistributor's runtime on the organisation's host | NIM containers; JumpStart deployments into the organisation's account |
 | **Local or edge** | a workstation, a laptop, a device | the organisation or the individual | the same | Ollama, llama.cpp, mobile and in-browser runtimes |
 
 The first mode is the model by proxy, as framed at the top of this section. The
@@ -194,12 +200,12 @@ or four appear nearly everywhere.
 | Microsoft Foundry managed compute | vLLM or SGLang, pinned together with the quantisation by a deployment template |
 | Amazon SageMaker large-model-inference containers | vLLM and TensorRT-LLM |
 | Hugging Face Inference Endpoints | vLLM, Text Generation Inference, or a container the customer supplies |
-| hosted providers such as Together, Fireworks and Groq | not stated; Groq names only its own hardware |
+| serving providers such as Together, Fireworks and Groq | not stated; Groq names only its own hardware |
 
 Two things are worth taking from that table. The first is that an organisation using a cloud garden,
-a vendor container and a laptop runtime is not using three unrelated technologies; it is using two or
+a redistributor's container and a laptop runtime is not using three unrelated technologies; it is using two or
 three engines, in three wrappers, and a defect in one of those engines reaches all three. The second
-is the last row. Where a provider holds the file, it need not say what serves it, and in practice
+is the last row. Where a serving provider holds the file, it need not say what serves it, and in practice
 does not.
 
 Whether the organisation chooses the inference server or simply receives it depends on which of the
@@ -207,9 +213,9 @@ four modes above it is in, and that answer decides whose problem the server's de
 
 | How the model is consumed | Who chooses the inference server | Whose defects are they |
 |---|---|---|
-| hosted API, the model by proxy | the provider, which need not say which it uses or when it changes | the provider's; the organisation cannot inspect them and usually cannot tell when they are patched |
+| hosted API, the model by proxy | the serving provider, which need not say which it uses or when it changes | the serving provider's; the organisation cannot inspect them and usually cannot tell when they are patched |
 | self-hosted on own accelerators | the organisation, explicitly, along with its version and its configuration | the organisation's, in full |
-| vendor-packaged, self-run | the vendor, which selects and pins it inside the container; the organisation chooses the bundle, not its contents | shared: the vendor builds and patches the stack, the organisation runs it and owns the host |
+| redistributor-packaged, self-run | the redistributor, which selects and pins it inside the container; the organisation chooses the bundle, not its contents | shared: the redistributor builds and patches the stack, the organisation runs it and owns the host |
 | local or edge | implied by the channel: choosing Ollama chooses the llama.cpp family underneath it | the organisation's, often without its realising a choice was made |
 
 The inference server decides what the outside world can reach. It is the component that exposes an
@@ -217,7 +223,7 @@ interface, so it, rather than the model, determines whether a caller sees only g
 reach further.
 
 Loading a model is not a passive act. Each of these servers offers an option that runs code supplied
-alongside the model, documented by one vendor in these terms: it "will execute on your local machine
+alongside the model, documented by one maintainer in these terms: it "will execute on your local machine
 arbitrary code present in the model repository". Each will also fall back to the older pickle format
 when a safe one is absent, so the risk described under pickle in section 7 reaches every runtime.
 
@@ -226,7 +232,7 @@ that specific hardware. The software that performs that step is a **build toolch
 output is a **compiled engine**. An engine is not interchangeable: by default it runs only on the
 device type, the library version and the host operating system it was built for, and relaxing any of
 those is possible only at a stated cost in performance. An engine can be received ready-made from a
-vendor rather than built locally, and when it is, none of the repository-side controls described in
+redistributor rather than built locally, and when it is, none of the repository-side controls described in
 section 2 apply to it, because it does not travel through those repositories.
 
 ## 6. Large and small models
@@ -239,11 +245,12 @@ active for any one token, which lowers the cost of serving without lowering the 
 Small language models, from under one billion to a few billion parameters, are built to run on a
 single accelerator, a workstation or a device, and are the models most often self-hosted or run
 locally. Small models are very often derivatives: distilled, quantised or retrained from a larger
-parent for a narrower purpose. Alongside size, open models divide by task into generative models,
-which produce text or other media; classification models, which assign labels; embedding models,
-which produce vectors for search and retrieval; and multimodal models, which take or produce images,
-audio or video together with text. Most of what is discussed as "an LLM" in production is a
-generative model, large or small, often with a multimodal path.
+parent for a narrower purpose. Alongside size, open models divide by what they output, their model type:
+generative models, which produce text, images, audio or video; classification models, which assign
+labels; and embedding models, which produce vectors for search and retrieval. What a model takes in,
+text, images or audio, qualifies the type rather than making a type of its own: a model that reads an
+image and writes text is a generative model with image input. Most of what is discussed as "an LLM"
+in production is a generative model, large or small, often with image or audio input.
 
 ## 7. Artefact formats
 
@@ -264,7 +271,7 @@ inside it.
 - **Compiled engines** are not a way of storing parameters but the output of building them for a
   particular target, as described in section 5. They are listed here because an organisation can
   receive one in place of a weight file. A compiled engine cannot be read by the tools that inspect
-  weight files, and no vendor documents whether the original parameters can be recovered from one.
+  weight files, and no producer or redistributor documents whether the original parameters can be recovered from one.
 
 The first four are ways of storing parameters and are portable. The last two are built artefacts and
 are not: a container pins the software around the model, an engine pins the hardware under it.
@@ -305,10 +312,10 @@ publisher's reputation, rather than something the ecosystem supplies.
 |---|---|
 | open-weight model, open model | a model whose parameter file is publicly downloadable, whatever its licence |
 | in possession | the organisation holds the file and runs it on accelerators it pays for, with serving software it operates |
-| by proxy | the organisation holds an API key to a provider's copy; it never handles the file or the serving software |
+| by proxy | the organisation holds an API key to a serving provider's copy; it never handles the file or the serving software |
 | producer | the organisation that trained and published the model |
 | repository | a service that hosts model files, their metadata and their revision history |
-| redistributor | a service that repackages a published model for a particular way of running it: a garden, a packaged microservice, a local runtime library, a deployment platform, a hosted provider |
+| redistributor | a service that repackages a published model for a particular way of running it: a garden, a packaged microservice, a local runtime library, a deployment platform, a serving provider |
 | model tree | the graph of declared parent relations between entries: fine-tune, adapter, merge, quantisation |
 | derivative | any file produced from another model file: compressed copy, retrained copy, merged model, stripped fork |
 | stripped fork | a copy from which the publisher's refusal behaviour was deliberately removed, then published; often labelled "uncensored" or "abliterated" |
@@ -322,31 +329,40 @@ publisher's reputation, rather than something the ecosystem supplies.
 
 ## Bibliography
 
-Source class, per the report's citation policy: S4, platform and vendor documentation, unless marked
-otherwise. Access date 2026-10-06. The links were recorded from the organisations' published
-addresses and must be re-verified, with the page title and date captured in the source log, before
-any cell of the tables above is cited in a deliverable.
+Source class, per the report's citation policy: S4, platform, producer and maintainer documentation,
+unless marked otherwise. Access date 2026-10-06, the research cut-off. Every link was fetched on that
+date; final addresses, page titles and dates are captured in the landscape source log. Redirects found:
+the SGLang documentation to docs.sglang.io, llama.com to dev.meta.ai, ai.google.dev/gemma pages to
+deepmind.google, cloud.google.com documentation to docs.cloud.google.com, and the learn.microsoft.com
+Azure AI Foundry pages to the foundry and foundry-classic paths. Dead: the Hub's safetensors and ONNX
+pages under huggingface.co/docs/hub, and Ollama's documentation pages on GitHub, moved to
+docs.ollama.com. Where a link below has moved, the final address is given.
 
 **Repositories and hosting**
 
 - Hugging Face Hub, model documentation: https://huggingface.co/docs/hub/models
 - Hugging Face Hub, model cards: https://huggingface.co/docs/hub/model-cards
-- Hugging Face Hub, pickle scanning and safetensors conversion: https://huggingface.co/docs/hub/security-pickle
+- Hugging Face Hub, pickle scanning: https://huggingface.co/docs/hub/security-pickle
+- Hugging Face Hub, malware scanning: https://huggingface.co/docs/hub/security-malware
+- Hugging Face Hub, third-party scanners: https://huggingface.co/docs/hub/security-protectai and https://huggingface.co/docs/hub/security-jfrog
+- safetensors, converting weights on request: https://huggingface.co/docs/safetensors/convert-weights
 - Hugging Face Hub, gated models: https://huggingface.co/docs/hub/models-gated
 - Hugging Face Inference Endpoints: https://huggingface.co/docs/inference-endpoints
 - Kaggle Models: https://www.kaggle.com/models
-- ModelScope: https://www.modelscope.cn
+- Kaggle model metadata and versions: https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/docs/models_metadata.md and https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/docs/model_variations_versions.md
+- ModelScope: https://www.modelscope.cn and https://www.modelscope.ai/docs/models/intro
+- ModelScope, re-uploads of Hub models (observed API output and organisation page): https://www.modelscope.cn/organization/AI-ModelScope
 - GitHub releases: https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
-- GitHub Models: https://docs.github.com/en/github-models
-- NVIDIA NGC catalog: https://catalog.ngc.nvidia.com
+- GitHub Models, retirement on 2026-07-30: https://docs.github.com/en/github-models and https://github.blog/changelog/2026-07-30-github-models-is-now-retired/
+- NVIDIA NGC catalog: https://catalog.ngc.nvidia.com and, for scanning and container and model signing, https://docs.nvidia.com/ngc/latest/ngc-catalog-user-guide.html
 - Ollama library: https://ollama.com/library
 
-**Redistributors: gardens, packaged runtimes, local runtimes, platforms, hosted providers**
+**Redistributors: gardens, packaged runtimes, local runtimes, platforms, serving providers**
 
 - Amazon Bedrock: https://aws.amazon.com/bedrock
 - Amazon SageMaker JumpStart: https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html
-- Google Vertex AI Model Garden: https://cloud.google.com/model-garden
-- Azure AI model catalogue: https://learn.microsoft.com/azure/ai-foundry/how-to/model-catalog-overview
+- Google Vertex AI Model Garden, now on Gemini Enterprise Agent Platform: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models
+- Azure AI model catalogue, now Microsoft Foundry: https://learn.microsoft.com/en-us/azure/foundry-classic/concepts/foundry-models-overview
 - NVIDIA NIM: https://developer.nvidia.com/nim and hosted endpoints at https://build.nvidia.com
 - Ollama: https://ollama.com and https://github.com/ollama/ollama
 - Rafay: https://rafay.co
@@ -359,12 +375,15 @@ any cell of the tables above is cited in a deliverable.
 
 - Meta Llama, licence: https://www.llama.com/llama-downloads and https://www.llama.com/license
 - Mistral AI, models and licences: https://docs.mistral.ai/getting-started/models
-- Cohere, Command R and Aya (CC BY-NC): https://cohere.com/research and https://huggingface.co/CohereLabs
-- Alibaba Qwen: https://qwenlm.github.io and https://huggingface.co/Qwen
+- Cohere, Command A (CC BY-NC) and Command A+ (Apache 2.0): https://huggingface.co/CohereLabs/c4ai-command-a-03-2025 and https://huggingface.co/CohereLabs/command-a-plus-05-2026
+- Alibaba Qwen: https://qwenlm.github.io and https://huggingface.co/Qwen; hosted endpoint: https://www.alibabacloud.com/help/en/model-studio/what-is-model-studio
 - DeepSeek: https://www.deepseek.com and https://huggingface.co/deepseek-ai
-- Google Gemma, terms of use: https://ai.google.dev/gemma/terms
+- Google Gemma, terms of use (earlier generations): https://ai.google.dev/gemma/terms
+- Google Gemma 4 under Apache 2.0: https://opensource.googleblog.com/2026/03/gemma-4-expanding-the-gemmaverse-with-apache-20.html
 - Microsoft Phi: https://huggingface.co/microsoft and https://azure.microsoft.com/products/phi
-- NVIDIA Nemotron and the NVIDIA open model licence: https://huggingface.co/nvidia and https://developer.nvidia.com/nemotron
+- NVIDIA Nemotron: https://huggingface.co/nvidia and https://developer.nvidia.com/nemotron
+- NVIDIA Nemotron Open Model License: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
+- NVIDIA Open Model License: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
 - Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
 - MIT License: https://opensource.org/license/mit
 - Creative Commons BY-NC 4.0: https://creativecommons.org/licenses/by-nc/4.0

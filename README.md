@@ -59,8 +59,7 @@ Where the material answers a section of the report, and where it does not yet.
   the latest runs, and only in technical sections.
 - **Door 1 is indicated, never measured, by the six tests.**
 - **Terms are checked, not remembered.** `python3 governing/check_terms.py` must report 0 candidate hits before
-  report text is committed. Research files under `landscape/` keep their dated wording and are not checked;
-  `foundation/open-weight-ecosystems.md` is listed as pending until open decision 1 is settled.
+  report text is committed. Research files under `landscape/` keep their dated wording and are not checked.
 
 ## Open decisions
 
@@ -71,14 +70,17 @@ Where the material answers a section of the report, and where it does not yet.
    input-output pairs are listed in Table 7. Questions 1 and 2, the C and P rule and the pickle marker,
    change cell values only and remain for Dan. Blocks section 3.2 (cell values); 4.5 and 5.3 need only the
    rows.
-2. **Four claims in the ecosystems document** are contradicted by the sourced research: ModelScope
-   described as a mirror, GitHub Models listed as live when it was retired on 30 July 2026, Kaggle
-   credited with file hashes, and the producers table behind on Cohere and Gemma. Either the document
-   is corrected or it stays frozen and `landscape/` carries the corrections.
+2. **Four claims in the ecosystems document.** Settled 3 December 2026: the document is corrected
+   against the sourced research of `landscape/` (cut-off 2026-10-06), not frozen. ModelScope now hosts
+   re-uploads with no documented mirroring; GitHub Models is marked retired on 30 July 2026; Kaggle's
+   metadata is stated without file hashes; the producers table is refreshed (Cohere and Mistral split,
+   Gemma 4 under Apache 2.0, NVIDIA's two licences, Qwen's own endpoint); the Hub's and NGC's controls,
+   the renamed gardens and the bibliography's fetch record are brought up to date, and the document
+   passes `check_terms.py`.
 3. **Duplication.** Settled 3 December 2026: the ecosystems document is the canonical account; the
    foundation's section 2 keeps its framing (possession and proxy) and a summary of the parts, citing the
    ecosystems document by title. Every line removed from the foundation was checked to exist in the
-   ecosystems document. The four claims of decision 2 now live in the ecosystems document only.
+   ecosystems document. The four claims of decision 2 lived in the ecosystems document only and are corrected there.
 4. **One vocabulary, two words.** The ecosystems document says *open-weight model*; the style guide
    says *open-source model*. This may be deliberate rather than drift: the report INCD commissioned is
    titled "Securing Open-Source AI Models", while *open-weight* is the more precise term for a file

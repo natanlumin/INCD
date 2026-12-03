@@ -14,7 +14,7 @@ SKIP_DIRS = {"development", ".git"}
 # research files dated at the cut-off keep their wording; they are sources, not report text
 RESEARCH = {"landscape"}
 # report text awaiting a decision: listed, not counted
-PENDING = {"open-weight-ecosystems.md": "open decision 1: correct the document or freeze it"}
+PENDING = {}
 SKIP_FILES = {"glossary-changes-2026-10-07.md", "glossary-changes-2026-10-12.md",
               "glossary-changes-2026-12-03.md", "land-1-dan-decision-sheet.md",
               "parked-section-2-material.md", "land-1-jira-draft.md", "land-1-subtasks.md"}
