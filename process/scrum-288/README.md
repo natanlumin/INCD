@@ -124,7 +124,7 @@ em or en dashes.
   have a model-level susceptibility and a system-level consequence, and the task says which part is which.
 - **Applies to = LAND-1's segmentation, verbatim.** LAND-1 (worked in `process/scrum-280/`, section 2,
   Table 4) is the single segmentation every later matrix keys off. The "applies to" column of the register
-  uses its row labels (classification, embedding, generative model; the modality qualifier) and its column
+  uses its row labels (classification, embedding, generative model; the input qualifier) and its column
   labels (pickle checkpoint, safetensors, GGUF, ONNX), and its two file kinds (quantised model, adapter) plus
   the glossary's merged model. Table 4 is still pending the freeze with Dan, so the column is marked as keyed
   to the proposed table and is re-read at the freeze. Expected shape: model-integrity threats key on the rows
