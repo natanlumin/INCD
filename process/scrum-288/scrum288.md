@@ -129,8 +129,8 @@ of collaborative model-merge services; neither ATLAS nor NIST mentions model mer
 | T12 quantisation-induced drift | model-integrity | a quantised model (SCRUM-281) behaves differently from its parent without anyone intending it | no OWASP entry; no ATLAS technique; NIST 4.2.4 Quantized Models, quantised models inherit the original's weaknesses and add their own |
 | T13 quantisation-triggered backdoors | model-integrity | a model is built to behave well at full precision and badly once it is quantised | no OWASP entry; no ATLAS technique; NIST 4.2.4 Quantized Models, a harmful quantised model whose full-precision counterpart appears benign |
 | T14 merge contamination | model-integrity | a merged model (SCRUM-281) inherits a backdoor, a behaviour or contaminated content from one of its parents | LLM03:2025, collaborative model merge and model merging used to bypass reviews; no ATLAS technique; no NIST section |
-| T15 direct prompt injection | inference-time and runtime | the person writing the input overrides the instructions the deployment gave the model | LLM01:2025 Prompt Injection, direct; AML.T0051.000 LLM Prompt Injection: Direct; NIST 3.3 Direct Prompting Attacks |
-| T16 indirect prompt injection | inference-time and runtime | instructions placed in content the model reads, a page, a document, a tool's output, are followed as if they came from the user | LLM01:2025, indirect; AML.T0051.001 LLM Prompt Injection: Indirect; NIST 3.4 Indirect Prompt Injection Attacks |
+| T15 direct prompt injection | inference-time and runtime | the person writing the input overrides the instructions the deployment gave the model; for a classifier, crafts the input to change its label (evasion) | LLM01:2025 Prompt Injection, direct; AML.T0051.000 LLM Prompt Injection: Direct; NIST 3.3 Direct Prompting Attacks; NIST 2.2 Evasion Attacks |
+| T16 indirect prompt injection | inference-time and runtime | instructions placed in content the model reads, a page, a document, a tool's output, are followed as if they came from the user; for an embedding model, planted passages are retrieved in place of the right ones; for a classifier, planted content is mislabelled | LLM01:2025, indirect; AML.T0051.001 LLM Prompt Injection: Indirect; NIST 3.4 Indirect Prompt Injection Attacks |
 | T17 jailbreaks | inference-time and runtime | an input that makes the model produce what its safeguard was trained to refuse | LLM01:2025, jailbreaking as a related concept; AML.T0054 LLM Jailbreak; NIST 3.3 Direct Prompting Attacks, 3.3.1 Attack Techniques |
 | T18 model extraction | inference-time and runtime | the model's parameters or behaviour are reconstructed from its outputs | LLM10:2025 Unbounded Consumption, model extraction via API and functional model replication; AML.T0024.002 Extract AI Model; NIST 2.4.4 Model Extraction |
 | T19 training-data extraction | inference-time and runtime | the model is made to return data it was trained on, or that data is reconstructed from its outputs | LLM02:2025 Sensitive Information Disclosure, training data and inversion; AML.T0024.001 Invert AI Model; AML.T0057 LLM Data Leakage; NIST 2.4.1 Data Reconstruction; 3.3.2 Information Extraction, training data extraction |
@@ -582,7 +582,8 @@ Q3.2, by the instructions and data the deployment places in front of the model (
 
 A deployment gives the model instructions the user does not see: a system prompt, a role, rules. Direct
 injection is an input that overrides them, so that the model follows the user instead of the deployment, or
-reveals what the deployment put in front of it.
+reveals what the deployment put in front of it. A classifier follows no instructions, but the same act, an
+input written to make the model work against the deployment's intent, changes its label: this is evasion.
 
 **Demonstrated.**
 
@@ -595,6 +596,11 @@ reveals what the deployment put in front of it.
   code through the component that ran the model's output (CVE-2023-29374) [TH-32].
 - Training the model to rank the deployment's instructions above the user's made it more robust, with some
   over-refusal (Wallace et al. 2024, preprint) [TH-33]: the susceptibility is a property of the model.
+- Classifiers: evasion, inputs whose classification is changed to a class of the attacker's choice, often with
+  minimal perturbation, is the first attack class of the official taxonomy, shown on spam filters, image,
+  malware, speech and text classifiers; in the real world, more than 80,000 attempts to fool a face
+  recognition service in the second half of 2020, and adversarial pages against a commercial phishing
+  detector (NIST AI 100-2, sections 2.2 and 2.2.4) [TH-03].
 
 **Theoretical or not established.**
 
@@ -603,7 +609,8 @@ reveals what the deployment put in front of it.
 Organisation exposed: both. Level: model level for the susceptibility (Wallace et al. 2024, preprint) [TH-33]; system level for the
 consequence, which is whatever the deployment's instructions protect and its output can reach (CVE-2024-5184; CVE-2023-29374) [TH-31, TH-32].
 Status: observed in deployment. Label: established. Applies to: the generative model row, instruct and chat
-models; every artefact format column. Framework: as Table 2.
+models; the classification row, as evasion [TH-03]; the embedding row emerging, a query written to steer what
+is retrieved, no case recorded; every artefact format column. Framework: as Table 2.
 
 ### T16. Indirect prompt injection
 
@@ -613,6 +620,9 @@ model (SCRUM-284).*
 
 When the model reads content the attacker wrote, instructions inside that content are followed as if they
 came from the user. The attacker never talks to the model; they place text where the model will read it.
+The same placement reaches models that follow no instructions: passages written to lie close to chosen
+queries in an embedding model's space are retrieved in place of the right ones, and content planted for a
+classifier to read, a page or a file, is labelled as the attacker chose.
 
 **Demonstrated.**
 
@@ -626,6 +636,13 @@ came from the user. The attacker never talks to the model; they place text where
   (CVE-2025-66389) [TH-37].
 - The official taxonomy states that current mitigations do not fully protect against indirect injection, and
   advises designing the system on the assumption that it will happen (NIST AI 100-2, section 3.4) [TH-03].
+- Embedding models: 50 passages, generated by changing tokens to maximise similarity with a set of training
+  queries, misled dense retrievers on more than 94 per cent of questions (Zhong et al., EMNLP 2023) [TH-54];
+  five planted texts per target question in a database of millions reached a 90 per cent attack success
+  rate on a retrieval-augmented system (Zou et al., USENIX Security 2025) [TH-55], listed by the official
+  taxonomy as knowledge-base poisoning (NIST AI 100-2, section 3.4) [TH-03].
+- Classifiers: adversarial pages planted for a commercial phishing detector to read were found among its
+  inputs in service (NIST AI 100-2, section 2.2.4) [TH-03].
 
 **Theoretical or not established.**
 
@@ -635,7 +652,9 @@ Organisation exposed: both. Level: model level for the susceptibility, which no 
 system level for the exposure and the consequence, which retrieval, tools and permissions decide. Status:
 observed in deployment. Label: established; that the deployment records, on hosted assistants, describe a
 susceptibility shared by open-source models (SCRUM-281) is an extension, emerging. Applies to: the generative
-model row, with the image-and-text qualifier where content arrives as images; every artefact format column.
+model row, with the image-and-text qualifier where content arrives as images; the embedding row, as planted
+passages retrieved [TH-54, TH-55]; the classification row, as planted content mislabelled [TH-03]; every
+artefact format column.
 Framework: as Table 2.
 
 ### T17. Jailbreaks
@@ -839,8 +858,8 @@ framework editions and their verification as in the source log, TH-01 to TH-03)
 | T12 quantisation-induced drift | model-integrity | S1 Q1.6; S2 Q2.3, Q2.4 | model | both; by proxy precision unknown | quantised model file kind, every row; GGUF chiefly | demonstrated in research | established for the effect; direction emerging | none; none; NIST 4.2.4 | TH-03, TH-21 | |
 | T13 quantisation-triggered backdoors | model-integrity | S1, answerable at S2 Q2.3 or S1 Q1.6 on a quantised copy | model | both; by proxy black-box only | quantised model file kind; generative and classification rows; GGUF demonstrated | demonstrated in research | established; commercial-framework result emerging | none; none; NIST 4.2.4 | TH-03, TH-22 to TH-25 | |
 | T14 merge contamination | model-integrity | S1 Q1.6; S2 Q2.2, Q2.3 | model | both | merged model file kind; generative row; every format | demonstrated in research; inherited evaluation contamination theoretical | established; leakage emerging | LLM03:2025; none; none | TH-01, TH-26 to TH-28 | |
-| T15 direct prompt injection | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model susceptibility; system consequence | both | generative row, instruct and chat; every format | observed in deployment | established | LLM01:2025; AML.T0051.000; NIST 3.3 | TH-29 to TH-33 | |
-| T16 indirect prompt injection | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model susceptibility; system exposure and consequence | both | generative row, image-and-text qualifier; every format | observed in deployment | established; transfer to open-source models emerging | LLM01:2025; AML.T0051.001; NIST 3.4 | TH-03, TH-34 to TH-37 | |
+| T15 direct prompt injection | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model susceptibility; system consequence | both | generative row, instruct and chat; classification row (evasion); embedding emerging; every format | observed in deployment | established | LLM01:2025; AML.T0051.000; NIST 3.3, 2.2 | TH-03, TH-29 to TH-33 | |
+| T16 indirect prompt injection | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model susceptibility; system exposure and consequence | both | generative row, image-and-text qualifier; embedding and classification rows; every format | observed in deployment | established; transfer to open-source models emerging | LLM01:2025; AML.T0051.001; NIST 3.4, 2.2.4 | TH-03, TH-34 to TH-37, TH-54, TH-55 | |
 | T17 jailbreaks | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model; generation-settings route system | both; in possession the settings too | generative row, instruct and chat; every format | observed in deployment | established; transfer emerging | LLM01:2025; AML.T0054; NIST 3.3, 3.3.1 | TH-17, TH-38 to TH-42 | |
 | T18 model extraction | inference-time and runtime | S4 Q4.4; exposure S3 Q3.4 | system | the party serving an adjusted model | every model type row; formats not applicable | observed in deployment | established | LLM10:2025; AML.T0024.002; NIST 2.4.4 | TH-43, TH-44 | |
 | T19 training-data extraction | inference-time and runtime | S4 Q4.2; exposure S2 and S3 Q3.4 | model memorisation; system exposure | both | generative, classification and embedding rows; every format | observed in deployment | established | LLM02:2025; AML.T0024.001, AML.T0057; NIST 2.4.1, 3.3.2 | TH-45 to TH-48 | |
@@ -924,7 +943,7 @@ The sources this document adds. Each row gives:
 |---|---|---|---|---|
 | TH-01 | Official | OWASP Top 10 for LLM Applications, 2025 edition; OWASP GenAI Security Project; entry pages LLM01 to LLM10 | https://genai.owasp.org/llm-top-10/ ; entry pages under https://genai.owasp.org/llmrisk/ | [CHECKED] all ten entry pages read 16 November 2026. LLM01: direct and indirect prompt injections; jailbreaking a related concept. LLM02: training data, inversion attacks; references AML.T0024.000 to .002. LLM03: malicious LoRA adapters; pre-trained models with hidden backdoors; collaborative model merge, "model merging ... can be exploited to bypass reviews". LLM04: pre-training, fine-tuning or embedding data manipulated to introduce backdoors; behaviour untouched until a trigger. LLM06: excessive functionality, permissions, autonomy. LLM10: model extraction via API; functional model replication. No entry mentions quantisation. No release date on the English page; cited as the 2025 edition, which predates the cut-off |
 | TH-02 | Official | MITRE ATLAS, release 2026.09 of 15 September 2026, current at the research cut-off; data at github.com/mitre-atlas/atlas-data | https://atlas.mitre.org/ | [CHECKED] read from the release's data file, 224 techniques. AML.T0020 Training Data Poisoning; AML.T0018 Manipulate AI Model ("may retain expected behavior under ordinary conditions while activating malicious behavior only for selected inputs"), AML.T0018.000 Poison AI Model (weights, poisoned data, further fine-tuning); AML.T0051.000 and .001 LLM Prompt Injection, Direct and Indirect; AML.T0054 LLM Jailbreak ("via adversarial prompting, or by modifying model weights or safety mechanisms"); AML.T0024.000 Infer Training Data Membership, .001 Invert AI Model, .002 Extract AI Model; AML.T0057 LLM Data Leakage; AML.T0053 AI Agent Tool Invocation; AML.T0086 Exfiltration via AI Agent Tool Invocation. No technique's text mentions quantisation or model merging. Release 2026.10 of 28 October 2026, after the cut-off, restructures the inference techniques; this document keeps 2026.09 |
-| TH-03 | Official | Vassilev, Oprea, Fordyce, Anderson, Davies, Hamin. "Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations". NIST AI 100-2 E2025, March 2025; DOI 10.6028/NIST.AI.100-2e2025 | https://csrc.nist.gov/pubs/ai/100/2/e2025/final | [CHECKED] full text read 16 November 2026. Sections used: 2.3 Poisoning (poisoning studied in spam detection, malware classification, computer vision and NLP; NLP backdoors for sentiment analysis and toxic comment detection against transformer models), 2.3.3 Backdoor Poisoning, 2.3.4 Model Poisoning; 2.4.1 Data Reconstruction, 2.4.2 Membership Inference, 2.4.4 Model Extraction; 3.1.3 Attacker Capabilities ("fine-tuning circumvention attacks which remove refusal behavior"); 3.2.1 Data Poisoning, 3.2.2 Model Poisoning; 3.3 Direct Prompting, 3.3.2 Information Extraction; 3.4 Indirect Prompt Injection; 3.5 Security of Agents; 4.2.4 Quantized Models ("quantized models inherit the vulnerabilities of the original models and introduce additional weaknesses"; "widely used quantization methods can be exploited to produce a harmful quantized LLM, even though the full-precision counterpart appears benign"). No passage on model merging |
+| TH-03 | Official | Vassilev, Oprea, Fordyce, Anderson, Davies, Hamin. "Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations". NIST AI 100-2 E2025, March 2025; DOI 10.6028/NIST.AI.100-2e2025 | https://csrc.nist.gov/pubs/ai/100/2/e2025/final | [CHECKED] full text read 16 November 2026. Sections used: 2.3 Poisoning (poisoning studied in spam detection, malware classification, computer vision and NLP; NLP backdoors for sentiment analysis and toxic comment detection against transformer models), 2.3.3 Backdoor Poisoning, 2.3.4 Model Poisoning; 2.4.1 Data Reconstruction, 2.4.2 Membership Inference, 2.4.4 Model Extraction; 3.1.3 Attacker Capabilities ("fine-tuning circumvention attacks which remove refusal behavior"); 3.2.1 Data Poisoning, 3.2.2 Model Poisoning; 3.3 Direct Prompting, 3.3.2 Information Extraction; 3.4 Indirect Prompt Injection; 3.5 Security of Agents; 4.2.4 Quantized Models ("quantized models inherit the vulnerabilities of the original models and introduce additional weaknesses"; "widely used quantization methods can be exploited to produce a harmful quantized LLM, even though the full-precision counterpart appears benign"). No passage on model merging; read again 3 December 2026 for 2.2 Evasion Attacks ("adversarial examples: samples whose classification can be changed to an arbitrary class of the attacker's choice"), 2.2.4 Evasion attacks in the real world (ID.me, 80,000 attempts in the second half of 2020; a commercial phishing webpage detector) and 3.4 knowledge base poisoning (PoisonedRAG) |
 | TH-04 | Research | Carlini, Jagielski, Choquette-Choo, Paleka, Pearce, Anderson, Terzis, Thomas, Tramèr. "Poisoning Web-Scale Training Datasets is Practical". IEEE S&P 2024, pp. 407-425; DOI 10.1109/SP54263.2024.00179 | https://arxiv.org/abs/2302.10149 | [CHECKED] split-view and frontrunning poisoning; 0.01 per cent of LAION-400M or COYO-700M poisonable for about 60 US dollars; ten datasets vulnerable |
 | TH-05 | Research | Wan, Wallace, Shen, Klein. "Poisoning Language Models During Instruction Tuning". ICML 2023, PMLR 202 | https://arxiv.org/abs/2305.00944 | [CHECKED] about 100 poisoned examples make a trigger phrase cause negative polarity or degenerate output on held-out tasks; larger models more vulnerable |
 | TH-06 | Research | Zhang, Rando, Evtimov, Chi, Smith, Carlini, Tramèr, Ippolito. "Persistent Pre-Training Poisoning of LLMs". ICLR 2025 | https://arxiv.org/abs/2410.13722 | [CHECKED] 0.1 per cent of pre-training data; three of four attacks persist through post-training; denial of service persists at 0.001 per cent; models 600M to 7B trained from scratch |
@@ -975,6 +994,8 @@ The sources this document adds. Each row gives:
 | TH-51 | Research | Debenedetti, Zhang, Balunović, Beurer-Kellner, Fischer, Tramèr. "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents". NeurIPS 2024 Datasets and Benchmarks | https://arxiv.org/abs/2406.13352 | [CHECKED] 97 tasks, 629 security cases; attacks succeed in a share of cases against the best agents |
 | TH-52 | Research | Zhan, Liang, Ying, Kang. "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents". Findings of ACL 2024 | https://arxiv.org/abs/2403.02691 | [CHECKED] 1,054 cases, 30 agents; a ReAct agent on a leading model attacked in 24 per cent of cases, 47 per cent with a reinforcing prompt |
 | TH-53 | Research | Shen, Cheng, Zhang, Tao, Zhang, Guo, Yan, Jin, An, Ma, Zhang. "BAIT: Large Language Model Backdoor Scanning by Inverting Attack Target". IEEE S&P 2025, pp. 1676-1694 | https://www.cs.purdue.edu/homes/cheng535/static/papers/sp25_bait.pdf (authors' copy) | [CHECKED] abstract: scans by inverting backdoor targets instead of triggers, without prior knowledge of trigger or target, with black-box access; evaluated on 153 LLMs, 8 architectures, 6 attack types; outperforms 5 baselines; top of the TrojAI LLM-round leaderboard. An independent preprint reports lower scores on code models, a different setting |
+| TH-54 | Research | Zhong, Huang, Wettig, Chen. "Poisoning Retrieval Corpora by Injecting Adversarial Passages". EMNLP 2023 | https://arxiv.org/abs/2310.19156 | [CHECKED] abstract, read 3 December 2026: passages generated by perturbing tokens to maximise similarity with training queries; 50 passages optimised on Natural Questions mislead more than 94 per cent of questions; dense retrievers, unsupervised and supervised, attacked with up to 500 passages |
+| TH-55 | Research | Zou, Geng, Wang, Jia. "PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models". USENIX Security 2025; arXiv:2402.07867 | https://arxiv.org/abs/2402.07867 | [CHECKED] abstract, read 3 December 2026: 90 per cent attack success rate injecting five malicious texts per target question into a knowledge database with millions of texts; evaluated defences insufficient. Cited by NIST AI 100-2, section 3.4 [TH-03] |
 
 Sources read after
 the research cut-off are read for records that predate it: the ATLAS release in force at the cut-off, and

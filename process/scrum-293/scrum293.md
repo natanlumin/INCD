@@ -11,8 +11,8 @@ artefact format (SCRUM-280). An organisation holding a particular model needs th
 threats reach a classifier, which reach an embedding model, which only a generative model; which travel with
 a pickle file and which with any file. Without that crossing the analysis cannot be applied to a model in hand.
 
-- **Most threats do not reach every model.** Prompt injection, jailbreaks and agentic abuse need a model
-  that follows instructions; membership inference is established on classifiers only; parser exploits need
+- **Some threats do not reach every model.** Jailbreaks and agentic abuse need a model that follows
+  instructions; membership inference is established on classifiers only; parser exploits need
   a parser with a defect.
 - **Some reach every model, whatever it is.** The threats that act on the repository, the name, the account
   and the revision, and the software that loads the file, do not depend on what the model does.
@@ -85,8 +85,8 @@ theoretical) in its own entry.
 | T12 quantisation-induced drift | est | est | est | quantised |
 | T13 quantisation-triggered backdoors | est | est | est | quantised |
 | T14 merge contamination | est | est | est | merged |
-| T15 direct prompt injection | est | na | na | any |
-| T16 indirect prompt injection | est | na | na | any; image input est |
+| T15 direct prompt injection | est | est | emg | any |
+| T16 indirect prompt injection | est | est | est | any; image input est |
 | T17 jailbreaks | est | na | na | any |
 | T18 model extraction | est | est | est | any |
 | T19 training-data extraction | est | est | est | any |
@@ -100,9 +100,10 @@ quantisation and merging, reach every model that learns from data in the same wa
 the cell is est on every row. That attacks are recorded mostly on generative models and classifiers says
 where attackers and researchers have looked so far, which is each threat's status, not where the threat
 applies. Membership inference is the exception: its effect, not only its record, varies by type, so it is
-emg outside classifiers. What separates the rows is the output: prompt
-injection, jailbreaks and agentic abuse need a model that follows instructions and are na for classification
-and embedding.
+emg outside classifiers. What separates the rows is the output: jailbreaks
+and agentic abuse need a model that follows instructions and are na for classification and embedding.
+Injection reaches every row, in the form the output allows: an instruction followed by a generative model, a
+label changed on a classifier (evasion), a planted passage retrieved by an embedding model.
 
 ## Part 3. Threats by artefact format
 
@@ -164,13 +165,13 @@ document is the owner of T1 to T8 (Part 5, Table 6); SCRUM-288 of T9 to T21 (Par
 | T12 quantisation-induced drift | quantised copies of every row, as the entry states; qualifiers as the row: the drift is numeric | GGUF est, the format the evidence measures; pickle, safetensors and ONNX emg, which hold quantised copies with no measurement in the entry; engine emg |
 | T13 quantisation-triggered backdoors | every row that is quantised: the trigger acts through quantisation, whatever the model; demonstrated on the generative and classification rows; qualifiers as the row | GGUF est, as demonstrated; pickle and safetensors emg, where quantisation happens on load; ONNX and engine emg, both hold quantised models, no case recorded |
 | T14 merge contamination | every row: merged weights of any type carry their parents' behaviour; merging is practised mostly on the generative row; qualifiers as the row | every format stores the merged parameters; engine emg |
-| T15 direct prompt injection | instruct and chat models of the generative row; classification and embedding na, since neither follows instructions (evading a guard model is a guardrail's weakness, SCRUM-295, K20); qualifiers emg, as Part 1 | every format: the threat acts on the model in use, whatever stores it; engine est, since served endpoints are where it is observed |
-| T16 indirect prompt injection | generative row with the image-input qualifier, est as the entry states; embedding na, since an embedding model retrieves content and the injection acts on the generative model that reads it; classification na; generator emg, as Part 1 | as T15 |
-| T17 jailbreaks | instruct and chat models of the generative row; classification and embedding na, as for T15; qualifiers emg: transfer is emerging in the entry | as T15 |
+| T15 direct prompt injection | instruct and chat models of the generative row; the classification row as evasion, an input written to change the label, observed in the real world [SCRUM-288, T15]; embedding emg: a query written to steer retrieval, no case recorded; qualifiers emg, as Part 1 | every format: the threat acts on the model in use, whatever stores it; engine est, since served endpoints are where it is observed |
+| T16 indirect prompt injection | generative row with the image-input qualifier, est as the entry states; embedding est: passages planted to lie close to chosen queries are retrieved in place of the right ones [SCRUM-288, T16]; classification est: content planted for a classifier to read, such as a phishing page, is mislabelled; generator emg, as Part 1 | as T15 |
+| T17 jailbreaks | instruct and chat models of the generative row; classification and embedding na, since neither follows instructions, and changing a guard model's label is T15 (SCRUM-295, K20); qualifiers emg: transfer is emerging in the entry | as T15 |
 | T18 model extraction | every model type row, as the entry states: any endpoint returning outputs can be copied | na in every format column: extraction copies behaviour through queries, not a file |
 | T19 training-data extraction | generative, classification and embedding rows, as the entry states; qualifiers emg, as Part 1 | as T15 |
 | T20 membership inference | the classification row, observed in deployment on classifiers; generative emg: attacks are published, and the entry says they are "not established as reliable"; embedding emg, the mechanism reaches it, no case recorded; qualifiers emg. Disputed in ADV-2 (SCRUM-294) | as T15 |
-| T21 agentic and tool-use abuse | instruct and chat models of the generative row [TH-51, TH-36]; classification and embedding na, as for T15; image input emg, as Part 1; image, audio or video output na: a generator calls no tools | as T15 |
+| T21 agentic and tool-use abuse | instruct and chat models of the generative row [TH-51, TH-36]; classification and embedding na, since neither follows instructions or calls tools; image input emg, as Part 1; image, audio or video output na: a generator calls no tools | as T15 |
 
 ## Part 5. The emerging outlook
 
@@ -272,7 +273,8 @@ not settle them; it shows the evidence each disposition rests on.
 - **Scale**: four values, est, emg, ne and na, the first two the report's confidence labels; no cell is blank.
 - **By model type**: every model carries the eight supply-chain threats and extraction; the threats that act
   through training reach every row alike, est throughout;
-  injection, jailbreaks and agentic abuse need a model that follows instructions; membership inference is
+  injection reaches every row, as instruction override, evasion or planted retrieval; jailbreaks and agentic
+  abuse need a model that follows instructions; membership inference is
   established on classifiers only.
 - **By format**: only T3 to T6 vary across formats, and safetensors is where they thin out; model-level and
   use-time threats travel with any format; extraction is not a format threat.
