@@ -609,8 +609,8 @@ input written to make the model work against the deployment's intent, changes it
 Organisation exposed: both. Level: model level for the susceptibility (Wallace et al. 2024, preprint) [TH-33]; system level for the
 consequence, which is whatever the deployment's instructions protect and its output can reach (CVE-2024-5184; CVE-2023-29374) [TH-31, TH-32].
 Status: observed in deployment. Label: established. Applies to: the generative model row, instruct and chat
-models; the classification row, as evasion [TH-03]; the embedding row emerging, a query written to steer what
-is retrieved, no case recorded; every artefact format column. Framework: as Table 2.
+models; the classification row, as evasion [TH-03]; not the embedding row, whose output is a vector: an attacker's
+own query changes only what that attacker gets back; every artefact format column. Framework: as Table 2.
 
 ### T16. Indirect prompt injection
 
@@ -858,7 +858,7 @@ framework editions and their verification as in the source log, TH-01 to TH-03)
 | T12 quantisation-induced drift | model-integrity | S1 Q1.6; S2 Q2.3, Q2.4 | model | both; by proxy precision unknown | quantised model file kind, every row; GGUF chiefly | demonstrated in research | established for the effect; direction emerging | none; none; NIST 4.2.4 | TH-03, TH-21 | |
 | T13 quantisation-triggered backdoors | model-integrity | S1, answerable at S2 Q2.3 or S1 Q1.6 on a quantised copy | model | both; by proxy black-box only | quantised model file kind; generative and classification rows; GGUF demonstrated | demonstrated in research | established; commercial-framework result emerging | none; none; NIST 4.2.4 | TH-03, TH-22 to TH-25 | |
 | T14 merge contamination | model-integrity | S1 Q1.6; S2 Q2.2, Q2.3 | model | both | merged model file kind; generative row; every format | demonstrated in research; inherited evaluation contamination theoretical | established; leakage emerging | LLM03:2025; none; none | TH-01, TH-26 to TH-28 | |
-| T15 direct prompt injection | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model susceptibility; system consequence | both | generative row, instruct and chat; classification row (evasion); embedding emerging; every format | observed in deployment | established | LLM01:2025; AML.T0051.000; NIST 3.3, 2.2 | TH-03, TH-29 to TH-33 | |
+| T15 direct prompt injection | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model susceptibility; system consequence | both | generative row, instruct and chat; classification row (evasion); every format | observed in deployment | established | LLM01:2025; AML.T0051.000; NIST 3.3, 2.2 | TH-03, TH-29 to TH-33 | |
 | T16 indirect prompt injection | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model susceptibility; system exposure and consequence | both | generative row, image-and-text qualifier; embedding and classification rows; every format | observed in deployment | established; transfer to open-source models emerging | LLM01:2025; AML.T0051.001; NIST 3.4, 2.2.4 | TH-03, TH-34 to TH-37, TH-54, TH-55 | |
 | T17 jailbreaks | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model; generation-settings route system | both; in possession the settings too | generative row, instruct and chat; every format | observed in deployment | established; transfer emerging | LLM01:2025; AML.T0054; NIST 3.3, 3.3.1 | TH-17, TH-38 to TH-42 | |
 | T18 model extraction | inference-time and runtime | S4 Q4.4; exposure S3 Q3.4 | system | the party serving an adjusted model | every model type row; formats not applicable | observed in deployment | established | LLM10:2025; AML.T0024.002; NIST 2.4.4 | TH-43, TH-44 | |

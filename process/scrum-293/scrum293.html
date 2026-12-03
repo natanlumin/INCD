@@ -259,8 +259,8 @@ theoretical) in its own entry.</p>
 <td>T15 direct prompt injection</td>
 <td>est</td>
 <td>est</td>
-<td>emg</td>
-<td>classification: every modality (evasion of image, audio and text classifiers); generative: text est, other modalities emg; embedding emg</td>
+<td>na</td>
+<td>classification: every modality (evasion of image, audio and text classifiers); generative: text est, other modalities emg; embedding na</td>
 <td>any</td>
 </tr>
 <tr>
@@ -601,7 +601,7 @@ document is the owner of T1 to T8 (Part 5, Table 6); SCRUM-288 of T9 to T21 (Par
 </tr>
 <tr>
 <td>T15 direct prompt injection</td>
-<td>instruct and chat models of the generative row; the classification row as evasion, an input written to change the label, observed in the real world [SCRUM-288, T15]; embedding emg: a query written to steer retrieval, no case recorded; qualifiers emg, as Part 1</td>
+<td>instruct and chat models of the generative row; the classification row as evasion, an input written to change the label, observed in the real world [SCRUM-288, T15]; embedding na: the output is a vector, and an attacker's own query changes only what that attacker gets back; what a user may retrieve is access control, not the model; qualifiers emg, as Part 1</td>
 <td>every format: the threat acts on the model in use, whatever stores it; engine est, since served endpoints are where it is observed</td>
 </tr>
 <tr>

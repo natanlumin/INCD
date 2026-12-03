@@ -666,8 +666,8 @@ input written to make the model work against the deployment's intent, changes it
 <p>Organisation exposed: both. Level: model level for the susceptibility (Wallace et al. 2024, preprint) [TH-33]; system level for the
 consequence, which is whatever the deployment's instructions protect and its output can reach (CVE-2024-5184; CVE-2023-29374) [TH-31, TH-32].
 Status: observed in deployment. Label: established. Applies to: the generative model row, instruct and chat
-models; the classification row, as evasion [TH-03]; the embedding row emerging, a query written to steer what
-is retrieved, no case recorded; every artefact format column. Framework: as Table 2.</p>
+models; the classification row, as evasion [TH-03]; not the embedding row, whose output is a vector: an attacker's
+own query changes only what that attacker gets back; every artefact format column. Framework: as Table 2.</p>
 <h3>T16. Indirect prompt injection</h3>
 <p><em>Enters at: S4, through content the model reads, a page, a document, an e-mail, a tool's output, first
 answerable at Q4.2 on e4.3; exposure fixed at S3, Q3.2, by the retrieval and tools that bring content to the
@@ -1063,7 +1063,7 @@ framework editions and their verification as in the source log, TH-01 to TH-03)<
 <td>S4 Q4.2; exposure S3 Q3.2</td>
 <td>model susceptibility; system consequence</td>
 <td>both</td>
-<td>generative row, instruct and chat; classification row (evasion); embedding emerging; every format</td>
+<td>generative row, instruct and chat; classification row (evasion); every format</td>
 <td>observed in deployment</td>
 <td>established</td>
 <td>LLM01:2025; AML.T0051.000; NIST 3.3, 2.2</td>
