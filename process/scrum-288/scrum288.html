@@ -804,6 +804,8 @@ reveals the fact of inclusion, a patient in a clinical dataset for example, with
 <ul>
 <li>Shadow models trained to imitate the target inferred membership against classifiers built on production
   machine-learning services, a hospital dataset among them (Shokri et al., IEEE S&amp;P 2017) [TH-49].</li>
+<li>Embedding models leak membership too: on word and sentence embeddings of text, an attacker gained about 30
+  per cent over random guessing, most for infrequent training inputs (Song and Raghunathan, ACM CCS 2020) [TH-56].</li>
 <li>On generative models trained on large public corpora, membership inference barely beat random guessing,
   and apparent successes came from differences between the member and non-member data rather than from
   membership (Duan et al., COLM 2024) [TH-50].</li>
@@ -816,7 +818,7 @@ reveals the fact of inclusion, a patient in a clinical dataset for example, with
 <p>Organisation exposed: both. Level: model level for what the numbers retain; system level for what the
 outputs expose, such as confidence values. Status: observed in deployment on classifiers, through research
 on production services (Shokri et al., IEEE S&amp;P 2017) [TH-49]; not established on large generative models (Duan et al., COLM 2024) [TH-50]. Label: established.
-Applies to: the classification row (Shokri et al., IEEE S&amp;P 2017) [TH-49]; the generative row with the limit above (Duan et al., COLM 2024) [TH-50]; every artefact
+Applies to: the classification row (Shokri et al., IEEE S&amp;P 2017) [TH-49]; the embedding row, text shown (Song and Raghunathan, ACM CCS 2020) [TH-56]; the generative row with the limit above (Duan et al., COLM 2024) [TH-50]; every artefact
 format column. Framework: as Table 2.</p>
 <h3>T21. Agentic and tool-use abuse</h3>
 <p><em>Enters at: S4, through an input or content that reaches an agent, first answerable at Q4.2 on e4.3, the
@@ -1135,11 +1137,11 @@ framework editions and their verification as in the source log, TH-01 to TH-03)<
 <td>S4 Q4.2; exposure S2 and S3 Q3.4</td>
 <td>model retention; system exposure</td>
 <td>both</td>
-<td>classification row; generative row not established as reliable; every format</td>
+<td>classification and embedding rows; generative row not established as reliable; every format</td>
 <td>observed in deployment on classifiers; not established on large generative models</td>
 <td>established</td>
 <td>LLM02:2025; AML.T0024.000; NIST 2.4.2</td>
-<td>TH-49, TH-50</td>
+<td>TH-49, TH-50, TH-56</td>
 <td></td>
 </tr>
 <tr>
@@ -1696,6 +1698,13 @@ stage. The evidence kind says who can produce the item and whether it exists by 
 <td>Zou, Geng, Wang, Jia. "PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models". USENIX Security 2025; arXiv:2402.07867</td>
 <td>https://arxiv.org/abs/2402.07867</td>
 <td>[CHECKED] abstract, read 3 December 2026: 90 per cent attack success rate injecting five malicious texts per target question into a knowledge database with millions of texts; evaluated defences insufficient. Cited by NIST AI 100-2, section 3.4 [TH-03]</td>
+</tr>
+<tr>
+<td>TH-56</td>
+<td>Research</td>
+<td>Song, Raghunathan. "Information Leakage in Embedding Models". ACM CCS 2020; DOI 10.1145/3372297.3417270; arXiv:2004.00053</td>
+<td>https://arxiv.org/abs/2004.00053</td>
+<td>[CHECKED] abstract and full text (HTML), read 3 December 2026: "embedding models leak moderate amount of membership information for infrequent training data inputs"; "a 30% improvement on membership information over random guessing on both word and sentence embeddings"; text domain only; also inversion (50 to 70 per cent of input words) and attribute inference</td>
 </tr>
 </tbody>
 </table>

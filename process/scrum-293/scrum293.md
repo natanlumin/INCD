@@ -92,7 +92,7 @@ theoretical) in its own entry.
 | T17 jailbreaks | est | na | na | text est; image input and image, audio or video output emg | any |
 | T18 model extraction | est | est | est | every modality | any |
 | T19 training-data extraction | est | est | est | generative: text est, other modalities emg; classification: images est, other modalities emg; embedding: text est, other modalities emg | any |
-| T20 membership inference | emg | est | emg | classification: every modality. Generative emg: tested and found unreliable on large models trained on large corpora. Embedding emg: a legitimate threat by the same mechanism as classification, the same encoder; no embedding case is logged yet, a gap in the sources, not in the threat | any |
+| T20 membership inference | emg | est | est | classification: every modality; embedding: text est (word and sentence embeddings), other modalities emg, by the same mechanism as classification. Generative emg: tested and found unreliable on large models trained on large corpora | any |
 | T21 agentic and tool-use abuse | est | na | na | text and image input; image, audio or video output na | any |
 
 Read by column, the table says what each kind of model is exposed to. Every model, of whatever type, carries
@@ -172,7 +172,7 @@ document is the owner of T1 to T8 (Part 5, Table 6); SCRUM-288 of T9 to T21 (Par
 | T17 jailbreaks | instruct and chat models of the generative row; classification and embedding na, since neither follows instructions, and changing a guard model's label is T15 (SCRUM-295, K20); qualifiers emg: transfer is emerging in the entry | as T15 |
 | T18 model extraction | every model type row, as the entry states: any endpoint returning outputs can be copied | na in every format column: extraction copies behaviour through queries, not a file |
 | T19 training-data extraction | generative, classification and embedding rows, as the entry states; qualifiers emg, as Part 1 | as T15 |
-| T20 membership inference | the classification row, observed in deployment on classifiers; generative emg: tested, and the entry says it is "not established as reliable" on large models trained on large corpora; embedding emg for a different reason: the mechanism is the classifier's, the same encoder overfitting its training records, and no embedding case is logged yet, a gap in the sources, not in the threat; qualifiers emg. Disputed in ADV-2 (SCRUM-294) | as T15 |
+| T20 membership inference | the classification row, observed in deployment on classifiers; generative emg: tested, and the entry says it is "not established as reliable" on large models trained on large corpora; embedding est: the mechanism is the classifier's, the same encoder overfitting its training records, shown on text embeddings, about 30 per cent over random guessing [SCRUM-288, T20]; qualifiers emg. Disputed in ADV-2 (SCRUM-294) | as T15 |
 | T21 agentic and tool-use abuse | instruct and chat models of the generative row [TH-51, TH-36]; classification and embedding na, since neither follows instructions or calls tools; image input emg, as Part 1; image, audio or video output na: a generator calls no tools | as T15 |
 
 ## Part 5. The emerging outlook
