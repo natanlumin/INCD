@@ -3,7 +3,7 @@
 Item folder for SCRUM-295, THR-5 in the plan (epic SCRUM-266). Per the item convention this README is the strategy and
 `scrum295.md` is the task; the HTML is built from the task only. Natan applies the rubric (1.0d), Dan defines
 it and reviews (0.5d). Skeleton sections: 5.1 control inventory, 5.2 control maturity. Wave 4; blocked by
-THR-4 (SCRUM-293, not yet written); blocks THR-6, THR-7, THR-8 (Jira numbers to be confirmed).
+THR-4 (SCRUM-293, drafted 3 December 2026 as a tentative chapter); blocks THR-6, THR-7, THR-8 (Jira numbers to be confirmed).
 
 ## What the Jira asks
 
@@ -64,9 +64,9 @@ and re-running `check295.py` after rescoring the rows named.
 ## Decisions
 
 1. **THR-4 is an outside input.** Drafted 3 December 2026 as a tentative chapter; it keeps T1 to T21 and adds
-   E1 to E3, which this item now cites. The paragraph below records the position before it was written. The "threats addressed" column uses T1 to T21 as
-   published in the supply-chain document and SCRUM-288; it is re-keyed when THR-4 is published, together
-   with the ADV-2 table (SCRUM-294). Only that column depends on it.
+   E1 to E3. The "threats addressed" column cites T1 to T21 as published in the supply-chain document and
+   SCRUM-288, and E1 to E3 as published in THR-4; no re-key was needed, here or in the ADV-2 table
+   (SCRUM-294). Only that column depends on THR-4.
 2. **The rubric is proposed, not defined.** The Jira gives the rubric to Dan. The task applies a full
    proposal, with R1 to R4, so that the inventory and its scores exist for review; the task labels it as
    proposed.

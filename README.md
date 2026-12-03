@@ -44,7 +44,7 @@ Where the material answers a section of the report, and where it does not yet.
 | 6.3 Properties discoverable only by testing | `process/scrum-289/scrum289.md` Parts 3 to 5 | drafted, pending Dan's review |
 | 6.4 Assessment tooling | `process/scrum-290/scrum290.md` (SCRUM-290, ASM-3) | drafted, pending Dan's review |
 | 7.x Testing and acceptance | `foundation/` six-tests papers | have, unmapped to 7.x |
-| Appendix A Threat disposition table | `process/scrum-294/` (SCRUM-294, ADV-2), T1 to T21 | drafted; Dan to settle T4, T9, T20 and sign; re-key to THR-4 |
+| Appendix A Threat disposition table | `process/scrum-294/` (SCRUM-294, ADV-2), T1 to T21 and E1 to E3 | drafted, 24 of 24 classified; Dan to settle T4, T9, T20 and sign |
 | Appendix D Glossary | `governing/`, version 1.4 | have; v1.4 pending Dan's agreement |
 | Appendix E Bibliography and source log | `landscape/` source log, about 120 entries | have, needs merging into one log |
 
