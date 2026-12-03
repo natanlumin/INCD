@@ -58,9 +58,13 @@ Where the material answers a section of the report, and where it does not yet.
 
 ## Open decisions
 
-1. **The taxonomy freeze.** Four questions for Dan, in `process/scrum-280/scrum280.md` section 2.2 (the
-   decision sheet `process/land-1-dan-decision-sheet.md` v3 is superseded by it). Blocks
-   sections 3.2, 4.5 and 5.3.
+1. **The taxonomy freeze.** Four questions in `process/scrum-280/scrum280.md` section 2.2 (the decision
+   sheet `process/land-1-dan-decision-sheet.md` v3 is superseded by it). Questions 3 and 4 settled on
+   3 December 2026 by glossary v1.4: a model type is the pair, input and output, rows by output, so the rows
+   are generative, classification and embedding, and input and output modality are qualifiers; the
+   input-output pairs are listed in Table 7. Questions 1 and 2, the C and P rule and the pickle marker,
+   change cell values only and remain for Dan. Blocks section 3.2 (cell values); 4.5 and 5.3 need only the
+   rows.
 2. **Four claims in the ecosystems document** are contradicted by the sourced research: ModelScope
    described as a mirror, GitHub Models listed as live when it was retired on 30 July 2026, Kaggle
    credited with file hashes, and the producers table behind on Cohere and Gemma. Either the document

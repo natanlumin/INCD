@@ -172,10 +172,12 @@ claims.
 ## 2. The segmentation: model types against artefact formats
 
 One segmentation, reused verbatim by every later matrix; every cell carries a dated source; frozen with
-a version and a date after agreement with Dan (2.2). The axes and labels are the glossary's: of the six
-types the item names, classification, embedding and generative are the rows; multimodal is the glossary's modality
-qualifier on the generative row; quantised model and adapter are the glossary's file kinds, not types, and
-appear in Table 6 only. A cell holds one of three values:
+a version and a date after agreement with Dan (2.2). The axes and labels are the glossary's (version 1.4): a
+model type is the pair, input and output, and the rows are defined by the output alone, generative,
+classification and embedding; input modality qualifies every row and output modality the generative row;
+quantised model and adapter are the glossary's file kinds, not types, and appear in Table 6 only. The
+input-output pairs met on the platforms, each with the names it is known by and the row it falls in, are in
+the model-type table, 2.3, Table 7. A cell holds one of three values:
 
 - **C, common.** A documented first-class path exists in an official source, and the format appears
   in at least one repository in twenty of that type on the Hugging Face Hub, measured as 5 per cent of
@@ -190,7 +192,7 @@ on text-generation, the embedding row on both of its tags, the modality qualifie
 and the precision qualifier on the 4-bit tag across all tasks.
 
 **Table 4. The segmentation: model type against artefact format.** Row and column terms as the glossary
-defines them; modality is the glossary's qualifier on the generative row. C, P and – as defined above; the
+defines them; input modality and output modality are the glossary's qualifiers. C, P and – as defined above; the
 evidence for every row is in Table 6. Proposed, pending agreement with Dan.
 
 | Model type | pickle checkpoint | safetensors | GGUF | ONNX |
@@ -198,7 +200,8 @@ evidence for every row is in Table 6. Proposed, pending agreement with Dan.
 | classification model | C | C | P | P |
 | embedding model | C | C | P | C |
 | generative model | C | C | C | P |
-| qualifier: modality on the generative row, image and text input | C | C | C | P |
+| input qualifier on the generative row: image and text | C | C | C | P |
+| output qualifier on the generative row: image, audio, video | not measured | not measured | not measured | not measured |
 
 **Table 5. Hugging Face Hub repositories by task tag and library tag.** Counts as at 6 October 2026
 [TX-01].
@@ -224,7 +227,7 @@ model and adapter, which are not model types and so are not rows of Table 4. Acc
 | classification model | **C** 52 %. PyTorch default for the older classifier population [TX-01, TX-03] | **C** base. Transformers default since 4.35 [TX-01, TX-04] | **P** 0.6 %. Rerankers and small heads; llama.cpp serves rerankers [TX-01, TX-13] | **P** 2.1 %. Export through Optimum and Transformers.js; below one in twenty [TX-01, TX-08] |
 | embedding model | **C** 64 % and 20 % on the two tags [TX-01, TX-03] | **C** base [TX-01, TX-04] | **P** 6 % and 3 %. llama.cpp embedding endpoint; one tag above the threshold, one below [TX-01, TX-13] | **C** 9 % and 6 %. sentence-transformers ONNX backend with quantised variants [TX-01, TX-08] |
 | generative model | **C** 17 %. PyTorch default, trend away: safetensors the Transformers default since 4.35, pickle saving deprecated, weights-only loading since PyTorch 2.6. In circulation, not produced [TX-01, TX-03, TX-04] | **C** base. Transformers default [TX-01, TX-04, TX-05] | **C** 12 %. The local-inference distribution: Ollama, llama.cpp, Docker Model Runner [TX-01, TX-07, TX-11] | **P** 0.7 %. ONNX Runtime GenAI runs the major families [TX-01, TX-09] |
-| modality, on the generative row: image and text input | **C** 7 % [TX-01] | **C** base [TX-01] | **C** 18 %, above the text-only share; the artefact is two files, model and projector [TX-01, TX-06, TX-13] | **P** 0.7 %. ONNX Runtime GenAI vision models [TX-01, TX-09] |
+| input qualifier, on the generative row: image and text | **C** 7 % [TX-01] | **C** base [TX-01] | **C** 18 %, above the text-only share; the artefact is two files, model and projector [TX-01, TX-06, TX-13] | **P** 0.7 %. ONNX Runtime GenAI vision models [TX-01, TX-09] |
 | quantised model: precision, on the columns | **P** 6 % of 4-bit repositories. Pickle path version-gated in bitsandbytes [TX-01, TX-15] | **C** 94 % of 4-bit repositories. Every method Transformers can serialise saves safetensors [TX-01, TX-15] | **C** Quantisation is the normal state of a GGUF file; tensor types in the specification; Ollama's default pull is 4-bit [TX-06, TX-07] | **P** 0.2 % of 4-bit repositories, a lower bound: int4 and int8 ONNX exist but rarely carry the tag [TX-01, TX-08, TX-09] |
 | adapter: completeness, on the file | **C** share not measured. PEFT saves a pickle adapter as the alternative to safetensors, interchangeably [TX-14] | **C** PEFT default [TX-14] | **P** no Hub count. llama.cpp converts a PEFT adapter to the GGUF adapter file type and loads it beside the model [TX-06, TX-13] | **P** no Hub count. ONNX Runtime GenAI loads adapters converted to its own file type [TX-09] |
 
@@ -236,15 +239,43 @@ model and adapter, which are not model types and so are not rows of Table 4. Acc
    pickle at 6 per cent, and the modality pickle share at 7 per cent.
 2. **The pickle column.** Whether the frozen table carries a marker that C in this column means in
    circulation and not in production, given the evidence in the generative × pickle row of Table 6.
-3. **The modality qualifier.** Whether image-and-text input stays a qualifier row, as proposed, or
-   becomes a model type of its own in the frozen table because its GGUF artefact is two files, which changes
-   what a scan or a hash covers.
-4. **The generative row.** Whether it needs a base-only count. The Hub shows a base-only toggle but
-   exposes no URL parameter for it, so no count is obtainable and the row covers base and instruct
-   together [TX-16].
+3. **The modality qualifier.** Settled 3 December 2026 by glossary version 1.4: a model type is the pair,
+   input and output, and the rows are defined by the output, so image-and-text input is an input qualifier
+   and never a row. The two-file GGUF artefact is a property of the format, already in the glossary's GGUF
+   row. Image, audio and video generators fall in the generative row, qualified by output modality; that
+   qualifier's cells are not measured, because a count taken now falls after the research cut-off and needs
+   an addendum.
+4. **The generative row.** Settled 3 December 2026: no base-only row. The glossary defines base and instruct
+   as stages, not types, and the Hub exposes no URL parameter for its base-only toggle, so no count is
+   obtainable; the row covers base and instruct together [TX-16].
 
 Once these are agreed, Table 4 is frozen with a version and a date, and every later matrix takes its row
 and column labels verbatim.
+
+### 2.3 The model-type table: input and output
+
+Table 7 lists the input-output pairs met on the platforms. It describes models for the reader; it is not a
+set of rows. Each pair falls in one row of Table 4, by its output, and the later matrices use those rows
+only. The "Known as" column gives the names a model of that pair goes by, with Hugging Face's task tag, and
+says how far this report's evidence reaches for it.
+
+**Table 7. Model types by input and output.** Task tags are Hugging Face's `pipeline_tag` values [TX-01];
+the row is decided by the output, as the glossary defines it (version 1.4).
+
+| Input | Output | Known as, and how far the evidence reaches | Row |
+|---|---|---|---|
+| text | generated text | chat or instruct model, large language model (`text-generation`); translation and summarisation models. The pair most threats in this report concern | generative |
+| image and text | generated text | vision-language model (`image-text-to-text`, `visual-question-answering`). Threats covered where content arrives as images, as the threats document's image-and-text qualifier | generative; input: image |
+| video and text | generated text | video-language model (`video-text-to-text`). Covered as text output; video input not treated separately | generative; input: video |
+| audio | generated text | speech recognition (`automatic-speech-recognition`). Covered as text output; audio input not treated separately | generative; input: audio |
+| text, or image and text | generated image | image generator, diffusion model, image editor (`text-to-image`, `image-to-image`). In the row by definition; threats to image output are not part of the threats document, and so not established | generative; output: image |
+| text | generated audio | speech synthesis, music generation (`text-to-speech`, `text-to-audio`). As for generated image | generative; output: audio |
+| text or image | generated video | video generator (`text-to-video`, `image-to-video`). As for generated image | generative; output: video |
+| text | a label from a fixed set, or a score | text classifier, moderation or guard model (`text-classification`, `zero-shot-classification`); named-entity tagger (`token-classification`) | classification |
+| text and text | a relevance score | reranker (`text-ranking`) | classification |
+| image | a label, a score or a region | image classifier, object detector (`image-classification`, `object-detection`) | classification; input: image |
+| audio | a label or a score | audio classifier (`audio-classification`) | classification; input: audio |
+| text, image or audio | a vector | embedding model, sentence encoder (`feature-extraction`, `sentence-similarity`) | embedding |
 
 ## 3. Source log
 
