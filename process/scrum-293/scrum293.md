@@ -43,8 +43,8 @@ names and short labels as defined there (`governing/ids.md`), and the emerging v
 - *Model type*, by output: generative, classification, embedding, the glossary's three rows. Input and output
   modality qualify a row and are not columns: image input (a model that reads an image and writes text) and
   image, audio or video output (a generator) take the generative cell, as emg where the entry's evidence is
-  text only, unless Table 2's last column names another value; for T1 to T8 and T18, which act on the file,
-  the repository, the loader or the endpoint, they take the cell as it stands. Audio and video input are not
+  text only, unless Table 2's last column names another value; for T1 to T14 and T18, which act on the file,
+  the repository, the loader, the endpoint or through training, they take the cell as it stands. Audio and video input are not
   treated separately, as in SCRUM-280, Table 7.
 - *Artefact format*: pickle checkpoint, safetensors, GGUF, ONNX, and a fifth column for a compiled engine or
   container image received in place of a weight file.
@@ -55,7 +55,7 @@ names and short labels as defined there (`governing/ids.md`), and the emerging v
 
 | Value | Meaning | Rule |
 |---|---|---|
-| **est** | applies, established | the threat's own entry states that it applies to this type or format, on an official or research source or measured data |
+| **est** | applies, established | the threat's own entry states that it applies to this type or format, on an official or research source or measured data; or the mechanism does not depend on the type (it acts on the file, the repository, the loader, the endpoint, or through training) and is established on another row. How often it is seen on a type is the threat's status, not its applicability |
 | **emg** | applies, emerging | the mechanism reaches this type or format, but the entry's evidence for it is a preprint, one party's statement, or an extension from a neighbouring case, which Table 4 names |
 | **ne** | not established | no admissible source shows the threat here or rules it out, and whether the mechanism reaches this type or format is itself open; where the mechanism reaches it, the cell is emg, never ne. The cell is open, not safe |
 | **na** | not applicable | the mechanism cannot occur here; Table 4 says why |
@@ -79,12 +79,12 @@ theoretical) in its own entry.
 | T6 malicious adapters | est | est | est | adapter |
 | T7 revision drift | est | est | est | any |
 | T8 software run during loading | est | est | est | any |
-| T9 training-data poisoning | est | est | emg | any; image input est |
-| T10 backdoors and trojan triggers | est | est | emg | any |
-| T11 fine-tune and LoRA tampering | est | emg | emg | adapter; fine-tune |
+| T9 training-data poisoning | est | est | est | any |
+| T10 backdoors and trojan triggers | est | est | est | any |
+| T11 fine-tune and LoRA tampering | est | est | est | adapter; fine-tune |
 | T12 quantisation-induced drift | est | est | est | quantised |
-| T13 quantisation-triggered backdoors | est | est | emg | quantised |
-| T14 merge contamination | est | emg | emg | merged |
+| T13 quantisation-triggered backdoors | est | est | est | quantised |
+| T14 merge contamination | est | est | est | merged |
 | T15 direct prompt injection | est | na | na | any |
 | T16 indirect prompt injection | est | na | na | any; image input est |
 | T17 jailbreaks | est | na | na | any |
@@ -96,11 +96,13 @@ theoretical) in its own entry.
 Read by column, the table says what each kind of model is exposed to. Every model, of whatever type, carries
 the eight supply-chain threats and model extraction: these act on the file, the repository or the endpoint,
 not on what the model does. The threats that act through training, poisoning, backdoors, tampering,
-quantisation and merging, reach every model that learns from data: no type is immune. Their evidence is
-strongest on the generative and classification rows; where a row has no case of its own the cell is emg,
-which says the mechanism reaches it, not that it is safe. What separates the rows is the output: prompt
+quantisation and merging, reach every model that learns from data in the same way: no type is immune, and
+the cell is est on every row. That attacks are recorded mostly on generative models and classifiers says
+where attackers and researchers have looked so far, which is each threat's status, not where the threat
+applies. Membership inference is the exception: its effect, not only its record, varies by type, so it is
+emg outside classifiers. What separates the rows is the output: prompt
 injection, jailbreaks and agentic abuse need a model that follows instructions and are na for classification
-and embedding. Membership inference is established on classifiers only.
+and embedding.
 
 ## Part 3. Threats by artefact format
 
@@ -156,12 +158,12 @@ document is the owner of T1 to T8 (Part 5, Table 6); SCRUM-288 of T9 to T21 (Par
 | T6 malicious adapters | adapter files of every model type, as the entry states | est for safetensors and pickle, the formats adapters are saved in; GGUF and ONNX emg, adapters convert to both and their runtimes load them, no case recorded; engine na |
 | T7 revision drift | every model type: an unpinned name moves whatever the model | every format; containers by mutable tags, as the supply-chain document's Table 4 records |
 | T8 software run during loading | every model type | every format; the engine and container column is named in the entry itself |
-| T9 training-data poisoning | classification and generative rows and the image-input qualifier [SCRUM-288, T9]; embedding emg: poisoning acts on training, which every row undergoes, and the entry records no embedding case; image, audio or video output emg, as Part 1 | every format stores the poisoned parameters; engine emg (Part 3) |
-| T10 backdoors and trojan triggers | classification and generative rows; embedding emg, as for T9; image input and generator emg, as Part 1 | as T9 |
-| T11 fine-tune and LoRA tampering | the generative row, instruct and chat models, through fine-tunes and adapters [TH-19]; classification and embedding emg: any model can be fine-tuned, and the entry records no case; qualifiers emg, as Part 1 | every format; engine emg |
-| T12 quantisation-induced drift | quantised copies of every row, as the entry states; image input and generator emg, extended from the generative row | GGUF est, the format the evidence measures; pickle, safetensors and ONNX emg, which hold quantised copies with no measurement in the entry; engine emg |
-| T13 quantisation-triggered backdoors | generative and classification rows, as the entry states; embedding emg: any quantised model can carry it, no case recorded; qualifiers emg, as Part 1 | GGUF est, as demonstrated; pickle and safetensors emg, where quantisation happens on load; ONNX and engine emg, both hold quantised models, no case recorded |
-| T14 merge contamination | the generative row, where merging is mostly practised; classification and embedding emg: merged weights of any type carry their parents' behaviour, no case recorded; qualifiers emg, as Part 1 | every format stores the merged parameters; engine emg |
+| T9 training-data poisoning | every row: poisoning acts through training, which every model undergoes; demonstrated on the classification and generative rows and the image-input qualifier [SCRUM-288, T9]; qualifiers as the row | every format stores the poisoned parameters; engine emg (Part 3) |
+| T10 backdoors and trojan triggers | every row, as for T9: a planted trigger acts through training or the weights; demonstrated on the classification and generative rows; qualifiers as the row | as T9 |
+| T11 fine-tune and LoRA tampering | every row: any model can be fine-tuned or given an adapter; demonstrated on instruct and chat models of the generative row [TH-19]; qualifiers as the row | every format; engine emg |
+| T12 quantisation-induced drift | quantised copies of every row, as the entry states; qualifiers as the row: the drift is numeric | GGUF est, the format the evidence measures; pickle, safetensors and ONNX emg, which hold quantised copies with no measurement in the entry; engine emg |
+| T13 quantisation-triggered backdoors | every row that is quantised: the trigger acts through quantisation, whatever the model; demonstrated on the generative and classification rows; qualifiers as the row | GGUF est, as demonstrated; pickle and safetensors emg, where quantisation happens on load; ONNX and engine emg, both hold quantised models, no case recorded |
+| T14 merge contamination | every row: merged weights of any type carry their parents' behaviour; merging is practised mostly on the generative row; qualifiers as the row | every format stores the merged parameters; engine emg |
 | T15 direct prompt injection | instruct and chat models of the generative row; classification and embedding na, since neither follows instructions (evading a guard model is a guardrail's weakness, SCRUM-295, K20); qualifiers emg, as Part 1 | every format: the threat acts on the model in use, whatever stores it; engine est, since served endpoints are where it is observed |
 | T16 indirect prompt injection | generative row with the image-input qualifier, est as the entry states; embedding na, since an embedding model retrieves content and the injection acts on the generative model that reads it; classification na; generator emg, as Part 1 | as T15 |
 | T17 jailbreaks | instruct and chat models of the generative row; classification and embedding na, as for T15; qualifiers emg: transfer is emerging in the entry | as T15 |
@@ -262,14 +264,14 @@ decision. The inventory is twenty-four rows:
 - E1 to E3, new, each needing a disposition, rationale and date.
 
 Three of SCRUM-294's disputed rows meet this matrix: T4, whose established cells are GGUF and ONNX only; T9,
-emerging on the embedding row; and T20, established on the classification row only. The matrix does
+which reaches every row; and T20, established on the classification row only. The matrix does
 not settle them; it shows the evidence each disposition rests on.
 
 ## Summary: the questions answered
 
 - **Scale**: four values, est, emg, ne and na, the first two the report's confidence labels; no cell is blank.
 - **By model type**: every model carries the eight supply-chain threats and extraction; the threats that act
-  through training reach every row, established on generative and classification, emerging on embedding;
+  through training reach every row alike, est throughout;
   injection, jailbreaks and agentic abuse need a model that follows instructions; membership inference is
   established on classifiers only.
 - **By format**: only T3 to T6 vary across formats, and safetensors is where they thin out; model-level and

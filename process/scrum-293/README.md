@@ -40,8 +40,9 @@ cells and 24 vector cells all valued, every EM source logged and cited, no dashe
 3. **T1 to T21 keep their numbers and names.** SCRUM-294, SCRUM-295, the report draft and `governing/ids.md`
    already use them; THR-4 adds cells, not ids. The emerging vectors get new ids, E1 to E3.
 4. **Cells follow the owner entries.** Every value is read from the threat's own "applies to" line, label and
-   evidence; where the entry is silent but the mechanism reaches the cell, it is emg; ne only where
-   that reach is itself open (no model type is immune to a threat that acts through training). No new threat evidence is introduced; the six new
+   evidence; a threat whose mechanism does not depend on the type (file, repository, loader, endpoint,
+   training) is est on every row once established on one; how often it is seen on a type is its status, not
+   its applicability. emg where the effect itself varies by type; ne only where the reach is open. No new threat evidence is introduced; the six new
    sources (EM-01 to EM-06) serve the emerging outlook only.
 5. **Research cut-off.** Written to 12 October 2026 from the start, moved to 3 December 2026 with the
    whole report; the E3 basis was re-checked on the 3 December pulls (71 per cent) and no cell changed.
