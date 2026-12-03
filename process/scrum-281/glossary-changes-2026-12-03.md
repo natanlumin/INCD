@@ -20,5 +20,5 @@ rubric is his to define.
 | 10 | abliterated model confirmed as the only term; "stripped fork" retired from the ecosystems document, the master and the lay package | abliteration is the term the sources use (Natan, 3 December 2026) |
 | 11 | new §2.4 Research cut-off: 12 October 2026, the as-of date of the report's evidence; later sources only for facts that predate it; a refresh moves the cut-off for the whole report | one anchor for the report, matching the index pulls and the report draft (Natan, 3 December 2026) |
 
-Applied to `governing/report-style-guide-and-glossary.md` and to `scrum281.md` here. The copy in the
-shared workspace package (`sabre/docs/`) is not yet updated.
+Applied to `governing/report-style-guide-and-glossary.md` and to `scrum281.md` here. The INCD governing copy is the
+only one maintained by this work; copies in other repositories are outside it.

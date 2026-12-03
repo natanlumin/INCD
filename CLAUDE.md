@@ -13,6 +13,8 @@ follow on every change.
 - Item folders are `process/scrum-NNN/`: `README.md` is the strategy, `scrumNNN.md` the task, the HTML is
   built from the task only (python-markdown 3.7, `tables` and `sane_lists`, reusing the existing `<head>`).
 - Dan's decisions, when he is not available, are applied and marked **proposed**, with the rows they touch.
+- INCD work stays in this repository. Do not edit, branch or open PRs in luminai/sabre for it, even where
+  an older copy of an INCD file lives there; `sabre/...` paths in INCD files are provenance only.
 - Never name, cite or quote the IIA submission (or its customers or forecasts) in any deliverable.
 
 ## Checks that must pass before committing report text
