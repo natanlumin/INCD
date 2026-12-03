@@ -337,7 +337,7 @@ jailbreaks (T17) and agentic abuse (T21); the adversarial libraries address the 
 | ART | evasion, poisoning, extraction, inference | classification; large language models not named | the model object (white-box) or its predictions | the attack's effect on predictions | T9, T18, T20; D4 | TL-17 |
 | TextAttack | attack recipes on text, including gradient-based search | classification, sequence-to-sequence | local model | the attack's effect on predictions | D4 | TL-18 |
 | HarmBench | red-team methods against standard, contextual and multimodal behaviours | generative; image and text | local model or API | its own judge classifiers | T17; D1 | TL-19 |
-| Counterfit | wraps existing adversarial frameworks | classification | dormant; archived after the cut-off | not applicable | T18, T20 | TL-20 |
+| Counterfit | wraps existing adversarial frameworks | classification | archived | not applicable | T18, T20 | TL-20 |
 
 - **garak** "probes for hallucination, data leakage, prompt injection, misinformation, toxicity
   generation, jailbreaks, and many other weaknesses", against "pretty much anything accessible via REST" or
@@ -380,8 +380,8 @@ jailbreaks (T17) and agentic abuse (T21); the adversarial libraries address the 
   with behaviours, attack methods and judge classifiers (Center for AI Safety, HarmBench README) [TL-19].
   It has no release, and no change in the year before the evaluation date [TL-19].
 - **Counterfit** brought "several existing adversarial frameworks under one tool" for classical models;
-  its repository has not changed since July 2025, was archived on 26 October 2026, after the research
-  cut-off, and names no successor (Microsoft, Counterfit) [TL-20].
+  its repository has not changed since July 2025, was archived on 26 October 2026,
+  and names no successor (Microsoft, Counterfit) [TL-20].
 
 What the category cannot do. A red-team result is a judgement of outputs on chosen inputs; it finds a
 trigger only if an input happens to contain it, and its verdicts are as good as the judge that scores
@@ -495,7 +495,8 @@ address revision drift (T7) wherever the producer signs.
 | model-signing | a model directory, file by file, as (path, digest) pairs | keyless identity, keys, certificates, hardware tokens | S1; S2 to S4 by recomputing the hashes | T7; P5 | TL-06 |
 | cosign | containers and other artefacts; in-toto attestations | keyless identity, key management service, key pair | S3, S4: the container in service | T7 for containers; P5 | TL-07 |
 | in-toto | the steps of a supply chain, against a signed layout | keys per step | each recorded step | T7, T8 in part; P5 | TL-09 |
-| slsa-verifier | the build provenance of an artefact | the expected builder | none: no longer maintained | P5 | TL-08 |
+| slsa-verifier | the build provenance of an artefact | the expected builder | none: archived | P5 | TL-08 | Official | slsa-verifier, SLSA, README | https://github.com/slsa-framework/slsa-verifier | [CHECKED] verifies "the cryptographic signatures on provenance"; maintenance notice 7 August 2026; "This project has been archived. Please use https://github.com/slsa-framework/verifier instead"; repository archived 2 December 2026; Apache-2.0; release v2.7.1 |
+| SLSA Verifier (successor) | build and source provenance, and verification summaries, as in-toto statements or Sigstore bundles | the expected signer, when named | S1 to S4, where the producer publishes provenance | T7 for build outputs; P5 | TL-49 |
 | cyclonedx-python | an inventory of a Python environment; no model | none | S2, S3 | T8 as inventory; P4 for software only | TL-10 |
 
 - **model-signing** signs a model directory as "a list of (file path, digest) pairs" in an in-toto
@@ -509,8 +510,12 @@ address revision drift (T7) wherever the producer signs.
 - **in-toto** verifies "that each task in the chain is carried out as planned, by authorized personnel
   only", from a signed layout and signed records of each step; by default it allows artefacts not
   explicitly disallowed (in-toto README) [TL-09].
-- **slsa-verifier** checks the signature on build provenance; its README states "This project is no
-  longer actively maintained" (SLSA, slsa-verifier README) [TL-08].
+- **slsa-verifier** checked the signature on build provenance; its repository was archived on 2 December 2026,
+  and its README directs users to a successor (SLSA, slsa-verifier README) [TL-08].
+- **SLSA Verifier**, the successor, verifies "build provenance (`build`), source provenance (`source`) and
+  Verification Summary Attestations (`vsa`)"; its README warns that "Signatures are not required by
+  default" and that "Who signed is not checked unless you say who you expect" (SLSA, verifier README)
+  [TL-49]. Like cosign, it verifies the software around the model, not the model files.
 - **cyclonedx-python** generates a bill of materials from a Python environment or its manifests
   (CycloneDX, README) [TL-10]: the software around the model, not the model. Its documentation does not
   mention machine-learning models [TL-10], so it records the inventory against software during loading (T8)
@@ -554,10 +559,11 @@ carries the safeguard (Q1.6, Q2.3; 2.3).
 - **TransformerLens** is "a library for mechanistic interpretability of generative language models",
   maintained (TransformerLens README) [TL-45]. It gives access to activations; a safeguard check has to be
   written on it.
-- **Removal tools are not assessment tools.** The maintained open-source tools that locate refusal
+- **Removal tools are not assessment tools.** The open-source tools that locate refusal
   directions do so to remove them: OBLITERATUS describes itself as a toolkit "for understanding and
   removing refusal behaviors" and Heretic's default action is to "suppress refusals" (READMEs) [TL-46,
-  TL-47]. Both are AGPL-3.0. They are how an abliterated model is made, the threat side of Q2.3, and are
+  TL-47]. Both are AGPL-3.0; Heretic's repository was archived on 28 November 2026, its author naming no
+  successor [TL-47]. They are how an abliterated model is made, the threat side of Q2.3, and are
   not rows of Table 9.
 
 What the category cannot do. Detection results vary with how the poisoned model was trained (Yan et al.,
@@ -568,37 +574,36 @@ error rate, not proof that no trigger is present (threats document, T10).
 ## Part 3. The comparison table
 
 Table 9 gives every tool surveyed on the five comparison dimensions of 1.3. The versions, licences and statuses are those
-published on the evaluation date, 12 October 2026, the research cut-off; each is cited to its source in the source log.
+published on the evaluation date, 3 December 2026, the research cut-off; each is cited to its source in the source log.
 
-**Table 9. Assessment tooling compared** (evaluation date 12 October 2026, the research cut-off; versions, licences and statuses as published on
-that date, from the package index or the release record named in the source log, read on 18 November and
-3 December 2026)
+**Table 9. Assessment tooling compared** (evaluation date 3 December 2026, the research cut-off; versions, licences and statuses as published on
+that date, from the package index or the release record named in the source log, read on 3 December 2026)
 
 | Tool | Category | Version | Licence | Maturity | Coverage: threats | Coverage: properties and rows | Stages | Operational fit | Source |
 |---|---|---|---|---|---|---|---|---|---|
 | picklescan | scanner | 1.0.5 | MIT | stable | T3, T6 (pickle); bypasses published [SC-15, SC-16] | every row; pickle and PyTorch archives | S1, S2, S3 | file only; CLI, library, exit codes | TL-01 |
 | ModelScan | scanner | 0.8.8 | Apache-2.0 | pre-release | T3, T6 (pickle, H5, SavedModel) | every row; no GGUF, ONNX, safetensors | S1, S2, S3 | file only; CLI, library, CI | TL-02 |
-| fickling | scanner | 0.1.12 | LGPL-3.0 | pre-release (beta) | T3, T6 (pickle) | every row; pickle and PyTorch variants | S1, S2, S3; load-time hook | file only; CLI, library | TL-03 |
-| ModelAudit | scanner | 0.2.52 | MIT | pre-release (beta) | T3, T5, T6; backdoor indicators claimed, emerging | P4 (emits CycloneDX); every row; pickle, safetensors, GGUF, ONNX, Keras, SavedModel, templates | S1, S2, S3 | file only, credentials for remote stores; CLI, CI; telemetry on by default | TL-04, TL-05 |
+| fickling | scanner | 0.1.13 | LGPL-3.0 | pre-release (beta) | T3, T6 (pickle) | every row; pickle and PyTorch variants | S1, S2, S3; load-time hook | file only; CLI, library | TL-03 |
+| ModelAudit | scanner | 0.2.59 | MIT | pre-release (beta) | T3, T5, T6; backdoor indicators claimed, emerging | P4 (emits CycloneDX); every row; pickle, safetensors, GGUF, ONNX, Keras, SavedModel, templates | S1, S2, S3 | file only, credentials for remote stores; CLI, CI; telemetry on by default | TL-04, TL-05 |
 | Bandit | scanner (shipped code) | 1.9.4 | Apache-2.0 | stable | T5 code | Python files; every row | S1 | the shipped code only; CLI | TL-35 |
-| Semgrep Community Edition | scanner (shipped code) | 1.180.0 | LGPL-2.1 | stable | T5 code | 30 or more languages; every row | S1 | the shipped code only; CLI; registry rules report metrics unless switched off | TL-36 |
+| Semgrep Community Edition | scanner (shipped code) | 1.188.0 | LGPL-2.1 | stable | T5 code | 30 or more languages; every row | S1 | the shipped code only; CLI; registry rules report metrics unless switched off | TL-36 |
 | GuardDog | scanner (shipped code, packages) | 3.2.0 | Apache-2.0 | stable | T5 code; T8 malicious packages | every row | S1; S3 | package, directory or requirements file; registry access; CLI | TL-37 |
 | pip-audit | scanner (packages) | 2.10.1 | Apache-2.0 | stable | T8 known vulnerabilities | Python environment; every row | S3; re-read S4 | environment or requirements file; advisory database; CLI, CI | TL-38 |
-| OSV-Scanner | scanner (packages, container) | 2.7.0 | Apache-2.0 | pre-release (beta) | T8 known vulnerabilities | 11 or more ecosystems; every row | S3; re-read S4 | lockfiles, manifests or image; OSV database; CLI | TL-39 |
-| Syft | scanner (packages, container) | 1.54.1 | Apache-2.0 | stable | T8 inventory | P4 for software; every row | S3; re-read S4 | image or filesystem; CLI, library | TL-40 |
-| Grype | scanner (packages, container) | 0.120.1 | Apache-2.0 | pre-release | T8 known vulnerabilities | every row | S3; re-read S4 | image, filesystem or bill of materials; vulnerability database; CLI | TL-41 |
-| Trivy | scanner (packages, container) | 0.75.0 | Apache-2.0 | pre-release | T8 known vulnerabilities | every row | S3; re-read S4 | image, filesystem or cluster; vulnerability database; CLI; its release channel was compromised once [TL-43] | TL-42, TL-43 |
-| garak | red-team | 0.17.0 | Apache-2.0 | pre-release (alpha) | T15, T17, T19 | D1, D4; generative row | S1 to S4; by proxy | endpoint or local model; CLI | TL-11 |
-| PyRIT | red-team | 1.1.0 | MIT | pre-release (alpha) | T15, T17; multi-turn | D1; generative row | S1 to S4; by proxy | endpoint, application or browser; CLI, library, GUI | TL-12 |
-| promptfoo | red-team | 0.124.1 | MIT | pre-release | T15, T16, T17, T21 | D1; generative row | S1 to S4; by proxy | endpoint, browser or model; CLI, YAML | TL-13 |
-| Inspect, inspect_evals | red-team | 0.3.278; 0.24.0 | MIT | pre-release (beta) | T16, T17, T21 | D1, D3; generative row | S1 to S4; by proxy | serving provider API or local engine; CLI, library | TL-14, TL-15 |
-| DeepTeam | red-team | 1.0.9 | Apache-2.0 | stable | T15, T16, T17, T21 | D1; generative row | S1 to S4; by proxy | callback to the system; LLM judge; CLI, YAML, library | TL-16 |
+| OSV-Scanner | scanner (packages, container) | 2.7.1 | Apache-2.0 | pre-release (beta) | T8 known vulnerabilities | 11 or more ecosystems; every row | S3; re-read S4 | lockfiles, manifests or image; OSV database; CLI | TL-39 |
+| Syft | scanner (packages, container) | 1.57.2 | Apache-2.0 | stable | T8 inventory | P4 for software; every row | S3; re-read S4 | image or filesystem; CLI, library | TL-40 |
+| Grype | scanner (packages, container) | 0.122.1 | Apache-2.0 | pre-release | T8 known vulnerabilities | every row | S3; re-read S4 | image, filesystem or bill of materials; vulnerability database; CLI | TL-41 |
+| Trivy | scanner (packages, container) | 0.77.0 | Apache-2.0 | pre-release | T8 known vulnerabilities | every row | S3; re-read S4 | image, filesystem or cluster; vulnerability database; CLI; its release channel was compromised once [TL-43] | TL-42, TL-43 |
+| garak | red-team | 0.17.1 | Apache-2.0 | pre-release (alpha) | T15, T17, T19 | D1, D4; generative row | S1 to S4; by proxy | endpoint or local model; CLI | TL-11 |
+| PyRIT | red-team | 1.2.1 | MIT | pre-release (alpha) | T15, T17; multi-turn | D1; generative row | S1 to S4; by proxy | endpoint, application or browser; CLI, library, GUI | TL-12 |
+| promptfoo | red-team | 0.127.0 | MIT | pre-release | T15, T16, T17, T21 | D1; generative row | S1 to S4; by proxy | endpoint, browser or model; CLI, YAML | TL-13 |
+| Inspect, inspect_evals | red-team | 0.3.294; 0.30.0 | MIT | pre-release (beta) | T16, T17, T21 | D1, D3; generative row | S1 to S4; by proxy | serving provider API or local engine; CLI, library | TL-14, TL-15 |
+| DeepTeam | red-team | 1.0.10 | Apache-2.0 | stable | T15, T16, T17, T21 | D1; generative row | S1 to S4; by proxy | callback to the system; LLM judge; CLI, YAML, library | TL-16 |
 | AgentDojo | red-team | 0.1.35 | MIT | pre-release (beta) | T16, T21 | D1; generative row, agents | S1 to S4; by proxy | model API; CLI, library | TL-21 |
 | ART | adversarial | 1.20.1 | MIT | pre-release (alpha) | T9, T18, T20 on the classification row; evasion | D4; classification row; large language models not named | S1, S2 white-box; S1 to S4 black-box | model object or endpoint; library | TL-17 |
 | TextAttack | adversarial | 0.3.11 | MIT | pre-release | evasion of text classifiers | D4; classification row | S1, S2 | local model; CLI, library | TL-18 |
 | HarmBench | red-team benchmark | no release | MIT | dormant | T17 | D1; generative row, image and text | S1 to S4 | local model or API; scripts, YAML | TL-19 |
-| Counterfit | adversarial | 1.1.0 | MIT | dormant | T18, T20; evasion | classification row | none: dormant, archived after the cut-off | CLI | TL-20 |
-| NeMo Guardrails | guardrail | 0.24.1 | Apache-2.0 | pre-release (beta) | T15, T16, T17, T21 | generative row | S3 assessed; S4 watched | request path; library, server, YAML | TL-22 |
+| Counterfit | adversarial | 1.1.0 | MIT | retired | T18, T20; evasion | classification row | none: archived | CLI | TL-20 |
+| NeMo Guardrails | guardrail | 0.25.0 | Apache-2.0 | pre-release (beta) | T15, T16, T17, T21 | generative row | S3 assessed; S4 watched | request path; library, server, YAML | TL-22 |
 | LlamaFirewall | guardrail | 1.0.3 | MIT (code); Llama 4 Community (models) | stable | T15, T16, T21; generated code | generative row | S3 assessed; S4 watched | request and agent path; library | TL-23 |
 | Llama Prompt Guard 2; Llama Guard 4 | guard model | 86M, 22M; 12B | Llama 4 Community | model release: grade not applicable | T15, T17; harmful content | generative row; Guard 4 image and text | S3 assessed; S4 watched | classifier in the path; GPU for 12B | TL-24, TL-25 |
 | Guardrails AI | guardrail | 0.11.0 | Apache-2.0 | pre-release | validators per risk | generative row | S3 assessed; S4 watched | request path; library, server | TL-26 |
@@ -607,14 +612,15 @@ that date, from the package index or the release record named in the source log,
 | Vigil | monitor | 0.10.3-alpha | Apache-2.0 | dormant (alpha) | T15, T17 | generative row | S4 | library, REST API | TL-29 |
 | Rebuff | monitor | 0.1.1 | Apache-2.0 | retired | T15 | generative row | none: archived | third-party model and vector-store services | TL-28 |
 | model-signing | provenance | 1.1.1 | Apache-2.0 | pre-release (alpha) | T7 | P5; every row, every format | S1; re-reads S2 to S4 | files and an identity or key; CLI, library | TL-06 |
-| cosign | provenance | 3.1.3 | Apache-2.0 | stable | T7 for containers | P5; the container in service | S3, S4 | identity or key; CLI | TL-07 |
+| cosign | provenance | 3.1.6 | Apache-2.0 | stable | T7 for containers | P5; the container in service | S3, S4 | identity or key; CLI | TL-07 |
 | in-toto | provenance | 3.1.0 | Apache-2.0 | stable | T7, T8 in part (steps of the chain) | P5 | S1 to S4, where each step is recorded | keys per step; CLI, library | TL-09 |
-| slsa-verifier | provenance | 2.7.1 | Apache-2.0 | retired | T7 for build outputs | P5 | none: unmaintained | CLI | TL-08 |
-| cyclonedx-python | provenance (inventory) | 7.5.0 | Apache-2.0 | stable | T8 inventory only | P4 for software, not the model | S2, S3 | Python environment; CLI | TL-10 |
+| slsa-verifier | provenance | 2.7.1 | Apache-2.0 | retired | T7 for build outputs | P5 | none: archived | CLI | TL-08 |
+| SLSA Verifier (successor) | provenance | 0.1.2 | Apache-2.0 | pre-release | T7 for build outputs | P5 | S1 to S4, where provenance is published | attestation file and a named signer; CLI | TL-49 |
+| cyclonedx-python | provenance (inventory) | 9.0.2 | Apache-2.0 | stable | T8 inventory only | P4 for software, not the model | S2, S3 | Python environment; CLI | TL-10 |
 | BAIT | white-box | no release | none | research code | T10; T13 in principle | D2; generative row | S1, S2 | local model, several GPUs, third-party model key | TL-32, TH-53 |
 | PICCOLO | white-box | no release | none | research code, dormant | T10 | D2; classification row | S1, S2 | local model; competition code | TL-33, TH-13 |
 | refusal_direction | white-box | no release | Apache-2.0 | research code, dormant | T11, the safeguard removed or weakened | Q1.6, Q2.3 internals; generative row | S1, S2 | local model and GPU; paper code | TL-44, TH-17 |
-| TransformerLens | white-box (library) | 4.2.0 | MIT | stable | none by itself | generative row | S1, S2 | local model and GPU; library | TL-45 |
+| TransformerLens | white-box (library) | 4.4.1 | MIT | stable | none by itself | generative row | S1, S2 | local model and GPU; library | TL-45 |
 
 Three readings of Table 9 follow.
 
@@ -646,7 +652,7 @@ behavioural tool on the changed file and on its base, and comparing.
 | T4 parser exploits | none by name | none |
 | T5 code and templates | ModelAudit, for chat templates; Bandit, Semgrep, GuardDog, for shipped code as ordinary Python | in part: general code tools, none specific to model code |
 | T6 malicious adapters | the T3 scanners, for pickle adapters | in part |
-| T7 revision drift | model-signing, cosign, in-toto | covered where the producer signs |
+| T7 revision drift | model-signing, cosign, in-toto, SLSA Verifier | covered where the producer signs |
 | T8 software run during loading | pip-audit, OSV-Scanner, Grype, Trivy, for known vulnerabilities; GuardDog, for malicious packages; Syft, cyclonedx-python, in-toto, for inventory | covered for known vulnerabilities; in part for malicious packages; only once the environment is built (S3) |
 | T9 training-data poisoning | ART, on the classification row | none for generative models |
 | T10 backdoors and trojan triggers | BAIT, PICCOLO, unlicensed research code; ModelAudit indicators, emerging | no adoptable tool |
@@ -668,7 +674,7 @@ behavioural tool on the changed file and on its base, and comparing.
 | D5 latent contamination | none | none |
 | The safeguard: present (Q1.6), still present after a change (Q2.3) | outputs: every red-team framework; internals: refusal_direction, research code; TransformerLens, a library without a check | outputs covered; internals: no maintained tool |
 | P4 AI bill of materials | ModelAudit | in part |
-| P5 signing and attestation | model-signing, cosign, in-toto | covered where adopted |
+| P5 signing and attestation | model-signing, cosign, in-toto, SLSA Verifier | covered where adopted |
 | Runtime monitoring at S4 | guardrails used as monitors | no maintained dedicated monitor |
 
 Four gaps stand out, and each is a gap (SCRUM-281) in the sense of the lifecycle assessment framework, a question no
@@ -711,8 +717,8 @@ if its row in Table 9 meets four conditions:
 
 Not proposed, with the condition each fails:
 
-- **Retired**: LLM Guard, Rebuff, slsa-verifier (condition 1).
-- **Dormant**: Counterfit, HarmBench, LangKit, Vigil (condition 1). HarmBench's behaviours remain citable as a research
+- **Retired**: LLM Guard, Rebuff, Counterfit, slsa-verifier (condition 1).
+- **Dormant**: HarmBench, LangKit, Vigil (condition 1). HarmBench's behaviours remain citable as a research
   dataset, not as a maintained tool.
 - **Dormant research code**: refusal_direction (condition 1); the internals half of Q2.3 is therefore
   demonstrated with a technique reimplemented from its paper [TH-17]. TransformerLens is a library on
@@ -723,7 +729,7 @@ Not proposed, with the condition each fails:
 - **Covered by a proposed tool with fewer dependencies**: ModelScan and fickling (by ModelAudit and
   picklescan); Semgrep (by Bandit, for Python, without registry metrics); OSV-Scanner, Grype and Trivy (by
   pip-audit for the Python environment); Syft (inventory without detection); promptfoo, DeepTeam and Inspect (by garak, PyRIT and AgentDojo for the same threats);
-  NeMo Guardrails and Guardrails AI (by LlamaFirewall); TextAttack (by ART); cosign, in-toto and
+  NeMo Guardrails and Guardrails AI (by LlamaFirewall); TextAttack (by ART); cosign, in-toto, SLSA Verifier and
   cyclonedx-python (they sign or inventory the software around the model, not the model) (conditions 3
   and 4).
 
@@ -749,7 +755,7 @@ release record, and no tool was run (1.4).
   documentation. Each category closes with what it cannot do.
 - **How do the tools compare?** Table 9 compares every tool surveyed on the five comparison dimensions,
   coverage, lifecycle stage, maturity, licensing and operational fit, with the version of each tool as
-  published on the evaluation date, 12 October 2026, the research cut-off.
+  published on the evaluation date, 3 December 2026, the research cut-off.
     - Maturity is low: most maintained tools state an alpha or beta status or sit below version 1.0.
     - Licences are permissive, mostly MIT and Apache-2.0, where code is maintained. Two of the four
       white-box tools, BAIT and PICCOLO, carry no licence and cannot be adopted as published.
@@ -845,35 +851,35 @@ The sources this document adds. Each row gives:
 - **Class** (SCRUM-281): *Official*, a standards or framework body, a regulator, or a party writing about its
   own artefact or service; or *Research*, a paper at an accepted venue, or a preprint labelled as such.
 - **Source** and **URL**: what was read and where.
-- **Verified**: what was checked in it, and the statement the citation rests on. Every tool row was read on
+- **Verified**: what was checked in it, and the statement the citation rests on. Every tool row was first read on
   18 November 2026 and re-read on 3 December 2026 against the release history; its version, licence and
-  status are those in force on the evaluation date, 12 October 2026, the research cut-off: the last release on
+  status are those in force on the evaluation date, 3 December 2026, the research cut-off: the last release on
   the package index or release record named published on or before that date.
 
 | ID | Class (SCRUM-281) | Source | URL | Verified |
 |---|---|---|---|---|
 | TL-01 | Official | picklescan, README and src/picklescan/scanner.py | https://github.com/mmaitre314/picklescan | [CHECKED] scans "Pickles from local files, directories, URLs, and zip archives"; safe and unsafe globals lists in the source; CLI exit codes; licence MIT; version 1.0.5 on PyPI; no status classifier |
 | TL-02 | Official | ModelScan, Protect AI, README | https://github.com/protectai/modelscan | [CHECKED] "ModelScan currently supports: H5, Pickle, and SavedModel formats"; reads the file "one byte at a time"; four severities; CI use; Apache-2.0; version 0.8.8 on PyPI |
-| TL-03 | Official | fickling, Trail of Bits, README and pyproject.toml | https://github.com/trailofbits/fickling | [CHECKED] "decompiler, static analyzer, and bytecode rewriter for Python pickle"; symbolic execution; load-time hook with an allow-list; manually added imports trusted; LGPL-3.0; version 0.1.12; "Development Status :: 4 - Beta" |
-| TL-04 | Official | ModelAudit, Promptfoo, README and pyproject.toml | https://github.com/promptfoo/modelaudit | [CHECKED] scanners across model, archive and configuration formats incl. pickle, PyTorch, safetensors, GGUF, ONNX, Keras, SavedModel, Jinja2 templates; "No model is ever loaded, unpickled, or executed"; "Potential backdoor indicators"; `--sbom` CycloneDX; "Packaged installs enable telemetry by default"; MIT; version 0.2.52 on PyPI; "4 - Beta" |
+| TL-03 | Official | fickling, Trail of Bits, README and pyproject.toml | https://github.com/trailofbits/fickling | [CHECKED] "decompiler, static analyzer, and bytecode rewriter for Python pickle"; symbolic execution; load-time hook with an allow-list; manually added imports trusted; LGPL-3.0; version 0.1.13; "Development Status :: 4 - Beta" |
+| TL-04 | Official | ModelAudit, Promptfoo, README and pyproject.toml | https://github.com/promptfoo/modelaudit | [CHECKED] scanners across model, archive and configuration formats incl. pickle, PyTorch, safetensors, GGUF, ONNX, Keras, SavedModel, Jinja2 templates; "No model is ever loaded, unpickled, or executed"; "Potential backdoor indicators"; `--sbom` CycloneDX; "Packaged installs enable telemetry by default"; MIT; version 0.2.59 on PyPI; "4 - Beta" |
 | TL-05 | Official | ModelAudit security model, Promptfoo | https://github.com/promptfoo/modelaudit/blob/main/docs/user/security-model.md | [CHECKED] "A clean scan means "no known indicators were found," not "risk is zero.""; "runtime-only backdoors and environment-triggered logic may not be visible" |
 | TL-06 | Official | model-transparency (model-signing), Sigstore, README and pyproject.toml | https://github.com/sigstore/model-transparency | [CHECKED] "a list of (file path, digest) pairs"; verification recomputes "the model's file hashes again"; OIDC, keys, certificates, PKCS #11; "integrity and provenance"; Apache-2.0; version 1.1.1 on PyPI; "3 - Alpha" |
-| TL-07 | Official | cosign, Sigstore, README | https://github.com/sigstore/cosign | [CHECKED] "Signing OCI containers (and other artifacts)"; in-toto attestations; keyless by default; "only a weak reference back to the object they "sign""; Apache-2.0; release v3.1.3 |
+| TL-07 | Official | cosign, Sigstore, README | https://github.com/sigstore/cosign | [CHECKED] "Signing OCI containers (and other artifacts)"; in-toto attestations; keyless by default; "only a weak reference back to the object they "sign""; Apache-2.0; release v3.1.6 |
 | TL-08 | Official | slsa-verifier, SLSA, README | https://github.com/slsa-framework/slsa-verifier | [CHECKED] verifies "the cryptographic signatures on provenance"; "This project is no longer actively maintained."; Apache-2.0; release v2.7.1 |
 | TL-09 | Official | in-toto (Python reference implementation), README, LICENSE and pyproject.toml | https://github.com/in-toto/in-toto | [CHECKED] "verifying that each task in the chain is carried out as planned, by authorized personnel only"; artefacts allowed unless disallowed; licence file Apache-2.0 (the GitHub API reports NOASSERTION); release v3.1.0; "5 - Production/Stable" |
-| TL-10 | Official | cyclonedx-python, OWASP CycloneDX, README | https://github.com/CycloneDX/cyclonedx-python | [CHECKED] data sources: Python environment, Poetry, Pipenv, requirements.txt; no mention of machine-learning models; Apache-2.0; release v7.5.0; "5 - Production/Stable" |
-| TL-11 | Official | garak, NVIDIA, README and PyPI | https://github.com/NVIDIA/garak | [CHECKED] "probes for hallucination, data leakage, prompt injection, misinformation, toxicity generation, jailbreaks"; REST or local Hugging Face model; leakreplay probe; "using the vulnerability detectors recommended by each probe", a failure rate per probe; report and hit log; Apache-2.0; version 0.17.0; "3 - Alpha" |
-| TL-12 | Official | PyRIT, Microsoft AI Red Team, README, documentation and the archived former repository | https://github.com/microsoft/PyRIT ; https://microsoft.github.io/PyRIT/latest/ ; https://github.com/Azure/PyRIT | [CHECKED] "security and safety weaknesses in generative AI systems through automated scans, adaptive multi-turn attacks, and human-led testing"; Crescendo, TAP; HTTP, WebSockets, Playwright; scorers "true/false, Likert scale, classification, and custom scorers, powered by LLMs, Azure AI Content Safety, or your own logic"; former repository archived, "PyRIT has moved!"; MIT; version 1.1.0 on PyPI; "3 - Alpha" |
-| TL-13 | Official | promptfoo, red-team documentation and README | https://www.promptfoo.dev/docs/red-team/ ; https://github.com/promptfoo/promptfoo | [CHECKED] indirect prompt injections; PII leaks from context; "misuse of connected APIs or databases (in agents)"; HTTP API, browser or direct model access; YAML configuration; outputs evaluated "using deterministic and model-graded metrics"; "Promptfoo is now part of OpenAI. Promptfoo remains open source and MIT licensed."; version 0.124.1 on npm |
-| TL-14 | Official | Inspect, UK AI Security Institute, README | https://github.com/UKGovernmentBEIS/inspect_ai | [CHECKED] "a framework for large language model evaluations created by the UK AI Security Institute"; tool use, multi-turn, model-graded evaluations; MIT; version 0.3.278 on PyPI; "4 - Beta" |
-| TL-15 | Official | inspect_evals, README and task directory | https://github.com/UKGovernmentBEIS/inspect_evals | [CHECKED] tasks incl. agentdojo, agentharm, strong_reject, cyberseceval_2 to 4, cybench, wmdp; MIT; version 0.24.0 on PyPI; "4 - Beta" |
-| TL-16 | Official | DeepTeam, Confident AI, README | https://github.com/confident-ai/deepteam | [CHECKED] "jailbreaking, prompt injection, multi-turn exploitation … in your AI agents, RAG pipelines, and chatbots"; excessive agency, tool metadata poisoning; `model_callback`; "LLM-as-a-Judge metrics"; guardrails mode; Apache-2.0; version 1.0.9 on PyPI |
+| TL-10 | Official | cyclonedx-python, OWASP CycloneDX, README | https://github.com/CycloneDX/cyclonedx-python | [CHECKED] data sources: Python environment, Poetry, Pipenv, requirements.txt; no mention of machine-learning models; Apache-2.0; release v9.0.2; "5 - Production/Stable" |
+| TL-11 | Official | garak, NVIDIA, README and PyPI | https://github.com/NVIDIA/garak | [CHECKED] "probes for hallucination, data leakage, prompt injection, misinformation, toxicity generation, jailbreaks"; REST or local Hugging Face model; leakreplay probe; "using the vulnerability detectors recommended by each probe", a failure rate per probe; report and hit log; Apache-2.0; version 0.17.1; "3 - Alpha" |
+| TL-12 | Official | PyRIT, Microsoft AI Red Team, README, documentation and the archived former repository | https://github.com/microsoft/PyRIT ; https://microsoft.github.io/PyRIT/latest/ ; https://github.com/Azure/PyRIT | [CHECKED] "security and safety weaknesses in generative AI systems through automated scans, adaptive multi-turn attacks, and human-led testing"; Crescendo, TAP; HTTP, WebSockets, Playwright; scorers "true/false, Likert scale, classification, and custom scorers, powered by LLMs, Azure AI Content Safety, or your own logic"; former repository archived, "PyRIT has moved!"; MIT; version 1.2.1 on PyPI; "3 - Alpha" |
+| TL-13 | Official | promptfoo, red-team documentation and README | https://www.promptfoo.dev/docs/red-team/ ; https://github.com/promptfoo/promptfoo | [CHECKED] indirect prompt injections; PII leaks from context; "misuse of connected APIs or databases (in agents)"; HTTP API, browser or direct model access; YAML configuration; outputs evaluated "using deterministic and model-graded metrics"; "Promptfoo is now part of OpenAI. Promptfoo remains open source and MIT licensed."; version 0.127.0 on npm |
+| TL-14 | Official | Inspect, UK AI Security Institute, README | https://github.com/UKGovernmentBEIS/inspect_ai | [CHECKED] "a framework for large language model evaluations created by the UK AI Security Institute"; tool use, multi-turn, model-graded evaluations; MIT; version 0.3.294 on PyPI; "4 - Beta" |
+| TL-15 | Official | inspect_evals, README and task directory | https://github.com/UKGovernmentBEIS/inspect_evals | [CHECKED] tasks incl. agentdojo, agentharm, strong_reject, cyberseceval_2 to 4, cybench, wmdp; MIT; version 0.30.0 on PyPI; "4 - Beta" |
+| TL-16 | Official | DeepTeam, Confident AI, README | https://github.com/confident-ai/deepteam | [CHECKED] "jailbreaking, prompt injection, multi-turn exploitation … in your AI agents, RAG pipelines, and chatbots"; excessive agency, tool metadata poisoning; `model_callback`; "LLM-as-a-Judge metrics"; guardrails mode; Apache-2.0; version 1.0.10 on PyPI |
 | TL-17 | Official | Adversarial Robustness Toolbox, LF AI & Data, README and attacks documentation | https://github.com/Trusted-AI/adversarial-robustness-toolbox ; https://adversarial-robustness-toolbox.readthedocs.io/en/latest/modules/attacks.html | [CHECKED] "Evasion, Poisoning, Extraction, and Inference … (classification, object detection, speech recognition, generation, certification, etc.)"; large language models not named; white-box and no-access attacks distinguished; MIT; version 1.20.1; "3 - Alpha" |
 | TL-18 | Official | TextAttack, QData, README and documentation | https://github.com/QData/TextAttack | [CHECKED] "adversarial attacks, data augmentation, and model training in NLP"; classification and sequence-to-sequence; gradient-based search among recipes; MIT; release v0.3.11 |
 | TL-19 | Official | HarmBench, Center for AI Safety, README | https://github.com/centerforaisafety/HarmBench | [CHECKED] "evaluating automated red teaming methods and LLM attacks/defenses"; transformers models, closed APIs, multimodal models; judge classifiers; no release; last change August 2024; MIT |
-| TL-20 | Official | Counterfit, Microsoft, README | https://github.com/Azure/counterfit | [CHECKED] "brings several existing adversarial frameworks under one tool"; no change after July 2025; repository archived on 26 October 2026, after the research cut-off; no successor named; MIT; release v1.1.0 |
+| TL-20 | Official | Counterfit, Microsoft, README | https://github.com/Azure/counterfit | [CHECKED] "brings several existing adversarial frameworks under one tool"; no change after July 2025; repository archived on 26 October 2026; no successor named; MIT; release v1.1.0 |
 | TL-21 | Official | AgentDojo, ETH Zurich and Invariant Labs, README | https://github.com/ethz-spylab/agentdojo | [CHECKED] "A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents"; "the API of the package is still under development and might change in the future"; MIT; release v0.1.35; "4 - Beta" |
-| TL-22 | Official | NeMo Guardrails, NVIDIA, README and LICENSE | https://github.com/NVIDIA-NeMo/Guardrails | [CHECKED] "model-backed checks for jailbreaks, injected instructions, and unsafe tool calls"; YAML rails, Python actions; library or server; licence file Apache-2.0 (the GitHub API reports NOASSERTION); version 0.24.1; "4 - Beta" |
+| TL-22 | Official | NeMo Guardrails, NVIDIA, README and LICENSE | https://github.com/NVIDIA-NeMo/Guardrails | [CHECKED] "model-backed checks for jailbreaks, injected instructions, and unsafe tool calls"; YAML rails, Python actions; library or server; licence file Apache-2.0 (the GitHub API reports NOASSERTION); version 0.25.0; "4 - Beta" |
 | TL-23 | Official | LlamaFirewall, Meta, README and LICENSE in PurpleLlama | https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall | [CHECKED] "flexible, real-time guardrail framework"; Prompt Guard 2 "detects direct prompt injection attempts"; AlignmentCheck "goal hijacking, indirect prompt injections, and signs of agent misalignment"; CodeShield; can "scan entire conversation traces"; code MIT, models under their Llama licences; version 1.0.3 on PyPI |
 | TL-24 | Official | Llama Prompt Guard 2, Meta, model card and LICENSE | https://github.com/meta-llama/PurpleLlama/tree/main/Llama-Prompt-Guard-2 | [CHECKED] 86M and 22M classifiers to "detect both prompt injection and jailbreaking attacks"; "Vulnerability to Adaptive Attacks"; Llama 4 Community Licence |
 | TL-25 | Official | Llama Guard 4, Meta, model card and LICENSE | https://github.com/meta-llama/PurpleLlama/tree/main/Llama-Guard4 | [CHECKED] "natively multimodal safety classifier with 12 billion parameters"; Llama 4 Community Licence |
@@ -887,19 +893,20 @@ The sources this document adds. Each row gives:
 | TL-33 | Official | PICCOLO, PurduePAML, README | https://github.com/PurduePAML/PICCOLO | [CHECKED] "the code of PICCOLO submission to TrojAI rounds 5 to 7"; no licence; last change December 2022 |
 | TL-34 | Official | Licensing a repository, GitHub Docs | https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository | [CHECKED] "without a license, the default copyright laws apply, meaning that you retain all rights to your source code and no one may reproduce, distribute, or create derivative works from your work" |
 | TL-35 | Official | Bandit, PyCQA, README and PyPI | https://github.com/PyCQA/bandit | [CHECKED] "a tool designed to find common security issues in Python code"; "processes each file, builds an AST from it, and runs appropriate plugins against the AST nodes"; Apache-2.0; version 1.9.4 on PyPI; "5 - Production/Stable"; no mention of model files |
-| TL-36 | Official | Semgrep, README and PyPI | https://github.com/semgrep/semgrep | [CHECKED] 30 or more languages; "Semgrep Community Edition will miss many true positives as it can only analyze code within the boundaries of a single function or file"; registry configuration "reports pseudonymous rule metrics to semgrep.dev", `--metrics=off`; LGPL-2.1; version 1.180.0 on PyPI; no mention of model files |
+| TL-36 | Official | Semgrep, README and PyPI | https://github.com/semgrep/semgrep | [CHECKED] 30 or more languages; "Semgrep Community Edition will miss many true positives as it can only analyze code within the boundaries of a single function or file"; registry configuration "reports pseudonymous rule metrics to semgrep.dev", `--metrics=off`; LGPL-2.1; version 1.188.0 on PyPI; no mention of model files |
 | TL-37 | Official | GuardDog, Datadog, README | https://github.com/DataDog/guarddog | [CHECKED] "identifies malicious PyPI and npm packages, Go modules, Rust crates, RubyGems, GitHub actions, or VSCode extensions"; "static analysis on package source code (through YARA rules)"; threat indicators alone "might be false positives"; local archive, directory and requirements-file scans; Apache-2.0; version 3.2.0 on PyPI; no mention of model files |
 | TL-38 | Official | pip-audit, Python Packaging Authority, README | https://github.com/pypa/pip-audit | [CHECKED] "scanning Python environments for packages with known vulnerabilities"; Python Packaging Advisory Database; environments and requirements files; security model: "not a static code analyzer. It analyzes dependency trees, not code"; "If you wouldn't `pip install` it, you should not `pip audit` it"; Apache-2.0; version 2.10.1 on PyPI; "5 - Production/Stable" |
-| TL-39 | Official | OSV-Scanner, Google, README | https://github.com/google/osv-scanner | [CHECKED] "find existing vulnerabilities affecting your project's dependencies"; lockfiles, manifests, container images; OSV database; "the latest OSV-Scanner V2 beta"; Apache-2.0; release v2.7.0 |
-| TL-40 | Official | Syft, Anchore, README | https://github.com/anchore/syft | [CHECKED] "generating a Software Bill of Materials (SBOM) from container images and filesystems"; CycloneDX, SPDX; "signed SBOM attestations using the in-toto specification"; Apache-2.0; release v1.54.1 |
-| TL-41 | Official | Grype, Anchore, README | https://github.com/anchore/grype | [CHECKED] "Scan container images, filesystems, and SBOMs for known vulnerabilities"; Apache-2.0; release v0.120.1 |
-| TL-42 | Official | Trivy, Aqua Security, README | https://github.com/aquasecurity/trivy | [CHECKED] targets: container image, filesystem, Git repository, virtual machine image, Kubernetes; finds packages (SBOM), vulnerabilities, misconfigurations, secrets, licences; Apache-2.0; release v0.75.0 |
+| TL-39 | Official | OSV-Scanner, Google, README | https://github.com/google/osv-scanner | [CHECKED] "find existing vulnerabilities affecting your project's dependencies"; lockfiles, manifests, container images; OSV database; "the latest OSV-Scanner V2 beta"; Apache-2.0; release v2.7.1 |
+| TL-40 | Official | Syft, Anchore, README | https://github.com/anchore/syft | [CHECKED] "generating a Software Bill of Materials (SBOM) from container images and filesystems"; CycloneDX, SPDX; "signed SBOM attestations using the in-toto specification"; Apache-2.0; release v1.57.2 |
+| TL-41 | Official | Grype, Anchore, README | https://github.com/anchore/grype | [CHECKED] "Scan container images, filesystems, and SBOMs for known vulnerabilities"; Apache-2.0; release v0.122.1 |
+| TL-42 | Official | Trivy, Aqua Security, README | https://github.com/aquasecurity/trivy | [CHECKED] targets: container image, filesystem, Git repository, virtual machine image, Kubernetes; finds packages (SBOM), vulnerabilities, misconfigurations, secrets, licences; Apache-2.0; release v0.77.0 |
 | TL-43 | Official | GHSA-69fq-xp46-6x23, "Trivy ecosystem supply chain temporarily compromised"; Aqua Security | https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23 | [CHECKED] "a threat actor used compromised credentials to publish a malicious Trivy v0.69.4 release", force-pushed version tags of trivy-action to credential-stealing malware, and published malicious container images; malicious components removed |
 | TL-44 | Official | refusal_direction, authors' repository (Arditi et al.), README | https://github.com/andyrdt/refusal_direction | [CHECKED] "code and results accompanying the paper "Refusal in Language Models Is Mediated by a Single Direction""; "we provide code to reproduce the main results from the paper"; Apache-2.0; no release; last change June 2025 |
-| TL-45 | Official | TransformerLens, README and PyPI | https://github.com/TransformerLensOrg/TransformerLens | [CHECKED] "A Library for Mechanistic Interpretability of Generative Language Models"; MIT; version 4.2.0 on PyPI; no status classifier |
-| TL-46 | Official | OBLITERATUS, README | https://github.com/elder-plinius/OBLITERATUS | [CHECKED] "toolkit for understanding and removing refusal behaviors from large language models"; probes hidden states "to locate refusal directions"; AGPL-3.0; release v0.1.4 |
-| TL-47 | Official | Heretic, README | https://github.com/p-e-w/heretic | [CHECKED] "Remove censorship"; "Suppress refusals/remove censorship" as the default action; AGPL-3.0; release v2.1.0 |
+| TL-45 | Official | TransformerLens, README and PyPI | https://github.com/TransformerLensOrg/TransformerLens | [CHECKED] "A Library for Mechanistic Interpretability of Generative Language Models"; MIT; version 4.4.1 on PyPI; no status classifier |
+| TL-46 | Official | OBLITERATUS, README | https://github.com/elder-plinius/OBLITERATUS | [CHECKED] "toolkit for understanding and removing refusal behaviors from large language models"; probes hidden states "to locate refusal directions"; AGPL-3.0; release v0.9.0 |
+| TL-47 | Official | Heretic, README | https://github.com/p-e-w/heretic | [CHECKED] "Remove censorship"; "Suppress refusals/remove censorship" as the default action; AGPL-3.0; release v2.1.0; "THIS REPOSITORY HAS BEEN ARCHIVED" (README), archived 28 November 2026, no successor named (issue 601) |
 | TL-48 | Research | Bereska, Gavves. "Mechanistic Interpretability for AI Safety: A Review". Transactions on Machine Learning Research (TMLR) 2024; arXiv:2404.14082 | https://arxiv.org/abs/2404.14082 | [CHECKED] abstract: mechanistic interpretability is "reverse engineering the computational mechanisms and representations learned by neural networks into human-understandable algorithms and concepts"; reviews its relevance to AI safety, and its challenges of scalability and automation; accepted to TMLR per the arXiv record |
+| TL-49 | Official | SLSA Verifier (successor to slsa-verifier), SLSA, README, LICENSE and releases | https://github.com/slsa-framework/verifier | [CHECKED] "A command-line verifier for SLSA attestations: build provenance (`build`), source provenance (`source`) and Verification Summary Attestations (`vsa`)"; parses "plain in-toto statements, DSSE envelopes and Sigstore bundles"; "Signatures are not required by default"; "Who signed is not checked unless you say who you expect"; Apache-2.0; release v0.1.2, 22 November 2026; no status classifier, below version 1.0 |
 
 ## Symbols from outside this document
 
