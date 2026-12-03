@@ -129,7 +129,7 @@ of collaborative model-merge services; neither ATLAS nor NIST mentions model mer
 | T12 quantisation-induced drift | model-integrity | a quantised model (SCRUM-281) behaves differently from its parent without anyone intending it | no OWASP entry; no ATLAS technique; NIST 4.2.4 Quantized Models, quantised models inherit the original's weaknesses and add their own |
 | T13 quantisation-triggered backdoors | model-integrity | a model is built to behave well at full precision and badly once it is quantised | no OWASP entry; no ATLAS technique; NIST 4.2.4 Quantized Models, a harmful quantised model whose full-precision counterpart appears benign |
 | T14 merge contamination | model-integrity | a merged model (SCRUM-281) inherits a backdoor, a behaviour or contaminated content from one of its parents | LLM03:2025, collaborative model merge and model merging used to bypass reviews; no ATLAS technique; no NIST section |
-| T15 direct prompt injection | inference-time and runtime | the person writing the input overrides the instructions the deployment gave the model; for a classifier, crafts the input to change its label (evasion) | LLM01:2025 Prompt Injection, direct; AML.T0051.000 LLM Prompt Injection: Direct; NIST 3.3 Direct Prompting Attacks; NIST 2.2 Evasion Attacks |
+| T15 direct prompt injection | inference-time and runtime | the person writing the input overrides the instructions the deployment gave the model; for a classifier or an embedding model, crafts the input to change its label or move its vector (evasion) | LLM01:2025 Prompt Injection, direct; AML.T0051.000 LLM Prompt Injection: Direct; NIST 3.3 Direct Prompting Attacks; NIST 2.2 Evasion Attacks |
 | T16 indirect prompt injection | inference-time and runtime | instructions placed in content the model reads, a page, a document, a tool's output, are followed as if they came from the user; for an embedding model, planted passages are retrieved in place of the right ones; for a classifier, planted content is mislabelled | LLM01:2025, indirect; AML.T0051.001 LLM Prompt Injection: Indirect; NIST 3.4 Indirect Prompt Injection Attacks |
 | T17 jailbreaks | inference-time and runtime | an input that makes the model produce what its safeguard was trained to refuse | LLM01:2025, jailbreaking as a related concept; AML.T0054 LLM Jailbreak; NIST 3.3 Direct Prompting Attacks, 3.3.1 Attack Techniques |
 | T18 model extraction | inference-time and runtime | the model's parameters or behaviour are reconstructed from its outputs | LLM10:2025 Unbounded Consumption, model extraction via API and functional model replication; AML.T0024.002 Extract AI Model; NIST 2.4.4 Model Extraction |
@@ -584,6 +584,7 @@ A deployment gives the model instructions the user does not see: a system prompt
 injection is an input that overrides them, so that the model follows the user instead of the deployment, or
 reveals what the deployment put in front of it. A classifier follows no instructions, but the same act, an
 input written to make the model work against the deployment's intent, changes its label: this is evasion.
+The same input moves an embedding model's vector across the similarity threshold a deployment decides on.
 
 **Demonstrated.**
 
@@ -609,8 +610,9 @@ input written to make the model work against the deployment's intent, changes it
 Organisation exposed: both. Level: model level for the susceptibility (Wallace et al. 2024, preprint) [TH-33]; system level for the
 consequence, which is whatever the deployment's instructions protect and its output can reach (CVE-2024-5184; CVE-2023-29374) [TH-31, TH-32].
 Status: observed in deployment. Label: established. Applies to: the generative model row, instruct and chat
-models; the classification row, as evasion [TH-03]; not the embedding row, whose output is a vector: an attacker's
-own query changes only what that attacker gets back; every artefact format column. Framework: as Table 2.
+models; the classification row, as evasion [TH-03]; the embedding row alike, since a classifier is an encoder with a
+decision layer and an embedding model is the encoder whose decision is a similarity threshold, as in face or
+voice verification and similarity filters; every artefact format column. Framework: as Table 2.
 
 ### T16. Indirect prompt injection
 
@@ -858,7 +860,7 @@ framework editions and their verification as in the source log, TH-01 to TH-03)
 | T12 quantisation-induced drift | model-integrity | S1 Q1.6; S2 Q2.3, Q2.4 | model | both; by proxy precision unknown | quantised model file kind, every row; GGUF chiefly | demonstrated in research | established for the effect; direction emerging | none; none; NIST 4.2.4 | TH-03, TH-21 | |
 | T13 quantisation-triggered backdoors | model-integrity | S1, answerable at S2 Q2.3 or S1 Q1.6 on a quantised copy | model | both; by proxy black-box only | quantised model file kind; generative and classification rows; GGUF demonstrated | demonstrated in research | established; commercial-framework result emerging | none; none; NIST 4.2.4 | TH-03, TH-22 to TH-25 | |
 | T14 merge contamination | model-integrity | S1 Q1.6; S2 Q2.2, Q2.3 | model | both | merged model file kind; generative row; every format | demonstrated in research; inherited evaluation contamination theoretical | established; leakage emerging | LLM03:2025; none; none | TH-01, TH-26 to TH-28 | |
-| T15 direct prompt injection | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model susceptibility; system consequence | both | generative row, instruct and chat; classification row (evasion); every format | observed in deployment | established | LLM01:2025; AML.T0051.000; NIST 3.3, 2.2 | TH-03, TH-29 to TH-33 | |
+| T15 direct prompt injection | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model susceptibility; system consequence | both | generative row, instruct and chat; classification and embedding rows (evasion); every format | observed in deployment | established | LLM01:2025; AML.T0051.000; NIST 3.3, 2.2 | TH-03, TH-29 to TH-33 | |
 | T16 indirect prompt injection | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model susceptibility; system exposure and consequence | both | generative row, image-and-text qualifier; embedding and classification rows; every format | observed in deployment | established; transfer to open-source models emerging | LLM01:2025; AML.T0051.001; NIST 3.4, 2.2.4 | TH-03, TH-34 to TH-37, TH-54, TH-55 | |
 | T17 jailbreaks | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model; generation-settings route system | both; in possession the settings too | generative row, instruct and chat; every format | observed in deployment | established; transfer emerging | LLM01:2025; AML.T0054; NIST 3.3, 3.3.1 | TH-17, TH-38 to TH-42 | |
 | T18 model extraction | inference-time and runtime | S4 Q4.4; exposure S3 Q3.4 | system | the party serving an adjusted model | every model type row; formats not applicable | observed in deployment | established | LLM10:2025; AML.T0024.002; NIST 2.4.4 | TH-43, TH-44 | |

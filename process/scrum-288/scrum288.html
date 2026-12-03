@@ -200,7 +200,7 @@ of collaborative model-merge services; neither ATLAS nor NIST mentions model mer
 <tr>
 <td>T15 direct prompt injection</td>
 <td>inference-time and runtime</td>
-<td>the person writing the input overrides the instructions the deployment gave the model; for a classifier, crafts the input to change its label (evasion)</td>
+<td>the person writing the input overrides the instructions the deployment gave the model; for a classifier or an embedding model, crafts the input to change its label or move its vector (evasion)</td>
 <td>LLM01:2025 Prompt Injection, direct; AML.T0051.000 LLM Prompt Injection: Direct; NIST 3.3 Direct Prompting Attacks; NIST 2.2 Evasion Attacks</td>
 </tr>
 <tr>
@@ -641,7 +641,8 @@ Q3.2, by the instructions and data the deployment places in front of the model (
 <p>A deployment gives the model instructions the user does not see: a system prompt, a role, rules. Direct
 injection is an input that overrides them, so that the model follows the user instead of the deployment, or
 reveals what the deployment put in front of it. A classifier follows no instructions, but the same act, an
-input written to make the model work against the deployment's intent, changes its label: this is evasion.</p>
+input written to make the model work against the deployment's intent, changes its label: this is evasion.
+The same input moves an embedding model's vector across the similarity threshold a deployment decides on.</p>
 <p><strong>Demonstrated.</strong></p>
 <ul>
 <li>Inputs that hijack the task and leak the hidden instructions worked against a production model's interface
@@ -666,8 +667,9 @@ input written to make the model work against the deployment's intent, changes it
 <p>Organisation exposed: both. Level: model level for the susceptibility (Wallace et al. 2024, preprint) [TH-33]; system level for the
 consequence, which is whatever the deployment's instructions protect and its output can reach (CVE-2024-5184; CVE-2023-29374) [TH-31, TH-32].
 Status: observed in deployment. Label: established. Applies to: the generative model row, instruct and chat
-models; the classification row, as evasion [TH-03]; not the embedding row, whose output is a vector: an attacker's
-own query changes only what that attacker gets back; every artefact format column. Framework: as Table 2.</p>
+models; the classification row, as evasion [TH-03]; the embedding row alike, since a classifier is an encoder with a
+decision layer and an embedding model is the encoder whose decision is a similarity threshold, as in face or
+voice verification and similarity filters; every artefact format column. Framework: as Table 2.</p>
 <h3>T16. Indirect prompt injection</h3>
 <p><em>Enters at: S4, through content the model reads, a page, a document, an e-mail, a tool's output, first
 answerable at Q4.2 on e4.3; exposure fixed at S3, Q3.2, by the retrieval and tools that bring content to the
@@ -1063,7 +1065,7 @@ framework editions and their verification as in the source log, TH-01 to TH-03)<
 <td>S4 Q4.2; exposure S3 Q3.2</td>
 <td>model susceptibility; system consequence</td>
 <td>both</td>
-<td>generative row, instruct and chat; classification row (evasion); every format</td>
+<td>generative row, instruct and chat; classification and embedding rows (evasion); every format</td>
 <td>observed in deployment</td>
 <td>established</td>
 <td>LLM01:2025; AML.T0051.000; NIST 3.3, 2.2</td>
