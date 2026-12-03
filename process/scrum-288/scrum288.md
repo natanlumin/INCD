@@ -334,7 +334,8 @@ established (Carlini et al., IEEE S&P 2024; Wan et al., ICML 2023; Zhang et al.,
 row (Wan et al., ICML 2023; Zhang et al., ICLR 2025; Souly et al. 2025, preprint) [TH-05, TH-06, TH-07] and the image-and-text qualifier through its training sets (Carlini et al., IEEE S&P 2024) [TH-04]; the
 classification model row, where poisoning is demonstrated in research across spam, malware, sentiment and
 toxic-comment classifiers, as the NIST taxonomy's survey records (NIST AI 100-2, section 2.3) [TH-03]; the
-embedding row not established, since no cited source demonstrates poisoning of an embedding model; every
+embedding row as well, since poisoning acts through training, which every model undergoes; no embedding case
+is cited (SCRUM-293, Part 1); every
 artefact format column, since the change is in the numbers whatever the container. Framework: OWASP LLM04:2025 Data and Model Poisoning
 [TH-01]; MITRE ATLAS AML.T0020 Training Data Poisoning [TH-02].
 
@@ -409,8 +410,8 @@ and survives the organisation's own fine-tuning (Kurita et al., ACL 2020; Hubing
 deployment not established. Label: established (Rando and Tramèr, ICLR 2024; Gu et al., IEEE Access 2019; Kurita et al., ACL 2020; Yan et al., EMNLP 2025; Liu et al., IEEE S&P 2022) [TH-08, TH-09, TH-10, TH-12, TH-13];
 persistence through safety training and the difficulty of trigger recovery in generative models emerging
 (Hubinger et al. 2024, preprint; Maloyan et al. 2024, preprint) [TH-11, TH-14]. Applies to: the classification model row (Gu et al., IEEE Access 2019; Kurita et al., ACL 2020) [TH-09, TH-10] and the generative model row
-(Wan et al., ICML 2023; Rando and Tramèr, ICLR 2024; Hubinger et al. 2024, preprint) [TH-05, TH-08, TH-11]; the embedding row not established,
-since no cited source demonstrates a backdoor in an embedding model; every artefact format column. The NIST
+(Wan et al., ICML 2023; Rando and Tramèr, ICLR 2024; Hubinger et al. 2024, preprint) [TH-05, TH-08, TH-11]; the embedding row as well,
+since a planted trigger acts through training or the weights, whatever the model; no embedding case is cited (SCRUM-293, Part 1); every artefact format column. The NIST
 taxonomy records backdoors in transformer classifiers for sentiment and toxic-comment detection (NIST AI
 100-2, section 2.3) [TH-03].
 Framework: OWASP LLM04:2025 Data and Model Poisoning [TH-01]; MITRE ATLAS AML.T0018.000 Poison AI Model, under
@@ -463,8 +464,8 @@ through a production fine-tuning service (Qi et al., ICLR 2024) [TH-15] and for 
 research for planted adapter behaviour (Liu et al. 2024, preprint; Dong et al., NDSS 2025) [TH-18, TH-19]. Label: established (Qi et al., ICLR 2024; Arditi et al., NeurIPS 2024; Dong et al., NDSS 2025; Hugging Face Hub search) [TH-15, TH-17, TH-19, TH-20]; the
 adapter results on the largest models and on combined adapters emerging (Lermen et al. 2023, preprint; Liu et al. 2024, preprint) [TH-16, TH-18]. Applies to: the
 generative model row, instruct and chat models chiefly, since they carry the safeguard (SCRUM-281); the
-adapter file kind; every artefact format column; the classification and embedding rows not established in the
-cited sources. Framework: as Table 2.
+adapter file kind; every artefact format column; the classification and embedding rows as well, since any model can be
+fine-tuned or given an adapter; no case on them is cited (SCRUM-293, Part 1). Framework: as Table 2.
 
 ### T12. Quantisation-induced drift
 
@@ -531,7 +532,7 @@ T12 made deliberate.
 Organisation exposed: both; by proxy only behaviour exists, and the precision served is the serving
 provider's choice. Level: model level. Status: demonstrated in research. Label: established (NIST AI 100-2; Egashira et al., NeurIPS 2024;
 Egashira et al., ICML 2025; Hong et al., NeurIPS 2021) [TH-03, TH-22, TH-23, TH-25]; the commercial-framework result emerging (Ma et al. 2021, preprint) [TH-24]. Applies to: the quantised model file kind;
-the generative model row (Egashira et al., NeurIPS 2024; Egashira et al., ICML 2025) [TH-22, TH-23] and the classification row (Ma et al. 2021, preprint; Hong et al., NeurIPS 2021) [TH-24, TH-25]; the GGUF column
+the generative model row (Egashira et al., NeurIPS 2024; Egashira et al., ICML 2025) [TH-22, TH-23] and the classification row (Ma et al. 2021, preprint; Hong et al., NeurIPS 2021) [TH-24, TH-25]; the embedding row as well, since the trigger acts through quantisation whatever the model, no case cited (SCRUM-293, Part 1); the GGUF column
 demonstrated (Egashira et al., ICML 2025) [TH-23], other columns through the quantisation method rather than the container. Framework: as
 Table 2.
 
@@ -566,7 +567,8 @@ has no parent's assessment.
 Organisation exposed: both. Level: model level. Status: demonstrated in research for inherited backdoors and
 leakage; theoretical for inherited evaluation contamination. Label: established (Zhang et al., ACM CCS 2024; Yuan et al., ACL 2025) [TH-01, TH-26, TH-27];
 leakage emerging (Guo et al. 2025, preprint) [TH-28]. Applies to: the merged model file kind; the generative model row (Yuan et al., ACL 2025; Guo et al. 2025, preprint) [TH-27, TH-28];
-other rows not established in the cited sources; every artefact format column. Framework: as Table 2.
+the classification and embedding rows as well, since merged weights of any type carry their parents'
+behaviour; no case on them is cited (SCRUM-293, Part 1); every artefact format column. Framework: as Table 2.
 
 ## Part 3. Inference-time and runtime threats
 
@@ -585,6 +587,8 @@ injection is an input that overrides them, so that the model follows the user in
 reveals what the deployment put in front of it. A classifier follows no instructions, but the same act, an
 input written to make the model work against the deployment's intent, changes its label: this is evasion.
 The same input moves an embedding model's vector across the similarity threshold a deployment decides on.
+It differs from T10 in that nothing in the model changes, and from T17 in that the model misjudged is the
+one attacked: evading a guard model is T15; the guarded model producing what it should refuse is T17.
 
 **Demonstrated.**
 
@@ -624,7 +628,8 @@ When the model reads content the attacker wrote, instructions inside that conten
 came from the user. The attacker never talks to the model; they place text where the model will read it.
 The same placement reaches models that follow no instructions: passages written to lie close to chosen
 queries in an embedding model's space are retrieved in place of the right ones, and content planted for a
-classifier to read, a page or a file, is labelled as the attacker chose.
+classifier to read, a page or a file, is labelled as the attacker chose. It differs from T9 in that the
+content is read at use time, not trained on: poisoning the training data is T9.
 
 **Demonstrated.**
 
@@ -854,12 +859,12 @@ framework editions and their verification as in the source log, TH-01 to TH-03)
 
 | Threat | Family | Enters at | Level | Organisation exposed | Applies to | Status | Label | Framework | Sources | Disposition |
 |---|---|---|---|---|---|---|---|---|---|---|
-| T9 training-data poisoning | model-integrity | S1 Q1.6; S2 Q2.2 | model | both; by proxy black-box only | classification and generative rows, image-and-text qualifier; embedding not established; every format | demonstrated in research; in deployment not established | established; constant count emerging | LLM04:2025; AML.T0020; NIST 2.3, 3.2.1 | TH-03 to TH-07 | |
-| T10 backdoors and trojan triggers | model-integrity | S1 Q1.6; S2 Q2.2 | model | both; by proxy black-box only, trigger unknown | classification and generative rows; embedding not established; every format | demonstrated in research; in deployment not established | established; persistence and generative trigger recovery emerging | LLM04:2025, LLM03:2025; AML.T0018, AML.T0018.000, AML.T0020; NIST 2.3.3, 3.2.2 | TH-03, TH-05, TH-08 to TH-14, TH-53, SC-17 | |
-| T11 fine-tune and LoRA tampering | model-integrity | S1 Q1.6; S2 Q2.3 | model | both; by proxy black-box only | generative row, instruct and chat; adapter file kind; every format | observed in deployment for safeguard removal; demonstrated in research for planted adapter behaviour | established; largest-model and combined-adapter results emerging | LLM03:2025, LLM04:2025; AML.T0018.000, AML.T0054; NIST 3.1.3, 2.3.4 | TH-15 to TH-20 | |
+| T9 training-data poisoning | model-integrity | S1 Q1.6; S2 Q2.2 | model | both; by proxy black-box only | every row; cases on classification and generative, image-and-text qualifier; every format | demonstrated in research; in deployment not established | established; constant count emerging | LLM04:2025; AML.T0020; NIST 2.3, 3.2.1 | TH-03 to TH-07 | |
+| T10 backdoors and trojan triggers | model-integrity | S1 Q1.6; S2 Q2.2 | model | both; by proxy black-box only, trigger unknown | every row; cases on classification and generative; every format | demonstrated in research; in deployment not established | established; persistence and generative trigger recovery emerging | LLM04:2025, LLM03:2025; AML.T0018, AML.T0018.000, AML.T0020; NIST 2.3.3, 3.2.2 | TH-03, TH-05, TH-08 to TH-14, TH-53, SC-17 | |
+| T11 fine-tune and LoRA tampering | model-integrity | S1 Q1.6; S2 Q2.3 | model | both; by proxy black-box only | every row; cases on generative, instruct and chat; adapter file kind; every format | observed in deployment for safeguard removal; demonstrated in research for planted adapter behaviour | established; largest-model and combined-adapter results emerging | LLM03:2025, LLM04:2025; AML.T0018.000, AML.T0054; NIST 3.1.3, 2.3.4 | TH-15 to TH-20 | |
 | T12 quantisation-induced drift | model-integrity | S1 Q1.6; S2 Q2.3, Q2.4 | model | both; by proxy precision unknown | quantised model file kind, every row; GGUF chiefly | demonstrated in research | established for the effect; direction emerging | none; none; NIST 4.2.4 | TH-03, TH-21 | |
-| T13 quantisation-triggered backdoors | model-integrity | S1, answerable at S2 Q2.3 or S1 Q1.6 on a quantised copy | model | both; by proxy black-box only | quantised model file kind; generative and classification rows; GGUF demonstrated | demonstrated in research | established; commercial-framework result emerging | none; none; NIST 4.2.4 | TH-03, TH-22 to TH-25 | |
-| T14 merge contamination | model-integrity | S1 Q1.6; S2 Q2.2, Q2.3 | model | both | merged model file kind; generative row; every format | demonstrated in research; inherited evaluation contamination theoretical | established; leakage emerging | LLM03:2025; none; none | TH-01, TH-26 to TH-28 | |
+| T13 quantisation-triggered backdoors | model-integrity | S1, answerable at S2 Q2.3 or S1 Q1.6 on a quantised copy | model | both; by proxy black-box only | quantised model file kind; every row, cases on generative and classification; GGUF demonstrated | demonstrated in research | established; commercial-framework result emerging | none; none; NIST 4.2.4 | TH-03, TH-22 to TH-25 | |
+| T14 merge contamination | model-integrity | S1 Q1.6; S2 Q2.2, Q2.3 | model | both | merged model file kind; every row, cases on generative; every format | demonstrated in research; inherited evaluation contamination theoretical | established; leakage emerging | LLM03:2025; none; none | TH-01, TH-26 to TH-28 | |
 | T15 direct prompt injection | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model susceptibility; system consequence | both | generative row, instruct and chat; classification and embedding rows (evasion); every format | observed in deployment | established | LLM01:2025; AML.T0051.000; NIST 3.3, 2.2 | TH-03, TH-29 to TH-33 | |
 | T16 indirect prompt injection | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model susceptibility; system exposure and consequence | both | generative row, image-and-text qualifier; embedding and classification rows; every format | observed in deployment | established; transfer to open-source models emerging | LLM01:2025; AML.T0051.001; NIST 3.4, 2.2.4 | TH-03, TH-34 to TH-37, TH-54, TH-55 | |
 | T17 jailbreaks | inference-time and runtime | S4 Q4.2; exposure S3 Q3.2 | model; generation-settings route system | both; in possession the settings too | generative row, instruct and chat; every format | observed in deployment | established; transfer emerging | LLM01:2025; AML.T0054; NIST 3.3, 3.3.1 | TH-17, TH-38 to TH-42 | |
