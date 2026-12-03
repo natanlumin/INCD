@@ -42,8 +42,8 @@ cells and 30 vector cells all valued, every EM source logged and cited, no dashe
 4. **Cells follow the owner entries.** Every value is read from the threat's own "applies to" line, label and
    evidence; where the entry is silent the cell is ne. No new threat evidence is introduced; the six new
    sources (EM-01 to EM-06) serve the emerging outlook only.
-5. **Research cut-off.** Written to 12 October 2026 from the start. The EM sources were read on 3 December,
-   and each supports only a fact published before the cut-off; their publication dates are in the log.
+5. **Research cut-off.** Written to 12 October 2026 from the start, moved to 3 December 2026 with the
+   whole report; the E3 basis was re-checked on the 3 December pulls (71 per cent) and no cell changed.
 
 ## Hand-offs
 

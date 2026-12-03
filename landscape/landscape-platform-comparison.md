@@ -7,7 +7,7 @@ the foundation paper (`six-tests-foundation.md`, §2.1) gave as an unsourced exa
 a source identifier that resolves in the source log (§5). Satisfies the landscape Jira item (platform
 comparison with dated sources; taxonomy table to be frozen with Dan before S2).
 
-**Research cut-off and access date: 2026-10-06.** All pages were fetched live on that date; the
+**Research cut-off and access date: 2026-12-03** (first read 2026-10-06). All pages were fetched live on that date; the
 source log records the page title, the date or version shown on the page, and what was verified.
 Sources after the cut-off are not admitted except by addendum (citation policy rule 5).
 

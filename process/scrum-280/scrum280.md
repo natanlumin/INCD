@@ -1,6 +1,6 @@
 # SCRUM-280: repositories, hosting platforms and the model taxonomy
 
-Version 1, 8 October 2026. Access date 6 October 2026, before the research cut-off of 12 October 2026; Together AI and Docker Hub added 8 October 2026.
+Version 1, 8 October 2026. Access date 6 October 2026, re-read 3 December 2026, the research cut-off; Together AI and Docker Hub added 8 October 2026.
 
 Section 1 is the drafted subsection on repositories and hosting platforms, with the platform comparison
 in Table 1 to Table 3. Section 2 is the segmentation of model types against artefact formats, with the

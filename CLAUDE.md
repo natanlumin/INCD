@@ -39,16 +39,15 @@ follow on every change.
   or maintainer, never "vendor".
 - **model type** is the input and output pair, rows by output (generative, classification, embedding);
   input and output modality are qualifiers.
-- **Research cut-off 12 October 2026** (style guide §2.4): the as-of date of the evidence, one for the
-  whole report. Sources read earlier keep their access dates (landscape: 6 October 2026).
+- **Research cut-off 3 December 2026** (style guide §2.4; moved from 12 October 2026 by the December
+  refresh): the as-of date of the evidence, one for the whole report. Sources keep their own access dates.
 - **Identifiers** are defined once, in the owner table listed in `governing/ids.md`; short labels too.
-  THR-4 (SCRUM-293) is not written: T1 to T21 are re-keyed when it is.
+  THR-4 (SCRUM-293) is drafted (tentative); T1 to T21 kept their numbers, no re-key.
 
 ## Pending
 
-- A refresh to a December cut-off may be wanted, to raise around 6 to 7 December 2026: re-pull the index
-  (`process/scrum-286/development/pull_*.py`), re-read the volatile landscape sources, carry the numbers
-  through, then move the cut-off for the whole report at once. Not to be started unasked.
+- The December refresh is done (3 December 2026): index re-pulled, volatile sources re-read, numbers carried
+  through, cut-off moved for the whole report. A later refresh follows the same steps (`process/scrum-286/development/pull_*.py`).
 - This repository is the report's knowledge base. Claude does not update the Google Doc and does not produce
   paste lists for it unasked (`process/report-draft-sync/` keeps the earlier ones). Dan's reviews run in
   parallel and never block the next item.

@@ -1,6 +1,6 @@
 # Threats against model types and formats: the applicability matrix and the emerging outlook
 
-Version 1, tentative, 3 December 2026. Research cut-off 12 October 2026 (SCRUM-281, section 2.4). The scale
+Version 1, tentative, 3 December 2026. Research cut-off 3 December 2026 (SCRUM-281, section 2.4). The scale
 and every cell are proposed, pending Dan (THR-4 is his item); the threats and their evidence are those of
 the supply-chain document and SCRUM-288, unchanged.
 

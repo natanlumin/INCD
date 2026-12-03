@@ -14,8 +14,8 @@ here belongs there.
 | `skeleton/` | the INCD table of contents, v0.2 of 12 September 2026. The target structure; the oracle for where everything goes | reference, not ours to edit |
 | `governing/` | the style guide: glossary, citation policy and source-quality bar, figure and table style, the English QA passes | agreed; to be posted to the shared workspace |
 | `foundation/` | the theory. The six-tests foundation paper, its two earlier editions, the content-organization master, the open-weight ecosystems document, and `demonstration-terms.md`, the six-tests and doors vocabulary moved out of the glossary on 2026-10-07 | content agreed |
-| `landscape/` | the sourced landscape research: platform comparison, producers, taxonomy evidence, source log | research read 2026-10-06, before the cut-off 2026-10-12 |
-| `landscape/serving-and-compiled-artefacts.md` | the layer between the file and the answer: inference servers, build toolchains, compiled engines, and the reader-facing passage explaining them | research read 2026-10-06, before the cut-off 2026-10-12 |
+| `landscape/` | the sourced landscape research: platform comparison, producers, taxonomy evidence, source log | research read 2026-10-06, re-read 2026-12-03, at the cut-off 2026-12-03 |
+| `landscape/serving-and-compiled-artefacts.md` | the layer between the file and the answer: inference servers, build toolchains, compiled engines, and the reader-facing passage explaining them | research read 2026-10-06, before the cut-off 2026-12-03 |
 | `report-sections/` | text meant to enter the report, named by its skeleton number; filled at assembly. Its README says where each drafted subsection currently lives | empty; 3.1 and 3.2 drafted in `process/scrum-280/scrum280.md` |
 | `process/` | Jira item drafts and decision sheets, one folder per item, named by Jira number: `scrum-281/` (style guide and glossary), `scrum-280/` (platforms and taxonomy), `scrum-284/` (lifecycle assessment framework), `scrum-286/` (ecosystem quantification), `huggingface/` (4.2 supply-chain threats), `scrum-288/` (THR-3), `scrum-289/` (ASM-2), `scrum-290/` (ASM-3), `scrum-293/` (THR-4), `scrum-294/` (ADV-2), `scrum-295/` (THR-5); each with its subtask texts and its deliverable or working file; `scrum-280/development/` holds that item's superseded working files | see the map below |
 | `lay-package/` | the customer-facing explainer, cards, map, concept notes and writing brief | done |
@@ -27,7 +27,7 @@ Where the material answers a section of the report, and where it does not yet.
 | Skeleton section | Covered by | State |
 |---|---|---|
 | 2.1 Scope and definitions | `foundation/open-weight-ecosystems.md`, `governing/` glossary | have |
-| 2.4 Evidence standards and research cut-off | `governing/` citation policy; cut-off 2026-10-12 (style guide §2.4) | have |
+| 2.4 Evidence standards and research cut-off | `governing/` citation policy; cut-off 2026-12-03 (style guide §2.4) | have |
 | 3.1 Repositories and hosting platforms | `process/scrum-280/scrum280.md` section 1 (Tables 1 to 3), `landscape/` | drafted |
 | 3.2 Model types, tasks and artefact formats | `process/scrum-280/scrum280.md` section 2: Table 4 (rows and columns), Table 6 (evidence per cell), Table 7 (model types by input and output) | rows fixed by glossary v1.4; cell values pending Dan (freeze questions 1 and 2) |
 | 3.3 Release trends and ecosystem growth | `process/scrum-286/scrum286.md` section 1 | drafted; pending Lior and Dan |
@@ -54,7 +54,7 @@ Where the material answers a section of the report, and where it does not yet.
   Never edit a paper to fit the master. Every change to a document carries its own justification.
 - **Sources.** Every factual claim resolves to a dated source of a declared class. A claim with no
   source is marked *not established* and is never inferred from a neighbouring case.
-- **Research cut-off 12 October 2026** (style guide §2.4): the as-of date of the report's evidence. A source
+- **Research cut-off 3 December 2026** (style guide §2.4): the as-of date of the report's evidence. A source
   read later is admitted only for a fact that predates it; a refresh moves the cut-off for the whole report at once.
 - **Theory text carries no results, no numbers and no file references.** Results are quoted only from
   the latest runs, and only in technical sections.

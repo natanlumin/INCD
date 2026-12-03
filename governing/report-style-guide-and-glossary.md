@@ -162,7 +162,7 @@ well it is supported: by a source, by a weaker source, or by the authors' judgem
 
 ### 2.4 Research cut-off
 
-The research cut-off is **12 October 2026**, the date of the repository index pulls. It is the as-of date
+The research cut-off is **3 December 2026**, the date of the repository index pulls. It is the as-of date
 of the report's evidence, not the date the report is written or published: every statement of what is
 current (a release, a licence, a service, a tool version, a count) holds on that date. Each source keeps its
 own access date in the log, on or before the cut-off. A source read after the cut-off is admitted only for a

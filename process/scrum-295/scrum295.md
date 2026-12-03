@@ -214,8 +214,8 @@ Availability is the glossary's three states (SCRUM-281, section 1.4), decided by
    (SCRUM-281, "not established").
 3. Where a control has several tools or several markers, TA takes the best tool; every other criterion takes
    the lowest level its markers support.
-4. Markers are those in force on 12 October 2026, the research cut-off (SCRUM-281, section 2.4). They were
-   read on 19 November 2026 for K1 to K31 and 3 December 2026 for K32 to K35, each source's row in the logs
+4. Markers are those in force on 3 December 2026, the research cut-off (SCRUM-281, section 2.4). They were
+   read on 19 November 2026 for K1 to K31 (re-read 3 December 2026) and 3 December 2026 for K32 to K35, each source's row in the logs
    giving the date it was read; a release published after the cut-off is replaced by the last one before it. Tool grades are
    those of SCRUM-290, Table 9; a tool not in that table is graded here on its scale (SCRUM-290, section 1.3)
    from the release record cited.
@@ -287,7 +287,7 @@ applies to, whether it can be used in possession or by proxy (Part 1.3), and wha
 control does not do, or the threat it leaves open. The missing column is filled for every row. Rows are
 grouped by control category, in the order of Part 1.2.
 
-**Table 4. Control inventory** (markers as in force on 12 October 2026, the research cut-off; K1 to K31 scored 19 November 2026, K32 to K35 on 3 December 2026; scores as in Table 3, written EB-DR-TA-FB-OC = total)
+**Table 4. Control inventory** (markers as in force on 3 December 2026, the research cut-off; K1 to K31 scored 19 November 2026, K32 to K35 on 3 December 2026; scores as in Table 3, written EB-DR-TA-FB-OC = total)
 
 | # | Control | Maturity score | Lifecycle stage | Threats addressed | Availability | Model type | Access | Missing |
 |---|---|---|---|---|---|---|---|---|
@@ -533,9 +533,9 @@ The sources this document adds. Each row gives:
   paper at an accepted venue, or a preprint labelled as such.
 - **Source** and **URL**: what was read and where.
 - **Verified**: what was checked in it, and the statement the citation rests on. Every row was read on the
-  scoring date of the controls that cite it: CT-01 to CT-07 on 19 November 2026, CT-08 to CT-14 on 3 December
+  scoring date of the controls that cite it: CT-01 to CT-07 on 19 November 2026 (re-read 3 December 2026), CT-08 to CT-14 on 3 December
   2026. The project and specification records are dated by the release or version in force on the research
-  cut-off, 12 October 2026.
+  cut-off, 3 December 2026.
 
 | ID | Class (SCRUM-281) | Source | URL | Verified |
 |---|---|---|---|---|

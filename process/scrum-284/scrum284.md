@@ -1,6 +1,6 @@
 # SCRUM-284: the lifecycle assessment framework
 
-Version 1, 12 October 2026. Research cut-off and access date 12 October 2026.
+Version 1, 12 October 2026. Access date 12 October 2026; research cut-off 3 December 2026.
 
 Section 1 is the drafted subsection for the skeleton's 6.1, with the figure and the summary tables. The full
 stage tables, one question table and one evidence inventory per stage, are in `stage-tables.md` and enter
@@ -134,7 +134,7 @@ control assessed with the model, not a method that assesses it.
 ## 3. Source log
 
 Platform-prefixed citations (HF-, CG-) resolve to the SCRUM-280 log, section 3 of `../scrum-280/scrum280.md`,
-access date 6 October 2026, research cut-off 12 October 2026. Entries added by this item:
+access date 3 December 2026 (first read 6 October 2026), research cut-off 3 December 2026. Entries added by this item:
 
 | ID | Source | URL | Date or version on page | Verified |
 |---|---|---|---|---|
