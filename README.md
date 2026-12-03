@@ -72,10 +72,10 @@ Where the material answers a section of the report, and where it does not yet.
    described as a mirror, GitHub Models listed as live when it was retired on 30 July 2026, Kaggle
    credited with file hashes, and the producers table behind on Cohere and Gemma. Either the document
    is corrected or it stays frozen and `landscape/` carries the corrections.
-3. **Duplication.** The foundation's section 2 and the ecosystems document are word for word the same,
-   about 2,100 words, both tables included. Either the foundation keeps section 2 to stand alone as a
-   paper and one of the two is declared canonical so edits flow one way, or the two example tables
-   come out of the foundation, since those are the parts that go stale.
+3. **Duplication.** Settled 3 December 2026: the ecosystems document is the canonical account; the
+   foundation's section 2 keeps its framing (possession and proxy) and a summary of the parts, citing the
+   ecosystems document by title. Every line removed from the foundation was checked to exist in the
+   ecosystems document. The four claims of decision 2 now live in the ecosystems document only.
 4. **One vocabulary, two words.** The ecosystems document says *open-weight model*; the style guide
    says *open-source model*. This may be deliberate rather than drift: the report INCD commissioned is
    titled "Securing Open-Source AI Models", while *open-weight* is the more precise term for a file
