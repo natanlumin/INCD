@@ -160,3 +160,11 @@ well it is supported: by a source, by a weaker source, or by the authors' judgem
 | emerging | supported only by a labelled preprint, by a single party's statement about itself, or by extending a measured result to a case that was not itself run, which the sentence then says |
 | forecast | the authors' assessment, dated; kept apart from established findings |
 
+### 2.4 Research cut-off
+
+The research cut-off is **12 October 2026**, the date of the repository index pulls. It is the as-of date
+of the report's evidence, not the date the report is written or published: every statement of what is
+current (a release, a licence, a service, a tool version, a count) holds on that date. Each source keeps its
+own access date in the log, on or before the cut-off. A source read after the cut-off is admitted only for a
+fact that already held on the cut-off date. A change after it goes into a new version of the report with its
+own cut-off, applied to the whole report at once, never into this one.

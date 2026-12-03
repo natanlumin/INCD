@@ -68,7 +68,7 @@ Table 10; every Qn.k and en.k used is in the annex, Table 12; no em or en dashes
 ## Decisions
 
 1. **Evaluation date** is the day versions and licences were read from the tools' release records:
-   18 November 2026. This is later than the research cut-off (6 October 2026); the cut-off governs the
+   18 November 2026. This is later than the research cut-off (12 October 2026); the cut-off governs the
    literature, the evaluation date governs the versions. Settled: the DoD asks only that the evaluation date be stated.
 2. **Scope: tools with a public version and licence.** Commercial services publish neither a version nor
    their method; they are named only where the platform documents them (Hub scanners C6, C7) and are not

@@ -134,7 +134,7 @@ control assessed with the model, not a method that assesses it.
 ## 3. Source log
 
 Platform-prefixed citations (HF-, CG-) resolve to the SCRUM-280 log, section 3 of `../scrum-280/scrum280.md`,
-research cut-off 6 October 2026. Entries added by this item:
+access date 6 October 2026, research cut-off 12 October 2026. Entries added by this item:
 
 | ID | Source | URL | Date or version on page | Verified |
 |---|---|---|---|---|

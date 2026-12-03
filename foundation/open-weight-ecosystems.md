@@ -71,7 +71,7 @@ the long tail.
 
 The table below is an example snapshot of the producer landscape. Every cell is a dated factual
 claim that changes as licences and endpoints change; the cells were checked against the producers'
-published pages on 2026-10-06, the research cut-off. It is given here to show the shape of the
+published pages on 2026-10-06, before the research cut-off of 12 October 2026. It is given here to show the shape of the
 information an organisation needs, and a full landscape report carries the sourced version, release by
 release. Where a producer's releases sit under different licences, the row says so.
 
@@ -330,7 +330,7 @@ publisher's reputation, rather than something the ecosystem supplies.
 ## Bibliography
 
 Source class, per the report's citation policy: S4, platform, producer and maintainer documentation,
-unless marked otherwise. Access date 2026-10-06, the research cut-off. Every link was fetched on that
+unless marked otherwise. Access date 2026-10-06, before the research cut-off of 12 October 2026. Every link was fetched on that
 date; final addresses, page titles and dates are captured in the landscape source log. Redirects found:
 the SGLang documentation to docs.sglang.io, llama.com to dev.meta.ai, ai.google.dev/gemma pages to
 deepmind.google, cloud.google.com documentation to docs.cloud.google.com, and the learn.microsoft.com

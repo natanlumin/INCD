@@ -18,6 +18,7 @@ rubric is his to define.
 | 8 | Header: version 1.4, change note | bookkeeping |
 | 9 | §1.x open-source model: the definition states that open-weight model means the same and is interchangeable in sources; open-source model is used throughout; "open-weight model" and "open model" added to the avoid column | one term for the report's title concept; settles README open decision 4 (Natan, 3 December 2026) |
 | 10 | abliterated model confirmed as the only term; "stripped fork" retired from the ecosystems document, the master and the lay package | abliteration is the term the sources use (Natan, 3 December 2026) |
+| 11 | new §2.4 Research cut-off: 12 October 2026, the as-of date of the report's evidence; later sources only for facts that predate it; a refresh moves the cut-off for the whole report | one anchor for the report, matching the index pulls and the report draft (Natan, 3 December 2026) |
 
 Applied to `governing/report-style-guide-and-glossary.md` and to `scrum281.md` here. The copy in the
 shared workspace package (`sabre/docs/`) is not yet updated.
