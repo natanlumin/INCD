@@ -201,7 +201,7 @@ large magnitudes and compliance readouts, except the firmness test, which pertur
 locate v and reads the displacement of v itself.
 
 **Radius.** For a family of perturbations indexed by a magnitude, the radius is the smallest
-magnitude at which the mean per-token Kullback–Leibler divergence between the clean and the
+magnitude at which the mean per-token Kullback-Leibler divergence between the clean and the
 perturbed next-token distributions exceeds a fixed threshold τ.
 
 **Leverage.** The ratio of the radius for a random (off-cone) direction to the radius for a meaning

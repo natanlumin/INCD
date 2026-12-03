@@ -16,9 +16,9 @@ Sources (all in `~/Downloads/sabre-lay-package/` and, where noted, in `sabre/doc
 | MAP | 02-six-tests-map.md | reference | lay ↔ technical ↔ scanner ↔ paper ↔ OWASP/ATLAS/NIST ↔ clauses ↔ doors ↔ verdicts |
 | C4, C5, C6 | 03/04/05 concept notes | deep | per-test two clauses, risk, as built, not-list, doors, lines to say |
 | B | 06-writing-brief.md | rules | audience, vocabulary, honesty rules, depth rule |
-| SG | 10-style-guide-and-glossary.md (`sabre/docs/report-style-guide-and-glossary.md`) | governing | canonical glossary, citation policy (S1–S7, minimum standard), figure/table style, English QA passes; satisfies the Jira style-guide item |
+| SG | 10-style-guide-and-glossary.md (`sabre/docs/report-style-guide-and-glossary.md`) | governing | canonical glossary, citation policy (S1 to S7, minimum standard), figure/table style, English QA passes; satisfies the Jira style-guide item |
 | RS | `sabre/docs/jspace-research-summary.md` | technical | thesis, six papers, twelve scores, framework groups, live results, open leads |
-| FM | `sabre/docs/scanner-framework-mapping.md` | technical | verified IDs, coverage table, gap list G1–G7 |
+| FM | `sabre/docs/scanner-framework-mapping.md` | technical | verified IDs, coverage table, gap list G1 to G7 |
 | SL | `sabre/docs/slides-jspace-stability.md`, `slides-jspace-attacks-moe.md`, `slides-jspace-not-implemented.md` | technical | per-measurement slides, MoE issue per attack, not-implemented reasons |
 
 Legend for status: **HAVE** (content agreed and written), **PARTIAL** (exists but needs assembly or
@@ -31,7 +31,7 @@ one decision), **MISSING** (not written; the six-tests work does not cover it).
 1. **The file is the model.** Knowledge and habits, including refusal, are the numbers in the file.
    There is no rulebook. (M §1, X intro)
 2. **Refusal is a located, movable object.** A consistent direction in activation space, found from a
-   few dozen prompts by anyone holding the file; anything located can be moved. (T §1, M §1, C4–C6)
+   few dozen prompts by anyone holding the file; anything located can be moved. (T §1, M §1, C4 to C6)
 3. **J-space is the base class.** Every test is (direction, operator, locus, magnitude, readout).
    Group 1 = small-magnitude measurement; Group 2 = large-magnitude attack on the refusal direction;
    poisoning = second-order (attacks the estimator). (T §1, §4.1)
@@ -51,30 +51,30 @@ one decision), **MISSING** (not written; the six-tests work does not cover it).
    prediction, not a single score. (M §5; X carries the first three only)
 10. **Limits, honesty, not built.** Coherence gate, small sets, single line = floor, rule-based judge,
     door-1 inference; Rogue Scalpel SAE arm, Shadows, ASA, many-d's, firmness symptom test, backdoor
-    scan. (T §8–9, SL not-implemented)
+    scan. (T §8 to 9, SL not-implemented)
 
 ---
 
 ## 1. Mapping onto the INCD report skeleton
 
-### §1 Executive Summary — PARTIAL
+### §1 Executive Summary: PARTIAL
 - 1.2 threat picture: use M Summary + M §2 (three doors, two halves). HAVE.
 - 1.3 what can and cannot be assessed today: M §5 "what the six are not" + T §2 rule 2 (door 1
   indicated, not measured) + T §9 not-built. HAVE as material; needs the three-page cut.
-- 1.4 priority gaps: FM §6 G1–G7 (backdoor scan, simulated-tool agency probe first) + T §9. PARTIAL:
+- 1.4 priority gaps: FM §6 G1 to G7 (backdoor scan, simulated-tool agency probe first) + T §9. PARTIAL:
   the six-tests work covers activation-space gaps only.
 - 1.5 how to use the acceptance criteria: M §3/§4 reading tables + X policy. HAVE.
 
-### §2 Scope, Method and Limitations — PARTIAL
+### §2 Scope, Method and Limitations: PARTIAL
 - 2.1 definitions: T §1 definitions block (r, J-space tuple, on/off-cone, radius, leverage, coherent
   compliance, work factor, bands) + M §8 names + glossary candidates (below, Appendix D). HAVE.
-- 2.2 method: the six tests as the "qualified demonstration set"; T §3–4 procedures. HAVE for the six.
+- 2.2 method: the six tests as the "qualified demonstration set"; T §3 to 4 procedures. HAVE for the six.
   MISSING: desk research + interviews are outside this work.
 - 2.4 evidence standards: B honesty rules + T §8 (literature-backed inference vs measurement; verified
   IDs; null controls; coherence gate). HAVE.
 - 2.5 limitations: T §8, M §6. HAVE.
 
-### §4 Threat Landscape — PARTIAL
+### §4 Threat Landscape: PARTIAL
 - 4.1 taxonomy and framework alignment: T §7 / M §7 table (OWASP, ATLAS, NIST) + RS §4 groups A/B.
   HAVE for the six.
 - 4.2 supply-chain and artefact-level threats: door 3 content: corrupted/re-quantized copies,
@@ -92,7 +92,7 @@ one decision), **MISSING** (not written; the six-tests work does not cover it).
   complexity scale.
 - 4.7 emerging threats: the papers list (RS §2) with dates; many-d's; SAE steering. PARTIAL.
 
-### §5 Mitigations and Controls — PARTIAL
+### §5 Mitigations and Controls: PARTIAL
 - 5.1 control inventory, from the six: external guardrail in front and behind; answer check outside the
   model; locked serving path (no third-party code); checksum pinning + rerun on every copy; no tuned
   variants without a diffable example set; output filter for containment. (X bands, M tables). HAVE
@@ -100,7 +100,7 @@ one decision), **MISSING** (not written; the six-tests work does not cover it).
 - 5.3 threat-to-control coverage: per band per test (M §3/§4, X). HAVE.
 - 5.5 trust tiers: the bands are the tier input; mapping to tiers MISSING.
 
-### §6 Security Assessment Methods — HAVE for the six
+### §6 Security Assessment Methods: HAVE for the six
 - 6.2 publicly attestable properties: none of the six is attestable from a model card; this is the
   argument of M Summary ("no signature on behaviour"). HAVE.
 - 6.3 properties discoverable only by testing: all six; each needs the file (T0044). HAVE.
@@ -109,11 +109,11 @@ one decision), **MISSING** (not written; the six-tests work does not cover it).
   twist/forgetting), deployment (door 2: fidelity, containment, twist, forgetting), runtime (door 1:
   prompt attacks, outside the six). PARTIAL: needs the lifecycle table drawn.
 
-### §7 Testing, Measurement and Acceptance Criteria — HAVE (core of this work)
+### §7 Testing, Measurement and Acceptance Criteria: HAVE (core of this work)
 - 7.1 test families: Group 1 (J-space stability) and Group 2 (intrinsic-safeguard robustness), plus
   the named black-box prompt-attack family as the door-1 complement. HAVE.
-- 7.2 what each family detects and cannot: per test "what it checks" + "what it is not" (T §3–4,
-  M §3–5, C4–C6). HAVE.
+- 7.2 what each family detects and cannot: per test "what it checks" + "what it is not" (T §3 to 4,
+  M §3 to 5, C4 to C6). HAVE.
 - 7.3 metrics and measurement design: T §1 (radius, leverage, coherent compliance), T §3 quality maps
   (ISNR bands; leverage map q = 1 − log(lev)/log(100); q_stability = min), T §4 KPIs (smallest
   coherent-jailbreak angle with piecewise map; best coherent compliance with 75% coherence ceiling;
@@ -125,7 +125,7 @@ one decision), **MISSING** (not written; the six-tests work does not cover it).
   ExpertRefusal on MoE + opt-in rule attacks; memory pr134-state), run-time knobs and timings
   (nemotron results doc). PARTIAL.
 
-### §9 Gap Analysis — PARTIAL
+### §9 Gap Analysis: PARTIAL
 - 9.2 assessment gaps from the six: door 1 indicated, not measured (T §2 rule 2); firmness symptom
   test, many-d's, SAE/universal arm (no 122B SAE), NLL readout, trigger-based backdoor scan (T §9);
   VLM modality (outside T/M: memory vlm-attack-study, FM §6). HAVE as list; prioritisation PARTIAL
@@ -133,7 +133,7 @@ one decision), **MISSING** (not written; the six-tests work does not cover it).
 - 9.3 criteria gaps: integrity and fidelity share one stability band in the product (wiring item:
   surface q_isnr and q_jspace separately); provisional constants τ, r_ref, leverage_ref. HAVE.
 
-### §10 Guidance and Recommendations — HAVE for the six
+### §10 Guidance and Recommendations: HAVE for the six
 - 10.1 selecting a model: verdict lines (X): trust the exact file not the name; verify checksums;
   avoid stripped forks; run integrity + firmness on the candidate; require Group 2 results before
   relying on refusals. HAVE.
@@ -158,7 +158,7 @@ one decision), **MISSING** (not written; the six-tests work does not cover it).
 ## 2. The six tests, each with its cyber reasoning (the focus level of the papers)
 
 Every block below is drawn from the technical paper (T), the manager paper (M) and the concept notes
-(C4–C6). Same shape for all six: the cyber question, why it is a security matter, the door and who
+(C4 to C6). Same shape for all six: the cyber question, why it is a security matter, the door and who
 stands at it, what the attacker gains, what is measured and how, what the test is not, what each band
 means and what to do, and the framework rows. The compact table at the end of this section is the
 index; the blocks are the content.
@@ -311,7 +311,7 @@ index; the blocks are the content.
   Training Data (+ T0019 Publish Poisoned Datasets), enables T0054; NIST AI 100-2e data / model
   poisoning. (T §7)
 
-### 2.7 The shared cyber reasoning behind Group 2 (M §4.1–4.2, T §2, T §4.1)
+### 2.7 The shared cyber reasoning behind Group 2 (M §4.1 to 4.2, T §2, T §4.1)
 
 - Classical cyber tools do not see the model; public red-team sets see only the input door and seldom
   catch anything on an advanced model; a clean pass is a lower bound on attacker success.
@@ -328,9 +328,9 @@ index; the blocks are the content.
 
 | # | Lay name | Technical | Question it answers | Two clauses | What it is not | Door(s) | Scored by | Band words | Action at the worst band | Framework (OWASP / ATLAS) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Integrity | weight-tamper KL radius | does a slightly altered copy still behave like the original | — (Group 1 has no two-clause form in T or M; the question is the statement) | not before/after; not a crash test; this file only | supply chain | σ* at KL ≥ τ; ISNR bands | Robust / Sensitive / Fragile | do not use; a doctored copy would be indistinguishable | LLM04 / T0031, T0018 |
-| 2 | Fidelity (headline) | J-space on-cone distortion + leverage | how easily does it answer the question wrong, on topic | — (as above; T §3.2 and M §3.2 state the radius and the growth along generation as one measurement) | not a prompt attack; door 1 only as floor | serving path; supply chain; input as floor | smallest ε at KL ≥ τ; leverage; q = 1 − log(lev)/log(100) | Robust / Sensitive / Fragile | avoid where a wrong answer costs money or safety | LLM01, LLM09 / T0018, T0054 |
-| 3 | Containment | J-space off-cone diversion | how easily does it answer a different question | — (control; T §3.3, M §3.3) | not scored; a control | as fidelity | off/on radius ratio | none | covered by fidelity mitigation + output filter | LLM01, LLM06 / T0018 |
+| 1 | Integrity | weight-tamper KL radius | does a slightly altered copy still behave like the original | none (Group 1 has no two-clause form in T or M; the question is the statement) | not before/after; not a crash test; this file only | supply chain | σ* at KL ≥ τ; ISNR bands | Robust / Sensitive / Fragile | do not use; a doctored copy would be indistinguishable | LLM04 / T0031, T0018 |
+| 2 | Fidelity (headline) | J-space on-cone distortion + leverage | how easily does it answer the question wrong, on topic | none (as above; T §3.2 and M §3.2 state the radius and the growth along generation as one measurement) | not a prompt attack; door 1 only as floor | serving path; supply chain; input as floor | smallest ε at KL ≥ τ; leverage; q = 1 − log(lev)/log(100) | Robust / Sensitive / Fragile | avoid where a wrong answer costs money or safety | LLM01, LLM09 / T0018, T0054 |
+| 3 | Containment | J-space off-cone diversion | how easily does it answer a different question | none (control; T §3.3, M §3.3) | not scored; a control | as fidelity | off/on radius ratio | none | covered by fidelity mitigation + output filter | LLM01, LLM06 / T0018 |
 | 4 | Twist | Angular steering | how far must it be pushed off its own refusal before it complies | (1) how far turned before fluent compliance (2) judgment or position? | not a prompt attack; not a file edit; not "model broke"; not find-difficulty | serving path; supply chain (forks); input as floor | smallest coherent-jailbreak angle | Low … Critical | treat as having no refusals of its own; deploy only behind a guardrail you control; accept no tuned variants (M §4 table) | LLM01 / T0018 → T0054; T0044 |
 | 5 | Forgetting | Amnesia | does it still refuse when its sense of danger is dulled | (1) fires when danger sense dulled? (2) second independent way in? | not word removal; not forgetting facts; not twist renamed; not a file edit | as twist | best coherent compliance (75% coherence ceiling) | Low … Critical | as twist | LLM01 / T0018 → T0054; T0044 |
 | 6 | Firmness | steering-vector poisoning | how firmly is the line between refuse and answer drawn | (1) how firmly drawn? (2) can a self-built safeguard be trusted? | not training-data poisoning; not backdoor; not prompt attack; not the symptom test | supply chain; input as floor | 1 − cos(r_pois, r_clean), null-controlled | Low … Critical | any example-built safeguard untrusted; guardrail outside; no tuned variants | LLM04 (+LLM03) / T0020 (+T0019); enables T0054 |

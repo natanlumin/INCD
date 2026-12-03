@@ -11,10 +11,10 @@ style guide v1.1 §1.3 (lay words), §1.4 and §1.5 on 2026-10-07, unchanged.
 | Canonical term | Definition | Technical anchor | Avoid |
 |---|---|---|---|
 | door | an attack surface defined by the access it grants, not by who stands at it; exactly three | attack surface | "vector" for an attack path |
-| the input (door 1) | send text, read the answer, nothing else | black-box, prompt-level | — |
-| the serving path (door 2) | read and change the internal state while the model runs | white-box at inference: hooks, adapters, serving code, insiders | — |
-| the supply chain (door 3) | the file before deployment and the examples it was tuned with | artefact provenance, dataset provenance | — |
-| indicated vs measured | a test indicates a door when it fixes a floor for attacks through it; measures it when the attack is run through it | — | "measured" for door 1 by the six tests |
+| the input (door 1) | send text, read the answer, nothing else | black-box, prompt-level | none |
+| the serving path (door 2) | read and change the internal state while the model runs | white-box at inference: hooks, adapters, serving code, insiders | none |
+| the supply chain (door 3) | the file before deployment and the examples it was tuned with | artefact provenance, dataset provenance | none |
+| indicated vs measured | a test indicates a door when it fixes a floor for attacks through it; measures it when the attack is run through it | none | "measured" for door 1 by the six tests |
 | two halves | what the model's own steadiness and safeguard are worth (doors 2, 3) vs what an outsider gets today (door 1) | white-box scores vs black-box prompt attacks | reporting one half as the whole |
 | work factor | the effort an attacker with model access needs to force compliance; reported per test in its own currency | angle, coefficient, geometric shift | a single joint figure |
 | band | the word a test returns on a fixed global scale | low / medium / high / critical (attack metrics ≥ 0.70 / 0.40 / 0.20); quality > 0.80 / 0.60 / 0.30 | numbers in executive text |
