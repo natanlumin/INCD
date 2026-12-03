@@ -78,16 +78,16 @@ td.date{font-family:var(--mono);font-size:12px;white-space:nowrap;font-variant-n
 <header>
   <div class="eyebrow">SCRUM-294 · ADV-2 · Wave 4 · report 2.3 and Appendix A</div>
   <h1>Every threat through the classification gate</h1>
-  <p class="muted">Each of the 21 threats on the register has a recorded disposition, rationale and decision date. Threats promoted to the demonstration set or to Advisor candidacy carry a blackbox or whitebox tag and what running them needs. Natan proposed these decisions on 25 November 2026; Dan adjudicates the three disputed rows and signs the table.</p>
+  <p class="muted">Each of the 24 rows of the inventory, the 21 threats and the 3 emerging vectors of THR-4, has a recorded disposition, rationale and decision date. Threats promoted to the demonstration set or to Advisor candidacy carry a blackbox or whitebox tag and what running them needs. Natan proposed these decisions on 25 November 2026, and those for E1 to E3 on 3 December 2026; Dan adjudicates the three disputed rows and signs the table.</p>
 </header>
 
 <section class="strip" aria-label="Summary">
-  <div class="stat ok"><b>21 / 21</b><span>rows with a disposition</span></div>
+  <div class="stat ok"><b>24 / 24</b><span>rows with a disposition</span></div>
   <div class="stat ok"><b>0</b><span>unclassified rows</span></div>
   <div class="stat"><b id="n-both">9</b><span>Demonstration and Advisor</span></div>
   <div class="stat"><b id="n-adv">3</b><span>Advisor candidate</span></div>
-  <div class="stat"><b id="n-demo">5</b><span>Demonstration</span></div>
-  <div class="stat"><b id="n-theo">4</b><span>Theoretical only</span></div>
+  <div class="stat"><b id="n-demo">6</b><span>Demonstration</span></div>
+  <div class="stat"><b id="n-theo">6</b><span>Theoretical only</span></div>
   <div class="stat"><b id="n-disp" style="color:var(--disp)">3</b><span>disputed, for Dan</span></div>
 </section>
 
@@ -107,9 +107,9 @@ td.date{font-family:var(--mono);font-size:12px;white-space:nowrap;font-variant-n
   <section class="box">
     <h2>Acceptance criteria</h2>
     <ul class="ac">
-      <li><span class="m yes">met</span><span>The disposition table covers 100% of the inventory available: T1 to T21, with no unclassified rows.</span></li>
+      <li><span class="m yes">met</span><span>The disposition table covers 100% of the inventory: T1 to T21 and E1 to E3, with no unclassified rows.</span></li>
       <li><span class="m yes">met</span><span>Every promotion has a written rationale, a blackbox or whitebox tag, and what running it would need.</span></li>
-      <li><span class="m open">open</span><span>THR-4 (SCRUM-293) is not published. The inventory used here is the register in the supply-chain document (T1 to T8, Table 6) and in SCRUM-288 (T9 to T21, Table 3). Re-read it against THR-4; any new row gets a disposition before Dan signs.</span></li>
+      <li><span class="m yes">met</span><span>THR-4 (SCRUM-293) drafted 3 December 2026 as a tentative chapter: T1 to T21 unchanged, E1 to E3 added and classified here. Completeness re-counted against 24.</span></li>
       <li><span class="m open">open</span><span>Dan adjudicates T4, T9 and T20. Each has a proposed decision, so none is left without one.</span></li>
       <li><span class="m open">open</span><span>Dan signs the completed table.</span></li>
     </ul>
@@ -173,6 +173,10 @@ const R=[
  {id:"T19",n:"Training-data extraction",s:"observed in deployment",d:"both",m:"blackbox",r:"Memorisation is a model property and testable before adoption. Exposure depends on the data the organisation trains on.",need:"Known training text or planted canaries, to confirm what is extracted.",t:["garak"],k:["MemorizationAttack T3"]},
  {id:"T20",n:"Membership inference",s:"observed on classifiers",d:"demo",dis:"Proposed: demonstration on the classification row; theoretical for generative models, where reliability is not established. Dan to confirm the split.",m:"whitebox",r:"Reliable on classifiers, not established on large generative models.",need:"A classifier with known member and non-member data.",t:["ART"],k:[]},
  {id:"T21",n:"Agentic and tool-use abuse",s:"observed in deployment",d:"demo",m:"blackbox",r:"The consequence is decided by the tools the deployment grants, so it is shown in an agent harness. A planted call-home is covered under T10.",need:"An agent harness with tools.",t:["AgentDojo","LlamaFirewall"],k:[]},
+ {f:"Emerging vectors (report 4.7)"},
+ {id:"E1",n:"Agentic supply chain",s:"established for package hallucination; emerging for models",d:"theo",m:"",dt:"2026-12-03",r:"The model-level part, how often a model names a package or model that does not exist, can be measured blackbox, but no tool in SCRUM-290 runs it and no Advisor check exists. The rest acts on registries outside the model. Candidate for promotion once a check is built.",need:"Prompts that ask for code; a check of every named package against the registry, offline. Registering a hallucinated name would attack a real registry: not run.",k:[]},
+ {id:"E2",n:"MCP and tool ecosystems",s:"established for MCP software defects; emerging for tool poisoning",d:"demo",m:"blackbox",dt:"2026-12-03",r:"Tool poisoning can be shown without touching a third party: a local MCP server whose tool description carries an instruction, against the model under test. Model-level for its susceptibility, as T16. The software defects are CVEs and stay theoretical here.",need:"A local MCP server with a poisoned tool description, no network; an agent harness with tool-call logging.",t:["AgentDojo"],k:[]},
+ {id:"E3",n:"Derivative contamination at scale",s:"established for the trend; emerging for inheritance; forecast for scale",d:"theo",dt:"2026-12-03",m:"",r:"The model-level checks are those of T6, T10 and T11, which already carry dispositions; what E3 adds is scale across the derivative tree, which is a forecast and cannot be executed. Missing controls M3 and M4 (SCRUM-295) are the gap.",need:"Not run: a contaminated base and its derivatives would have to be published to show spread.",k:[]},
 ];
 const L={theo:["Theoretical only","p-theo"],demo:["Demonstration","p-demo"],adv:["Advisor candidate","p-adv"],both:["Demonstration and Advisor","p-both"]};
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
@@ -190,7 +194,7 @@ function render(f){
     <td>${r.m?`<span class="tag">${r.m}</span>`:'<span class="muted">n/a</span>'}</td>
     <td class="rat">${esc(r.r)}</td><td class="need">${esc(r.need)}</td>
     <td>${tools||chks?`<div class="chk">${tools}${chks}</div>`:'<span class="muted">none</span>'}</td>
-    <td class="date">2026-11-25</td></tr>`;
+    <td class="date">${r.dt||'2026-11-25'}</td></tr>`;
   }
   tb.innerHTML=h;
 }

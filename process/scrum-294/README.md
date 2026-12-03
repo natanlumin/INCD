@@ -7,14 +7,18 @@ cycle) and Appendix A (threat disposition table). Wave 4; blocked by ADV-1 (SCRU
 `adv2-disposition.html` is the disposition table, published at
 https://claude.ai/artifact/YGQLUH5WFXVUMu3pvjQoYd.
 
-## State on 25 November 2026
+## State on 3 December 2026
 
-- 21 of 21 register rows (T1 to T21) carry a disposition, rationale and decision date; zero unclassified.
-- Dispositions: 9 demonstration and Advisor, 3 Advisor candidate, 5 demonstration, 4 theoretical only.
-- Disputed, for Dan: T4, T9, T20, each with a proposed decision and an alternative.
+- 24 of 24 inventory rows carry a disposition, rationale and decision date; zero unclassified. The inventory is
+  THR-4's (SCRUM-293, drafted 3 December as a tentative chapter): T1 to T21 unchanged, plus the emerging
+  vectors E1 to E3, classified 3 December.
+- Dispositions: 9 demonstration and Advisor, 3 Advisor candidate, 6 demonstration (E2 added), 6 theoretical
+  only (E1, E3 added).
+- Disputed, for Dan: T4, T9, T20, each with a proposed decision and an alternative; THR-4's matrix cells are
+  now their evidence (SCRUM-293, Part 6).
 - Dan's signature: pending.
 
-## To redo when THR-4 (SCRUM-293) is generated
+## Done when THR-4 (SCRUM-293) was drafted (3 December 2026), kept for the record
 
 1. **Replace the inventory.** The table uses the register as it stands: T1 to T8 from
    `process/huggingface/hub-supply-chain-threats.md` (Table 6) and T9 to T21 from
@@ -26,3 +30,6 @@ https://claude.ai/artifact/YGQLUH5WFXVUMu3pvjQoYd.
 4. **Re-read the gate against ADV-1 (SCRUM-283).** The four dispositions and the three-condition promotion
    test are proposed here because ADV-1 is not in this repository.
 5. Then Dan adjudicates the disputed rows and signs.
+
+Steps 1 to 3 are done: THR-4 kept T1 to T21, so no row was re-keyed; E1 to E3 were added and classified, and
+the count is 24. Step 4 waits for ADV-1; step 5 for Dan.

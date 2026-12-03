@@ -22,7 +22,7 @@ tooling availability, false-positive burden, operational cost); Natan applies it
 | Control inventory table: control, maturity score, lifecycle stage, threats addressed, availability | Part 4, Table 4: thirty-five controls, one column each, plus model type and access | met |
 | The "missing" column is a required output | Table 4, "Missing" column, filled for every row; Part 5 for controls that do not exist | met |
 | Scoring reproducible by a third party from the rubric alone | Part 2.4 rules; Table 3 gives the marker behind every level; Part 6 scores K6 step by step; `check295.py` recomputes every total, band and availability | met |
-| Blocked by THR-4 | THR-4 not written; threats keyed to T1 to T21 as published, to be re-keyed when it is (decision 1) | worked around |
+| Blocked by THR-4 | THR-4 drafted 3 December as a tentative chapter (SCRUM-293): T1 to T21 unchanged; the emerging vectors E1 to E3 added to Table 4 (K4, K16, K22, K27, K28, K30, K34) and Table 5 (M3, M4) | met, tentative |
 | Dan reviews (0.5d) | subtask 5; the decisions for him are listed below | pending |
 
 Completion check run 3 Dec (`python3 check295.py`): Table 3 and Table 4 agree on all 35 rows; every total,
@@ -55,6 +55,7 @@ and re-running `check295.py` after rescoring the rows named.
 | S1 to S4; Qn.k; en.k; section M | SCRUM-284, stage tables | the lifecycle stage column; K25's category; the access column |
 | enforced, advisory, optional; C1 to C18; Table 4; Table 8 | supply-chain document, Part 3 and Part 6 | the DR criterion; the Hub's controls; missing controls M1, M10 |
 | T1 to T8 | supply-chain document | threats addressed |
+| E1 to E3 | SCRUM-293 | threats addressed by K4, K16, K22, K27, K28, K30, K34; missing controls M3, M4 |
 | T9 to T21; TH-nn | SCRUM-288 | threats addressed; evidence for K26 to K31, K34 |
 | P1 to P6; D1 to D5 | SCRUM-289 | properties a control rests on or tests |
 | maturity grades; Table 9; Table 10; TL-nn | SCRUM-290 | the TA criterion, and its scale for tools not in Table 9; missing controls M2, M4, M5, M6 |
@@ -62,7 +63,8 @@ and re-running `check295.py` after rescoring the rows named.
 
 ## Decisions
 
-1. **THR-4 is an outside input.** It is not written yet. The "threats addressed" column uses T1 to T21 as
+1. **THR-4 is an outside input.** Drafted 3 December 2026 as a tentative chapter; it keeps T1 to T21 and adds
+   E1 to E3, which this item now cites. The paragraph below records the position before it was written. The "threats addressed" column uses T1 to T21 as
    published in the supply-chain document and SCRUM-288; it is re-keyed when THR-4 is published, together
    with the ADV-2 table (SCRUM-294). Only that column depends on it.
 2. **The rubric is proposed, not defined.** The Jira gives the rubric to Dan. The task applies a full

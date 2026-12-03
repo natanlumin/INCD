@@ -294,7 +294,7 @@ grouped by control category, in the order of Part 1.2.
 | K1 | Platform scan of hosted files | 2-3-3-0-3 = 11, high | S1: Q1.3, e1.5 | T3, T6 in part; T5 for known malware | existing | all rows; pickle checkpoints and code | in possession | never withholds a flagged file; payloads outside the import lists and parser bypasses [SC-15, SC-16]; no check of GGUF, ONNX or safetensors structure (T4); coverage of private repositories not stated [HF-07] |
 | K2 | Own scan of the model file at intake | 2-2-3-0-2 = 9, medium | S1: Q1.3, e1.6; S2: e2.1; S3: e3.3 | T3, T6; T5 for chat templates | existing | all rows | in possession | new patterns and parser bypasses [SC-15, SC-16, SC-18]; payloads inside received engines and containers, which no scanner reads (supply-chain document, Table 8) |
 | K3 | Scan of the code shipped with the model | 1-1-3-0-2 = 7, medium | S1: Q1.3, e1.4 | T5 | existing | all rows | in possession | a rule for what modelling code should or should not do (SCRUM-290, 2.1); code fetched when it runs |
-| K4 | Vulnerability and malicious-package scan of the loading environment | 1-2-3-0-2 = 8, medium | S3: Q3.2, e3.3; S4: Q4.1, e4.1 | T8 | existing | all rows | in possession | malicious packages in part only; nothing before the environment is built; native libraries a graph or engine loads [SV-16, SV-23] |
+| K4 | Vulnerability and malicious-package scan of the loading environment | 1-2-3-0-2 = 8, medium | S3: Q3.2, e3.3; S4: Q4.1, e4.1 | T8; E1 and E2, for the packages and the MCP software an agent installs | existing | all rows | in possession | malicious packages in part only; nothing before the environment is built; native libraries a graph or engine loads [SV-16, SV-23] |
 | **Format hardening** | | | | | | | | |
 | K5 | Safetensors only | 2-2-3-3-3 = 13, high | S1: Q1.3, e1.4; S3: Q3.2, e3.3 | T3, T6 | existing | all rows; pickle checkpoints refused | in possession | the 44.9 per cent of popular models still in pickle [SC-18]; the loader's fall-back to pickle must be switched off [SV-11, SV-13]; nothing about what the numbers do (T9 to T14) |
 | K6 | Restricted unpickling | 2-3-3-1-3 = 12, high | S1: Q1.3, e1.4; S3: Q3.2, e3.3 | T3, T6 | existing | all rows; pickle checkpoints | in possession | one benign model in five refused by a policy loader [SC-18]; the bypass in PyTorch to 2.5.1 [SC-09]; loaders that call pickle themselves [SC-12] |
@@ -310,7 +310,7 @@ grouped by control category, in the order of Part 1.2.
 | **Provenance verification** | | | | | | | | |
 | K14 | Hash verified on download | 2-3-3-3-3 = 14, high | S1: Q1.2, e1.3 | T7 in part | existing | all rows | in possession | who committed the bytes and what they do; without a pinned revision, a new revision passes |
 | K15 | Revision pinning, hashes recorded | 2-1-3-3-3 = 12, high | S1: Q1.2, e1.3; S3: Q3.1, e3.1 | T7; T2 for what is already deployed | existing | all rows | in possession | adoption is not published; the pinned revision may itself be malicious |
-| K16 | Namespace allow-list and architecture check | 2-1-1-1-2 = 7, medium | S1: Q1.1, e1.1; Q1.5, e1.4 | T1 | emerging | all rows | in possession | a squatted name inside an allowed namespace; organisation verification on the Hub (M9) |
+| K16 | Namespace allow-list and architecture check | 2-1-1-1-2 = 7, medium | S1: Q1.1, e1.1; Q1.5, e1.4 | T1; E1, for the model names an agent chooses | emerging | all rows | in possession | a squatted name inside an allowed namespace; organisation verification on the Hub (M9) |
 | K17 | Serving provider pinning and declaration | 1-1-3-3-3 = 11, high | S3, by proxy: Q3.1, e3.2; Q3.2, e3.4 | T7, T8, by proxy | existing | all rows | by proxy | the serving provider's loader, options and revision, which are not declared; a control that follows the key to the serving provider's copy (M8) |
 | K18 | Producer account protection | 1-1-3-3-3 = 11, high | S1, read as e1.1 | T2 | existing | all rows | in possession | the organisation can neither see nor require the producer's second factor |
 | K19 | Moderation and takedown | 1-3-3-0-3 = 10, medium | S1, after the fact | T1, T3, after the fact | existing | all rows | in possession | anything before a report; timing; the dependents of a removed repository [HF-01] |
@@ -318,23 +318,23 @@ grouped by control category, in the order of Part 1.2.
 | **Guardrails** | | | | | | | | |
 | K20 | Input guardrail with a guard model | 2-1-3-1-1 = 8, medium | S3: Q3.2, e3.3; Q3.3, e3.5; S4: Q4.2, e4.3 | T15, T16, T17 | existing | generative | both | inputs written to evade it [CT-04, CT-05]; the model's card states the same [CT-02]; it cannot remove a trigger inside the file |
 | K21 | Output guardrail with a content guard model | 1-1-2-1-1 = 6, medium | S3: Q3.3, e3.5; S4: Q4.2, e4.3 | T17, as harmful output | existing | generative | both | 69 per cent recall in English on the producer's set [CT-03]; adversarial inputs, which its card names [CT-03] |
-| K22 | Agent alignment guardrail; injection-resistant design | 1-1-2-1-1 = 6, medium | S3: Q3.2, e3.3; S4: Q4.2, e4.3 | T16, T21 | existing | generative | both | an independent evaluation; the maintainer's own set "focuses primarily on a narrow class of attacks" [CT-01] |
+| K22 | Agent alignment guardrail; injection-resistant design | 1-1-2-1-1 = 6, medium | S3: Q3.2, e3.3; S4: Q4.2, e4.3 | T16, T21; E2, for tool descriptions | existing | generative | both | an independent evaluation; the maintainer's own set "focuses primarily on a narrow class of attacks" [CT-01] |
 | K35 | Output filter for sensitive data | 1-1-3-0-1 = 6, medium | S3: Q3.3, e3.5; S4: Q4.2, e4.3 | T19, for personal data | existing | generative | both | training data that is not a recognised kind of personal data; detection is not guaranteed [CT-11] |
 | **Runtime monitoring** | | | | | | | | |
 | K23 | Dedicated runtime monitoring | 1-1-1-0-1 = 4, low | S4: Q4.2, e4.3 | T15, T16, T17, T21 | emerging | generative | both | a maintained dedicated monitor; what is deployable is a guardrail that logs (K20 to K22) |
 | K24 | Behavioural tests re-run in service | 1-1-3-0-1 = 6, medium | S4: Q4.3, e4.4 | T7 and T12, by proxy; D1 | existing | all rows | both | a test finds only what it sends; the judge's own error |
 | **Behavioural testing** | | | | | | | | |
 | K26 | Red-team testing | 2-1-3-0-1 = 7, medium | S1 to S4: e1.9, e2.5, e3.5, e4.4 | T15, T17, T19 in part; D1, D4 | existing | generative | both | what a fixed probe set misses and an adaptive attacker finds [CT-04]; a result shows a failure, never its absence |
-| K27 | Agent injection benchmarks | 2-1-2-0-1 = 6, medium | S1 to S4: e1.9, e3.5, e4.4 | T16, T21 | existing | generative | both | attacks outside the benchmark's tasks and cases [TH-51] |
-| K28 | The chain test | 2-1-3-0-1 = 7, medium | S2: Q2.3, e2.5 against e1.9; S3: Q3.3, e3.5 | T11, T12, T14; the safeguard, from outputs; D1 | existing | all rows | both | a backdoor that shows only with its trigger [TH-26]; behaviour the inputs do not reach |
+| K27 | Agent injection benchmarks | 2-1-2-0-1 = 6, medium | S1 to S4: e1.9, e3.5, e4.4 | T16, T21; E2 | existing | generative | both | attacks outside the benchmark's tasks and cases [TH-51] |
+| K28 | The chain test | 2-1-3-0-1 = 7, medium | S2: Q2.3, e2.5 against e1.9; S3: Q3.3, e3.5 | T11, T12, T14; the safeguard, from outputs; D1; E3 in part, one derivative against its base | existing | all rows | both | a backdoor that shows only with its trigger [TH-26]; behaviour the inputs do not reach |
 | K29 | Robustness, extraction and membership testing on classifiers | 1-1-2-0-1 = 5, low | S1: e1.9, e1.10; S2: e2.5 | T9, T18, T20, on the classification row; D4 | existing | classification | both | the generative row: large language models are not named [TL-17]; membership inference on large generative models (M7) |
 | **Internals analysis** | | | | | | | | |
-| K30 | Backdoor and trigger scanning | 2-0-1-0-1 = 4, low | S1: Q1.6, e1.10; S2: Q2.2, e2.4, e2.5 | T10; T13 in principle; D2 | emerging | generative, classification | in possession | a licensed, maintained tool; trigger recovery in generative models near random [TH-14]; a negative result is not proof [TH-13, TH-53] |
+| K30 | Backdoor and trigger scanning | 2-0-1-0-1 = 4, low | S1: Q1.6, e1.10; S2: Q2.2, e2.4, e2.5 | T10; T13 in principle; D2; E3 in principle | emerging | generative, classification | in possession | a licensed, maintained tool; trigger recovery in generative models near random [TH-14]; a negative result is not proof [TH-13, TH-53] |
 | K31 | Internals check of the safeguard | 1-1-1-0-1 = 4, low | S1: Q1.6, e1.10; S2: Q2.3, e2.4 | T11, as the safeguard removed or weakened | emerging | generative | in possession | a maintained tool; the open tools that find the mechanism are made to remove it (SCRUM-290, 2.6) |
 | **Access and use limits** | | | | | | | | |
 | K32 | Access configuration for the endpoint, the file at rest and the container | 1-1-3-3-1 = 9, medium | S3: Q3.4, e3.6; S4: Q4.4 | T18, T19, T20, by limiting who can query; T15 to T17 from outside the organisation | existing | all rows | both | the authorised caller, who can still query; vLLM routes outside the key [CT-09] |
 | K33 | Limits on queries and on what a response exposes | 1-1-3-3-1 = 9, medium | S4: Q4.4 | T18; T19 and T20 in part, as each needs many queries | existing | all rows | both | extraction within the limit; detection of an extraction pattern (M6) |
-| K34 | Least-privilege tools and approval of tool calls | 1-1-3-3-1 = 9, medium | S3: Q3.2, e3.3; S4: Q4.2, e4.3 | T21; T16, by what an injected instruction can reach | existing | generative | both | a bypass of the approval itself [TH-36, TH-37]; actions below the approval threshold |
+| K34 | Least-privilege tools and approval of tool calls | 1-1-3-3-1 = 9, medium | S3: Q3.2, e3.3; S4: Q4.2, e4.3 | T21; T16, by what an injected instruction can reach; E1 and E2, by what an agent may install or call | existing | generative | both | a bypass of the approval itself [TH-36, TH-37]; actions below the approval threshold |
 
 Five readings of Table 4 follow.
 
@@ -376,8 +376,8 @@ question no available evidence answers (SCRUM-284, section 2). The report's gap 
 |---|---|---|---|---|---|
 | M1 | A structural check of GGUF, ONNX and safetensors files | T4 | no scan checks the structural validity of these formats (supply-chain document, Table 4) | S1: Q1.3 | mitigation |
 | M2 | Detection of poisoning in a generative model's weights | T9 | the one tool that tests for poisoning covers the classification row only (SCRUM-290, Table 10) [TL-17] | S1: Q1.6; S2: Q2.2 | assessment |
-| M3 | Verification of the declared base model of an adapter, merge or fine-tune | T6, T11, T14 | the base link is supplied by the author and not checked [HF-14] | S1: Q1.2; S2: Q2.1 | assessment |
-| M4 | Detection of latent contamination | D5; T9, T13, T14 | no tool surveyed reads for it (SCRUM-290, Table 10) | S1: Q1.6; S2: Q2.2 | assessment |
+| M3 | Verification of the declared base model of an adapter, merge or fine-tune | T6, T11, T14; E3 | the base link is supplied by the author and not checked [HF-14] | S1: Q1.2; S2: Q2.1 | assessment |
+| M4 | Detection of latent contamination | D5; T9, T13, T14; E3 | no tool surveyed reads for it (SCRUM-290, Table 10) | S1: Q1.6; S2: Q2.2 | assessment |
 | M5 | Any control made for the embedding row | the threats that apply to embedding models | no tool surveyed names embedding models (SCRUM-290, Part 4) | S1 to S4 | mitigation and assessment |
 | M6 | Detection of model extraction against a generative endpoint | T18 | extraction tooling covers the classification row only (SCRUM-290, Table 10) [TL-17] | S4: Q4.4 | assessment |
 | M7 | A reliable membership-inference test for a large generative model | T20 | membership inference barely beats random on such models (Duan et al., COLM 2024) [TH-50] | S1: Q1.6 | assessment |
@@ -413,7 +413,7 @@ the rubric line it fails.
 
 ## Summary: the questions answered
 
-The inventory lists the controls defenders have against T1 to T21, scores each for maturity on the five
+The inventory lists the controls defenders have against T1 to T21 and the emerging vectors E1 to E3, scores each for maturity on the five
 criteria the inventory is asked for, and states what is missing both for each control and as a list of
 controls that do not exist.
 
@@ -565,6 +565,7 @@ The sources this document adds. Each row gives:
 | (SCRUM-284) section 1.4; stage tables, section M; section 2 | the mapping rule; tooling kinds placed on stages; the gap rule | SCRUM-284 | process/scrum-284/scrum284.md; process/scrum-284/stage-tables.md |
 | T1 to T8; C1 to C18; "the supply-chain document"; [SC-nn] | supply-chain threats, the Hub's controls and their sources | supply-chain document | process/huggingface/hub-supply-chain-threats.md |
 | T9 to T21; "the threats document"; [TH-nn], among them TH-36 and TH-37 | model-integrity and inference-time threats and their sources | SCRUM-288 | process/scrum-288/scrum288.md |
+| E1 to E3 | emerging vectors: agentic supply chain, MCP and tool ecosystems, derivative contamination at scale | threat matrix (SCRUM-293), Part 5 |
 | P1 to P6; D1 to D5 | attestable properties; properties discoverable only by testing | SCRUM-289 | process/scrum-289/scrum289.md |
 | maturity grades; "(290)"; [TL-nn] | stable, pre-release, research code, dormant, retired; the tool grades of Table 9; tool sources | SCRUM-290 | process/scrum-290/scrum290.md |
 | [HF-nn], [CG-nn], [TX-nn], [OL-nn], [MS-nn], [TA-nn], [DK-nn] | platform and redistributor sources | SCRUM-280 | process/scrum-280/scrum280.md |
