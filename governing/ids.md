@@ -3,7 +3,8 @@
 Governing index, next to the style guide and glossary. Every identifier set and every short label used in
 the report is defined in exactly one place, its owner, and is quoted, never redefined, everywhere else. A
 document that uses an identifier from outside itself lists it in its own "Symbols from outside this
-document" table and points here or to the owner. A new set is added to this index before any chapter uses it.
+document" table and points here or to the owner. A new set is added to this index before any chapter uses it. `check_refs.py`, beside this file, reads the
+owner tables listed below; a new set needs a line there too.
 
 ## Identifier sets
 

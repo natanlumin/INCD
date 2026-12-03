@@ -20,6 +20,7 @@ follow on every change.
 ## Checks that must pass before committing report text
 
 - `python3 governing/check_terms.py` reports 0 candidate hits.
+- `python3 governing/check_refs.py` reports 0 errors (ids, short labels, source logs, symbol tables).
 - `python3 process/scrum-295/check295.py` passes after any change to the rubric or a score.
 - No em or en dashes anywhere; ranges are written "1 to 5".
 

@@ -61,6 +61,8 @@ Where the material answers a section of the report, and where it does not yet.
 - **Door 1 is indicated, never measured, by the six tests.**
 - **Identifiers are defined once.** `governing/ids.md` names the owner table of every identifier set (S, Qn.k,
   en.k, F, T, C, P, D, K, M, source ids) and every short label; other documents quote them and point there.
+  `python3 governing/check_refs.py` must report 0 errors: every id resolves to its owner table, no threat
+  number carries another threat's name, every cited source has a log row, and symbol tables name the right owner.
 - **Terms are checked, not remembered.** `python3 governing/check_terms.py` must report 0 candidate hits before
   report text is committed. Research files under `landscape/` keep their dated wording and are not checked.
 
