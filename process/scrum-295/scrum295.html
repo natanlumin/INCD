@@ -28,7 +28,7 @@ wrong. Its next question is what it can do about each one, and how far it can re
 </ul>
 </li>
 <li><strong>"A control exists" is not the same as "a control works".</strong><ul>
-<li>A scan that flags a file does not stop it being downloaded; a guard that blocks known attacks can be
+<li>A scan that flags a file does not stop it being downloaded; a guardrail that blocks known attacks can be
   evaded by an input written to evade it.</li>
 <li>A control that judges content raises false alarms; one that compares a recorded value raises none.</li>
 </ul>
@@ -113,7 +113,7 @@ rubric criteria are written EB, DR, TA, FB and OC, defined in Part 2. Sources ar
 this document's own and are listed in the source log; every other prefix is resolved in "Symbols from outside
 this document", after the source log.</p>
 <h2>Part 1. What counts as a control</h2>
-<h3>1.1 Control, tool and guard</h3>
+<h3>1.1 Control, tool, guardrail and guard model</h3>
 <ul>
 <li><strong>A control</strong> is "a protection a defender applies against a threat: existing, emerging or missing, and
   scored for maturity on evidence base, deployment reality, tooling, operational cost and false-positive
@@ -126,10 +126,12 @@ this document", after the source log.</p>
 <li><strong>A control is not a tool.</strong> The control is the protection, refusing pickle files for instance; a tool is
   one way to apply it. One control may have several tools, and some controls are a setting with no tool at
   all. The tools are compared in SCRUM-290; here each control takes the maturity grade of its best tool.</li>
-<li><strong>A guard is a control; the safeguard is not.</strong> The glossary separates the safeguard, "the model's own
-  refusal behaviour, trained in by its publisher, inside the file", from a guard, "a control placed around
-  the model, in front of or behind it" (SCRUM-281, section 1.3). The safeguard appears here only as a thing
-  a control checks, K28 and K31.</li>
+<li><strong>A guardrail is a control; the safeguard is not.</strong> The glossary separates the safeguard, "the model's own
+  refusal behaviour, trained in by its publisher, inside the file", from a guardrail, "a control layer placed
+  around the model, in front of it or behind it" (SCRUM-281, section 1.3). A guard model is one component a
+  guardrail may use, a classification model that judges an input or an output; Llama Guard 4 and Prompt
+  Guard 2 are guard models, and K20 and K21 are guardrails built on them. The safeguard appears here only as
+  a thing a control checks, K28 and K31.</li>
 <li><strong>How a platform-side control acts</strong> is taken from the supply-chain document, Part 3.1: <em>enforced</em>, the
   platform applies it to every repository; <em>advisory</em>, the platform applies it and nothing follows from the
   result; <em>optional</em>, someone must switch it on. These words feed the deployment-reality criterion.</li>
@@ -147,7 +149,8 @@ the model, which the lifecycle assessment framework asks about at deployment and
 <li><strong>Sandboxed loading</strong>: loading in an environment that limits what loading can reach.</li>
 <li><strong>Provenance verification</strong>: checking that the file is the revision chosen, from the account chosen,
    through the serving provider (SCRUM-281) chosen, at selection and again at each later stage.</li>
-<li><strong>Guards</strong> (guardrails): guards (SCRUM-281) in front of or behind the model.</li>
+<li><strong>Guardrails</strong>: guardrails (SCRUM-281) in front of or behind the model, and the guard models (SCRUM-281)
+   they use.</li>
 <li><strong>Runtime monitoring</strong>: reading, in service, what arrives and what leaves, and whether what was
    deployed has changed.</li>
 <li><strong>Behavioural testing</strong>: sending the model chosen inputs and judging its outputs.</li>
@@ -166,7 +169,7 @@ provenance verifiers (SCRUM-284, stage tables, section M).</p>
 detection, labelled as in the lifecycle assessment framework (SCRUM-284, stage tables, notation). Each stage
 holds questions, written Qn.k for the k-th question of stage n, and evidence items, written en.k. A control
 is placed at the stages whose questions it helps answer, through the evidence it produces or reads: a scan
-of the file at S1 produces e1.6 for Q1.3; a guard is configuration in e3.3 at S3 and is watched through e4.3
+of the file at S1 produces e1.6 for Q1.3; a guardrail is configuration in e3.3 at S3 and is watched through e4.3
 at S4 (SCRUM-284, section 1.4; stage tables, section M). The text of every question and evidence item cited
 is in the annex, Table 6.</p>
 <p>Table 4 also gives, for each control, two things the later sections need:</p>
@@ -247,7 +250,7 @@ better tooling, fewer false alarms, lower cost.</p>
 <li><strong>TA</strong> uses the maturity grades of the assessment-tooling document (SCRUM-290, section 1.3): stable,
   pre-release, research code, dormant, retired. A retired tool counts as no tool.</li>
 <li><strong>FB</strong> counts a refusal as a false positive when the thing refused is legitimate: a benign model a loader
-  cannot load, a benign input a guard blocks. A refusal by stated policy, such as refusing every pickle file,
+  cannot load, a benign input a guardrail blocks. A refusal by stated policy, such as refusing every pickle file,
   is not a judgement and scores 3; what the policy excludes is recorded in the "missing" column. A rate the
   control's producer or maintainer publishes about its own control scores 1 at most, as such a statement does
   for EB. FB 0 records that no rate is published, not that a rate is high: a reader comparing two controls
@@ -533,7 +536,7 @@ written "C" with their number, as in its Table 3.</p>
 <td>2: a tool on a schedule</td>
 </tr>
 <tr>
-<td><strong>Guards</strong></td>
+<td><strong>Guardrails</strong></td>
 <td></td>
 <td></td>
 <td></td>
@@ -543,8 +546,8 @@ written "C" with their number, as in its Table 3.</p>
 </tr>
 <tr>
 <td>K20</td>
-<td>Input classifier for prompt injection and jailbreaks</td>
-<td>2: evaluated across six guard systems, up to 100 per cent evasion (Hackett et al., LLMSec 2025) [CT-05]; detectors evaded at over 90 per cent by adaptive attacks (Nasr et al. 2025, preprint) [CT-04]</td>
+<td>Input guardrail with a guard model for prompt injection and jailbreaks</td>
+<td>2: evaluated across six guardrail detection systems, up to 100 per cent evasion (Hackett et al., LLMSec 2025) [CT-05]; detectors evaded at over 90 per cent by adaptive attacks (Nasr et al. 2025, preprint) [CT-04]</td>
 <td>1: available as tools [TL-23, CT-02]</td>
 <td>3: LlamaFirewall, stable (290)</td>
 <td>1: 1 per cent false-positive rate at 97.5 per cent recall, published by the producer only [CT-02]</td>
@@ -552,16 +555,16 @@ written "C" with their number, as in its Table 3.</p>
 </tr>
 <tr>
 <td>K21</td>
-<td>Output content classifier</td>
+<td>Output guardrail with a content guard model</td>
 <td>1: the producer's model card only [CT-03]</td>
 <td>1: available as tools [TL-22, CT-03]</td>
-<td>2: NeMo Guardrails, pre-release (290); the classifier models carry no grade</td>
+<td>2: NeMo Guardrails, pre-release (290); the guard models carry no grade</td>
 <td>1: 11 per cent false-positive rate in English on the producer's test set [CT-03]</td>
 <td>1: a 12-billion-parameter classifier in the path [CT-03]</td>
 </tr>
 <tr>
 <td>K22</td>
-<td>Agent alignment and tool-call guard; injection-resistant agent design</td>
+<td>Agent alignment and tool-call guardrail; injection-resistant agent design</td>
 <td>1: the maintainer's own evaluation, a preprint [CT-01]; the design study is a preprint [CT-07]</td>
 <td>1: available as tools [CT-01, CT-07]</td>
 <td>2: AlignmentCheck, called experimental by its maintainers [CT-01]</td>
@@ -1012,7 +1015,7 @@ grouped by control category, in the order of Part 1.2.</p>
 <td>anything about behaviour; it shows change, not harm</td>
 </tr>
 <tr>
-<td><strong>Guards</strong></td>
+<td><strong>Guardrails</strong></td>
 <td></td>
 <td></td>
 <td></td>
@@ -1024,7 +1027,7 @@ grouped by control category, in the order of Part 1.2.</p>
 </tr>
 <tr>
 <td>K20</td>
-<td>Input classifier guard</td>
+<td>Input guardrail with a guard model</td>
 <td>2-1-3-1-1 = 8, medium</td>
 <td>S3: Q3.2, e3.3; Q3.3, e3.5; S4: Q4.2, e4.3</td>
 <td>T15, T16, T17</td>
@@ -1035,7 +1038,7 @@ grouped by control category, in the order of Part 1.2.</p>
 </tr>
 <tr>
 <td>K21</td>
-<td>Output content classifier</td>
+<td>Output guardrail with a content guard model</td>
 <td>1-1-2-1-1 = 6, medium</td>
 <td>S3: Q3.3, e3.5; S4: Q4.2, e4.3</td>
 <td>T17, as harmful output</td>
@@ -1046,7 +1049,7 @@ grouped by control category, in the order of Part 1.2.</p>
 </tr>
 <tr>
 <td>K22</td>
-<td>Agent alignment guard; injection-resistant design</td>
+<td>Agent alignment guardrail; injection-resistant design</td>
 <td>1-1-2-1-1 = 6, medium</td>
 <td>S3: Q3.2, e3.3; S4: Q4.2, e4.3</td>
 <td>T16, T21</td>
@@ -1086,7 +1089,7 @@ grouped by control category, in the order of Part 1.2.</p>
 <td>emerging</td>
 <td>generative</td>
 <td>both</td>
-<td>a maintained dedicated monitor; what is deployable is a guard that logs (K20 to K22)</td>
+<td>a maintained dedicated monitor; what is deployable is a guardrail that logs (K20 to K22)</td>
 </tr>
 <tr>
 <td>K24</td>
@@ -1250,12 +1253,12 @@ grouped by control category, in the order of Part 1.2.</p>
   offered and their adoption is not published, so the organisation cannot tell from a model page whether its
   producer adopted them (supply-chain document, Part 3.3).</li>
 <li><strong>By proxy, the file-side controls drop out.</strong> Fourteen controls can be used by an organisation that holds
-  only a key: serving provider pinning, K17, the guards, runtime monitoring, behavioural testing and the
+  only a key: serving provider pinning, K17, the guardrails, runtime monitoring, behavioural testing and the
   access and use limits. Every control on the file itself, scanning, format hardening, signing, sandboxed
   loading, the hash checks and internals analysis, needs the file, as the lifecycle assessment framework finds
   for its test families (SCRUM-284, stage tables, section M).</li>
-<li><strong>A guard lowers attack success; it is not a boundary.</strong> The input guard has a published evasion by
-  inputs written against it [CT-04, CT-05], and the agent guard has only its maintainer's evaluation, on a set
+<li><strong>A guardrail lowers attack success; it is not a boundary.</strong> The input guardrail has a published evasion by
+  inputs written against it [CT-04, CT-05], and the agent guardrail has only its maintainer's evaluation, on a set
   the maintainer calls narrow [CT-01]. On known attacks both reduce success [CT-01]; against an adaptive
   attacker neither is shown to hold.</li>
 </ul>
@@ -1391,7 +1394,7 @@ controls that do not exist.</p>
 <li><strong>What counts as a control, and how are the controls grouped?</strong> A protection a defender applies against a
   threat (SCRUM-281), counted once whatever tools implement it, in ten control categories: the eight the
   inventory is asked about, artefact scanning, format hardening, signing and attestation, sandboxed loading,
-  provenance verification, guards, runtime monitoring and behavioural testing, then internals analysis, and
+  provenance verification, guardrails, runtime monitoring and behavioural testing, then internals analysis, and
   access and use limits (Part 1).</li>
 <li><strong>How is maturity scored?</strong> On five criteria, evidence base, deployment reality, tooling availability,
   false-positive burden and operational cost, each 0 to 3 by a published marker; the score is their sum, 0 to
@@ -1568,7 +1571,7 @@ stage, S1 to S4; k numbers the questions or items of that stage.</p>
 <tr>
 <td>e3.3</td>
 <td>S3 deployment</td>
-<td>readable: the serving software and its version, the container or engine contents, and the configuration around the model: system prompt, retrieval, tools, guards, serving settings</td>
+<td>readable: the serving software and its version, the container or engine contents, and the configuration around the model: system prompt, retrieval, tools, guardrails, serving settings</td>
 </tr>
 <tr>
 <td>e3.4</td>
@@ -1920,8 +1923,8 @@ stage, S1 to S4; k numbers the questions or items of that stage.</p>
 <td>governing/report-style-guide-and-glossary.md</td>
 </tr>
 <tr>
-<td>safeguard; guard</td>
-<td>the model's own refusal behaviour; a control around the model</td>
+<td>safeguard; guardrail; guard model</td>
+<td>the model's own refusal behaviour; a control layer around the model; the classifier model a guardrail may use</td>
 <td>SCRUM-281, section 1.3</td>
 <td>governing/report-style-guide-and-glossary.md</td>
 </tr>

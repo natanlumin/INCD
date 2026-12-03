@@ -41,14 +41,14 @@ and re-running `check295.py` after rescoring the rows named.
 | D3 | A false-positive rate published only by the control's producer or maintainer caps FB at 1, as such evidence caps EB at 1 | Table 2, FB levels 2 and 1 | K20 and K22, each 1 lower |
 | D4 | Bands stay at 11 and 6, stated as three equal spans of five points | Part 2.2 | none |
 | D5 | Glossary v1.4: deployment reality added to the control row; "emerging control" convention; new row control category | `governing/`, `process/scrum-281/glossary-changes-2026-12-03.md` | terms throughout |
-| D6 | A tenth category, access and use limits, so that the framework's Q3.4 and Q4.4 have controls; K32 to K34, and K35 under guards | Parts 1.2, 3, 4; CT-08 to CT-14 | new rows; Part 5 reading on T18 and T20 |
+| D6 | A tenth category, access and use limits, so that the framework's Q3.4 and Q4.4 have controls; K32 to K34, and K35 under guardrails | Parts 1.2, 3, 4; CT-08 to CT-14 | new rows; Part 5 reading on T18 and T20 |
 | D7 | Each missing control is named a mitigation gap (would prevent or limit) or an assessment gap (would detect or measure) | Part 5, Table 5 | M1 to M10 |
 
 ## Notation and content bound to the earlier items
 
 | In `scrum295.md` | Taken from | Used for |
 |---|---|---|
-| control; existing, emerging, missing; control category; gap, mitigation gap, assessment gap; safeguard and guard | SCRUM-281, sections 1.3 and 1.4, version 1.4 | the definition of a control; availability; categories; gap kinds; guards as controls |
+| control; existing, emerging, missing; control category; gap, mitigation gap, assessment gap; safeguard, guardrail, guard model | SCRUM-281, sections 1.3 and 1.4, version 1.4 | the definition of a control; availability; categories; gap kinds; guardrails as controls, guard models as their components |
 | producer; serving provider; in possession; by proxy | SCRUM-281, section 1.1 | the source wording; the access column |
 | generative, classification, embedding; pickle checkpoint, safetensors, GGUF, ONNX | SCRUM-281, section 1.2 | the model type column, for the control × model-type matrix of 5.3 |
 | Official, Research; established, emerging | SCRUM-281, sections 2.2 and 2.3 | the EB criterion |
@@ -58,7 +58,7 @@ and re-running `check295.py` after rescoring the rows named.
 | T9 to T21; TH-nn | SCRUM-288 | threats addressed; evidence for K26 to K31, K34 |
 | P1 to P6; D1 to D5 | SCRUM-289 | properties a control rests on or tests |
 | maturity grades; Table 9; Table 10; TL-nn | SCRUM-290 | the TA criterion, and its scale for tools not in Table 9; missing controls M2, M4, M5, M6 |
-| new ids CT-01 to CT-14 | this item | guard evaluations and evasions, gVisor, CaMeL; OWASP mitigations, vLLM and Hugging Face endpoint access, Presidio, MCP, Envoy, LangGraph |
+| new ids CT-01 to CT-14 | this item | guardrail and guard-model evaluations and evasions, gVisor, CaMeL; OWASP mitigations, vLLM and Hugging Face endpoint access, Presidio, MCP, Envoy, LangGraph |
 
 ## Decisions
 
