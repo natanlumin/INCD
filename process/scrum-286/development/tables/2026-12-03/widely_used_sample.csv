@@ -1,0 +1,1001 @@
+downloads_30d,model,task_tag,licence,base_model,datasets,card,derivative_kind
+156551592,sentence-transformers/all-MiniLM-L6-v2,sentence-similarity,True,True,True,True,quantised
+41698530,BAAI/bge-small-en-v1.5,feature-extraction,True,False,False,True,no typed relation
+37635195,BAAI/bge-m3,sentence-similarity,True,False,False,True,no typed relation
+30690053,openai-community/gpt2,text-generation,True,False,False,True,no typed relation
+24236070,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,sentence-similarity,True,False,False,True,no typed relation
+21332930,microsoft/Florence-2-base,image-text-to-text,True,False,False,True,no typed relation
+17654256,sentence-transformers/all-mpnet-base-v2,sentence-similarity,True,False,True,True,no typed relation
+17200741,Qwen/Qwen3-4B-Instruct-2507,text-generation,True,False,False,True,no typed relation
+15326433,BAAI/bge-large-en-v1.5,feature-extraction,True,False,False,True,no typed relation
+14108645,BAAI/bge-reranker-v2-m3,text-classification,True,False,False,True,no typed relation
+13545816,deepseek-ai/DeepSeek-V3.2,text-generation,True,True,False,True,fine-tune
+13211598,Qwen/Qwen3-14B,text-generation,True,True,False,True,fine-tune
+12643068,Qwen/Qwen3-0.6B,text-generation,True,True,False,True,fine-tune
+10468203,nomic-ai/nomic-embed-text-v1.5,sentence-similarity,True,False,False,True,no typed relation
+10161640,intfloat/multilingual-e5-small,sentence-similarity,True,False,False,True,no typed relation
+9212656,sentence-transformers/paraphrase-multilingual-mpnet-base-v2,sentence-similarity,True,False,False,True,no typed relation
+8651750,BAAI/bge-base-en-v1.5,feature-extraction,True,False,False,True,no typed relation
+8116701,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF,image-text-to-text,True,True,False,True,quantised
+7865934,intfloat/multilingual-e5-large,feature-extraction,True,False,False,True,no typed relation
+7835087,ibm-granite/granite-embedding-small-english-r2,feature-extraction,True,False,False,True,no typed relation
+6982741,Snowflake/snowflake-arctic-embed-l-v2.0,sentence-similarity,True,False,False,True,no typed relation
+6808346,Alibaba-NLP/gte-multilingual-base,sentence-similarity,True,False,False,True,no typed relation
+6332384,Qwen/Qwen3.8-27B-FP8,image-text-to-text,True,True,False,True,quantised
+5841918,unsloth/Qwen3.8-Flash-Next-GGUF,image-text-to-text,True,True,False,True,quantised
+5642127,zai-org/GLM-5.3-Flash,image-text-to-text,True,False,False,True,no typed relation
+5529521,Qwen/Qwen2.5-7B-Instruct,text-generation,True,True,False,True,fine-tune
+5503110,Qwen/Qwen3-Embedding-0.6B,feature-extraction,True,True,False,True,fine-tune
+5363812,Qwen/Qwen3-8B,text-generation,True,True,False,True,fine-tune
+5354462,Qwen/Qwen3.5-9B,image-text-to-text,True,True,False,True,fine-tune
+5330788,openai/gpt-oss-20b,text-generation,True,False,False,True,no typed relation
+5271584,unsloth/gemma-4-26B-A4B-it-GGUF,image-text-to-text,True,True,False,True,quantised
+5212868,facebook/opt-125m,text-generation,True,False,False,True,no typed relation
+5115737,Xenova/all-MiniLM-L6-v2,feature-extraction,True,True,False,True,quantised
+5096160,google/gemma-4-31B-it,image-text-to-text,True,True,False,True,fine-tune
+5007649,baidu/Unlimited-OCR,image-text-to-text,True,False,False,True,no typed relation
+4934658,intfloat/multilingual-e5-base,sentence-similarity,True,False,False,True,no typed relation
+4900175,ornith-ai/Ornith-1.5-9B-GGUF,text-generation,True,False,False,True,no typed relation
+4862336,unsloth/Inkling-2-Mini-GGUF,image-text-to-text,True,True,False,True,quantised
+4854633,Qwen/Qwen3.5-2B,image-text-to-text,True,True,False,True,fine-tune
+4835819,dphn/dolphin-2.9.1-yi-1.5-34b,text-generation,True,True,True,True,fine-tune
+4673144,huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF,image-text-to-text,True,True,False,True,quantised
+4634656,Qwen/Qwen3.8-27B,image-text-to-text,True,False,False,True,no typed relation
+4344410,thenlper/gte-small,sentence-similarity,True,False,False,True,no typed relation
+4327533,Qwen/Qwen2.5-1.5B-Instruct,text-generation,True,True,False,True,fine-tune
+4157054,SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF,image-text-to-text,True,True,False,True,quantised
+4092476,Qwen/Qwen3-32B,text-generation,True,False,False,True,no typed relation
+4009658,google/gemma-4-26B-A4B-it,image-text-to-text,True,True,False,True,fine-tune
+3831491,Qwen/Qwen3-VL-8B-Instruct,image-text-to-text,True,False,False,True,no typed relation
+3705693,meta-llama/Llama-3.1-8B-Instruct,text-generation,True,True,False,True,fine-tune
+3683195,ornith-ai/Ornith-1.5-35B-A3B-GGUF,text-generation,True,False,False,True,no typed relation
+3632602,Qwen/Qwen2.5-VL-7B-Instruct,image-text-to-text,True,False,False,True,no typed relation
+3500595,Arunavaonly/Bangla-twoclass-Sentiment-Analyzer,text-classification,True,True,False,True,fine-tune
+3398663,Qwen/Qwen2.5-0.5B-Instruct,text-generation,True,True,False,True,fine-tune
+3328524,ProsusAI/finbert,text-classification,True,False,False,True,no typed relation
+3301079,unsloth/Qwen3.6-35B-A3B-MTP-GGUF,image-text-to-text,True,True,False,True,quantised
+3219446,microsoft/wavlm-large,feature-extraction,False,False,False,True,no typed relation
+3214759,agentionai/Qwen3.8-Flash-Next-Gyro-GGUF,image-text-to-text,True,True,False,True,quantised
+3181247,Qwen/Qwen3-4B,text-generation,True,True,False,True,fine-tune
+3167501,distilbert/distilbert-base-uncased-finetuned-sst-2-english,text-classification,True,False,True,True,no typed relation
+3130884,cdiamond/Qwen3.8-27B-iMatrix-NVFP4-MTP-GGUF,image-text-to-text,True,True,False,True,quantised
+3090883,nvidia/Qwen3.6-35B-A3B-NVFP4,text-generation,True,True,False,True,quantised
+3014678,Qwen/Qwen3.5-4B,image-text-to-text,True,True,False,True,fine-tune
+2994542,Qwen/Qwen3.6-35B-A3B,image-text-to-text,True,False,False,True,no typed relation
+2954137,Qwen/Qwen3-VL-8B-Instruct-GGUF,image-text-to-text,True,True,False,True,quantised
+2774878,ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF,text-generation,True,True,False,True,quantised
+2753146,Qdrant/bge-small-en-v1.5-onnx-Q,sentence-similarity,True,False,False,True,no typed relation
+2719519,sentence-transformers/all-MiniLM-L12-v2,sentence-similarity,True,True,True,True,quantised
+2706223,unsloth/Qwen3.5-9B-GGUF,image-text-to-text,True,True,False,True,quantised
+2689962,Xenova/bge-base-en-v1.5,feature-extraction,True,True,False,True,quantised
+2530880,trl-internal-testing/tiny-Qwen3ForCausalLM,text-generation,False,False,False,True,no typed relation
+2479830,Qwen/Qwen3.6-35B-A3B-FP8,image-text-to-text,True,True,False,True,quantised
+2384637,lmstudio-community/Qwen3.8-27B-MLX-4bit,image-text-to-text,True,True,False,True,quantised
+2350261,byteshape/Qwen3.8-27B-GGUF,image-text-to-text,True,True,False,True,quantised
+2345565,Qwen/Qwen3-1.7B,text-generation,True,True,False,True,fine-tune
+2345158,cardiffnlp/twitter-roberta-base-sentiment-latest,text-classification,True,False,True,True,no typed relation
+2293659,intfloat/e5-small-v2,sentence-similarity,True,False,False,True,no typed relation
+2261981,vikhyatk/moondream2,image-text-to-text,True,False,False,True,no typed relation
+2231922,lmstudio-community/Qwen3.8-27B-MLX-6bit,image-text-to-text,True,True,False,True,quantised
+2230591,lmstudio-community/Qwen3.8-27B-MLX-8bit,image-text-to-text,True,True,False,True,quantised
+2202227,lmstudio-community/Qwen3.8-27B-MLX-5bit,image-text-to-text,True,True,False,True,quantised
+2194892,prism-ml/Ternary-Bonsai-2-9B-gguf,image-text-to-text,True,True,False,True,quantised
+2189876,huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF,image-text-to-text,True,True,False,True,quantised
+2157184,unsloth/gemma-4-12b-it-GGUF,image-text-to-text,True,True,False,True,quantised
+2151916,trl-internal-testing/tiny-Qwen2ForCausalLM-2.5,text-generation,False,False,False,True,no typed relation
+2124267,openai/gpt-oss-120b,text-generation,True,False,False,True,no typed relation
+2121200,turintech/gemma-4-E2B-it-Artemis-GGUF,image-text-to-text,True,True,False,True,quantised
+2115984,sentence-transformers/paraphrase-mpnet-base-v2,sentence-similarity,True,False,False,True,no typed relation
+2079557,peasantsmith/GLM-5.3-Flash-Maya-GGUF,text-generation,True,True,False,True,quantised
+2075437,Qwen/Qwen3-Embedding-8B,feature-extraction,True,True,False,True,fine-tune
+2072049,ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF,image-text-to-text,True,True,False,True,quantised
+2063747,prism-ml/Ternary-Bonsai-2-2B-gguf,image-text-to-text,True,True,False,True,quantised
+2053662,Alibaba-NLP/gte-large-en-v1.5,sentence-similarity,True,False,True,True,no typed relation
+2050140,Qwen/Qwen3.6-27B,image-text-to-text,True,False,False,True,no typed relation
+2031010,DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF,image-text-to-text,True,True,True,True,quantised
+2029988,unsloth/Qwen3.6-35B-A3B-GGUF,image-text-to-text,True,True,False,True,quantised
+1984846,Qwen/Qwen2.5-3B-Instruct,text-generation,True,True,False,True,fine-tune
+1971219,farbodtavakkoli/OTel-2.0-Decision-26B-A4B-4bit,text-generation,True,True,False,True,quantised
+1965079,peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP,image-text-to-text,True,True,False,True,quantised
+1942947,DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF,image-text-to-text,True,True,False,True,quantised
+1940118,intfloat/multilingual-e5-large-instruct,feature-extraction,True,False,False,True,no typed relation
+1914214,Qwen/Qwen3-Coder-30B-A3B-Instruct,text-generation,True,False,False,True,no typed relation
+1903528,AtomicChat/Inkling-2-Mini-Uncensored-GGUF,image-text-to-text,True,True,False,True,adapter
+1901935,deepseek-ai/DeepSeek-OCR,image-text-to-text,True,False,False,True,no typed relation
+1897585,BAAI/bge-small-zh-v1.5,feature-extraction,True,False,False,True,no typed relation
+1888902,deepseek-ai/DeepSeek-R1,text-generation,True,False,False,True,no typed relation
+1881991,Qwen/Qwen3-4B-Instruct-2507-FP8,text-generation,True,True,False,True,quantised
+1881835,JonathanColetti/Qwen3.8-27B-Uncensored-GGUF,text-generation,True,True,False,True,quantised
+1879667,mixedbread-ai/mxbai-embed-large-v1,feature-extraction,True,False,False,True,no typed relation
+1811347,Qwen/Qwen3.5-0.8B,image-text-to-text,True,True,False,True,fine-tune
+1809926,Qwen/Qwen2.5-VL-3B-Instruct,image-text-to-text,False,False,False,True,no typed relation
+1798975,ornith-ai/Ornith-1.0-9B-GGUF,text-generation,True,False,False,True,no typed relation
+1783976,Qwen/Qwen3-14B-AWQ,text-generation,True,True,False,True,quantised
+1775495,kindlingai/glm-5.3-exlr8-k2-k3-k4,text-generation,True,True,False,True,fine-tune
+1754008,nvidia/Gemma-4-26B-A4B-NVFP4,text-generation,True,True,False,True,quantised
+1750515,jhgan/ko-sroberta-multitask,sentence-similarity,False,False,False,True,no typed relation
+1740409,BAAI/bge-reranker-large,feature-extraction,True,False,False,True,no typed relation
+1733124,migtissera/Tess-4.5-27B-GGUF,image-text-to-text,True,True,False,True,quantised
+1727720,ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF,text-generation,True,True,False,True,quantised
+1722991,sentence-transformers/distiluse-base-multilingual-cased-v1,sentence-similarity,True,False,False,True,no typed relation
+1704051,unsloth/Qwen3.5-4B-GGUF,image-text-to-text,True,True,False,True,quantised
+1676328,sentence-transformers/paraphrase-MiniLM-L3-v2,sentence-similarity,True,False,True,True,no typed relation
+1652794,sentence-transformers/paraphrase-MiniLM-L6-v2,sentence-similarity,True,False,False,True,no typed relation
+1649275,turintech/gemma-4-E4B-it-Artemis-GGUF,image-text-to-text,True,True,False,True,quantised
+1640323,Qwen/Qwen2.5-Coder-7B-Instruct,text-generation,True,True,False,True,fine-tune
+1591464,HuggingFaceTB/SmolVLM2-500M-Video-Instruct,image-text-to-text,True,True,True,True,quantised
+1572605,agentionai/Qwen3.8-Flash-Next-Gyro-abliterated-Huihui-GGUF,image-text-to-text,True,True,False,True,quantised
+1536312,Qwen/Qwen3-Embedding-4B,feature-extraction,True,True,False,True,fine-tune
+1524897,BAAI/bge-reranker-base,text-classification,True,False,False,True,no typed relation
+1518279,peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF,image-text-to-text,True,True,False,True,quantised
+1456342,Qwen/Qwen3-VL-4B-Instruct,image-text-to-text,True,False,False,True,no typed relation
+1448466,Qwen/Qwen3-14B-FP8,text-generation,True,True,False,True,quantised
+1412466,meta-llama/Llama-3.2-1B-Instruct,text-generation,True,False,False,True,no typed relation
+1410944,turintech/Qwen3.5-4B-Artemis-GGUF,image-text-to-text,True,True,False,True,quantised
+1402006,turintech/Qwen3.5-9B-Artemis-GGUF,image-text-to-text,True,True,False,True,quantised
+1399741,HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive,image-text-to-text,True,True,False,True,quantised
+1382260,cambridgeltl/SapBERT-from-PubMedBERT-fulltext,feature-extraction,True,False,False,True,no typed relation
+1378321,Qwen/Qwen3.5-27B,image-text-to-text,True,False,False,True,no typed relation
+1374557,EleutherAI/pythia-160m,text-generation,True,False,True,True,no typed relation
+1371135,OsaurusAI/Diplodocus-preview-GGUF,text-generation,True,True,False,True,quantised
+1366067,0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF,text-generation,True,True,False,True,quantised
+1357554,Xenova/bge-small-en-v1.5,feature-extraction,False,True,False,True,quantised
+1321537,openai-community/gpt2-large,text-generation,True,False,False,True,no typed relation
+1320871,ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF,image-text-to-text,True,True,False,True,quantised
+1319475,Qdrant/all-MiniLM-L6-v2-onnx,sentence-similarity,True,False,False,True,no typed relation
+1317736,Qwen/Qwen2.5-Coder-14B-Instruct,text-generation,True,True,False,True,fine-tune
+1316560,jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF,image-text-to-text,True,True,False,True,quantised
+1316454,HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF,image-text-to-text,True,True,False,True,quantised
+1315228,Qwen/Qwen2.5-0.5B,text-generation,True,False,False,True,no typed relation
+1315126,distilbert/distilgpt2,text-generation,True,False,True,True,no typed relation
+1303007,huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2-GGUF,image-text-to-text,True,True,False,True,quantised
+1277103,sentence-transformers/multi-qa-mpnet-base-dot-v1,sentence-similarity,False,False,True,True,no typed relation
+1258958,unsloth/DeepSeek-V4.1-Flash-1017-GGUF,image-text-to-text,True,True,False,True,quantised
+1254896,mlx-community/Qwen3.8-27B-4bit,image-text-to-text,True,True,False,True,quantised
+1247762,prism-ml/Ternary-Bonsai-2-27B-gguf,text-generation,True,True,False,True,quantised
+1230115,nvidia/NVIDIA-Nemotron-Parse-2.0,image-text-to-text,True,False,False,True,no typed relation
+1225804,unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+1205904,AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF,text-generation,True,True,False,True,fine-tune
+1173888,ornith-ai/Ornith-1.0-35B,text-generation,True,False,False,True,no typed relation
+1156241,nomic-ai/nomic-embed-text-v1,sentence-similarity,True,False,False,True,no typed relation
+1145533,Qwen/Qwen3-30B-A3B-Instruct-2507-FP8,text-generation,True,True,False,True,quantised
+1130848,DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF,text-generation,True,True,False,True,quantised
+1128722,deepvk/USER2-base,sentence-similarity,True,True,True,True,quantised
+1125027,ornith-ai/Ornith-1.5-397B-GGUF,text-generation,True,False,False,True,no typed relation
+1121327,gaunernst/gemma-3-27b-it-int4-awq,image-text-to-text,True,True,False,True,quantised
+1120712,unsloth/Ornith-1.5-122B-GGUF,text-generation,True,True,False,True,quantised
+1114783,HuggingFaceTB/SmolLM2-135M,text-generation,True,False,False,True,no typed relation
+1114601,Qwen/Qwen2.5-7B-Instruct-AWQ,text-generation,True,True,False,True,quantised
+1112851,cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit,image-text-to-text,True,True,False,True,quantised
+1096875,datalab-to/chandra-ocr-2,image-text-to-text,True,False,False,True,no typed relation
+1096152,ornith-ai/Ornith-1.0-35B-GGUF,text-generation,True,False,False,True,no typed relation
+1086424,ggml-org/Qwen3.8-27B-GGUF,image-text-to-text,True,True,False,True,quantised
+1062943,bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF,image-text-to-text,False,True,False,True,quantised
+1054943,Qwen/Qwen3-VL-2B-Instruct,image-text-to-text,True,False,False,True,no typed relation
+1053630,peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP,image-text-to-text,True,True,False,True,quantised
+1042165,lxyuan/distilbert-base-multilingual-cased-sentiments-student,text-classification,True,False,True,True,no typed relation
+1041020,OpenGVLab/InternVL2-1B,image-text-to-text,True,True,False,True,merged
+1037991,google/gemma-3-4b-it,image-text-to-text,True,True,False,True,fine-tune
+1035880,openbmb/MiniCPM5-2B,text-generation,True,False,True,True,no typed relation
+1031090,DavidAU/Qwen3.8-27B-Turbo-Brilliance-50X-Reasoning-Instruct-NEO-MAX-MTP-GGUF,image-text-to-text,True,True,False,True,quantised
+1027826,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF,image-text-to-text,True,True,False,True,quantised
+1027175,Qwen/Qwen3-30B-A3B,text-generation,True,True,False,True,fine-tune
+1025601,ornith-ai/Ornith-1.5-35B-A3B-NVFP4,text-generation,True,False,False,True,no typed relation
+1020219,ttindall/Qwen3.8-27B-Defiance-Uncensored-MTP-GGUF,image-text-to-text,True,True,False,True,quantised
+1019732,Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8,text-generation,True,False,False,True,no typed relation
+1018507,laion/clap-htsat-unfused,feature-extraction,True,False,False,True,no typed relation
+1014305,zai-org/GLM-4.7-Flash,text-generation,True,False,False,True,no typed relation
+1014156,sshleifer/tiny-gpt2,text-generation,False,False,False,False,no typed relation
+1011646,trl-internal-testing/tiny-Qwen3MoeForCausalLM,text-generation,False,False,False,True,no typed relation
+1011369,ggml-org/Inkling-2-Mini-GGUF,image-text-to-text,False,True,False,True,quantised
+1004682,sentence-transformers/LaBSE,sentence-similarity,True,False,False,True,no typed relation
+998328,empero-ai/Qwen3.8-35B-A3B-Distill-GGUF,text-generation,True,True,False,True,quantised
+992242,jinaai/jina-embeddings-v3,feature-extraction,True,False,False,True,no typed relation
+990228,Qdrant/multilingual-e5-large-onnx,sentence-similarity,True,False,False,True,no typed relation
+983388,farbodtavakkoli/OTel-2.0-LLM-31B-IT-QLoRA,text-generation,True,True,False,True,no typed relation
+975928,peculiar-ragdoll/Sharp-Spark-X2.5-4B-GGUF,text-generation,True,True,False,True,quantised
+975248,unslothai/1,feature-extraction,False,False,False,True,no typed relation
+972852,XHToken/Spark-X2.6-4B-GGUF,text-generation,True,True,False,True,quantised
+965722,prism-ml/Ternary-Bonsai-27B-mlx-2bit,text-generation,True,True,False,True,fine-tune
+963297,bottlecapai/ThinkingCap-Qwen3.8-27B-GGUF,image-text-to-text,True,True,False,True,quantised
+963061,turintech/Qwen3.5-2B-Artemis-GGUF,image-text-to-text,True,True,False,True,quantised
+958529,prism-ml/Bonsai-27B-mlx-1bit,text-generation,True,True,False,True,fine-tune
+955745,nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2,image-text-to-text,True,True,False,True,quantised
+952330,sentence-transformers/distiluse-base-multilingual-cased-v2,sentence-similarity,True,False,False,True,no typed relation
+950733,allenai/specter2_base,feature-extraction,True,False,True,True,no typed relation
+950264,unsloth/gemma-4-E2B-it-GGUF,image-text-to-text,True,True,False,True,quantised
+949636,intfloat/e5-base-v2,sentence-similarity,True,False,False,True,no typed relation
+942159,Jackrong/Qwopus3.8-27B-Flash-V2-GGUF,image-text-to-text,True,True,False,True,fine-tune
+941421,jinaai/jina-embeddings-v2-small-en,feature-extraction,True,False,True,True,no typed relation
+930546,turintech/Qwen3.5-0.8B-Artemis-GGUF,image-text-to-text,True,True,False,True,quantised
+924606,WhereIsAI/UAE-Large-V1,feature-extraction,True,False,False,True,no typed relation
+922320,TinyLlama/TinyLlama-1.1B-Chat-v1.0,text-generation,True,False,True,True,no typed relation
+922036,Infomaniak-AI/vllm-translategemma-4b-it,image-text-to-text,True,False,False,True,no typed relation
+919686,Qwen/Qwen3-4B-GGUF,text-generation,True,True,False,True,quantised
+913723,agentionai/Qwen3.8-27B-AP-GGUF,image-text-to-text,True,True,False,True,quantised
+911647,zai-org/GLM-5.2,text-generation,True,False,False,True,no typed relation
+911483,Qwen/Qwen3.6-27B-FP8,image-text-to-text,True,True,False,True,quantised
+908949,Qwen/Qwen2.5-1.5B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+902589,deepseek-ai/DeepSeek-V4-Flash-0731,text-generation,True,False,False,True,no typed relation
+898918,cyankiwi/gemma-4-31B-it-AWQ-4bit,image-text-to-text,True,True,False,True,quantised
+897032,ornith-ai/Ornith-1.5-122B-GGUF,text-generation,True,False,False,True,no typed relation
+893918,Qdrant/bm25,sentence-similarity,True,False,False,True,no typed relation
+889509,Maximilian228/Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata,text-generation,True,True,False,True,quantised
+883332,deepseek-ai/DeepSeek-V3,text-generation,False,False,False,True,no typed relation
+882968,livekit/turn-detector,text-classification,True,True,False,True,quantised
+881090,prism-ml/Ternary-Bonsai-2.5-27B-GGUF,text-generation,True,True,False,True,quantised
+880452,Qwen/Qwen3-8B-GGUF,text-generation,True,True,False,True,quantised
+879568,Qwen/Qwen2-VL-2B-Instruct,image-text-to-text,True,True,False,True,fine-tune
+877981,Qwen/Qwen2.5-VL-3B-Instruct-AWQ,image-text-to-text,False,True,False,True,quantised
+863916,cyankiwi/Qwen3.8-27B-AWQ-INT4,image-text-to-text,True,True,False,True,quantised
+858896,mistralai/Mistral-7B-Instruct-v0.2,text-generation,True,False,False,True,no typed relation
+856544,Qwen/Qwen3.5-35B-A3B,image-text-to-text,True,True,False,True,fine-tune
+856536,HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced,image-text-to-text,True,True,False,True,quantised
+854433,google/embeddinggemma-300m,sentence-similarity,True,False,False,True,no typed relation
+847864,DavidAU/Qwen3.8-27B-Jumbo-Fusion-IQ-747-900-Turbo-Brilliance-50X-Reasoning-Instruct-NEO-MAX-MTP-GGUF,image-text-to-text,True,False,True,True,no typed relation
+833401,openbmb/MiniCPM-V-4.7-35B-A3B,image-text-to-text,True,False,False,True,no typed relation
+829063,ornith-ai/Ornith-1.5-9B-NVFP4,text-generation,True,False,False,True,no typed relation
+826645,deepseek-ai/DeepSeek-V4-Flash,text-generation,True,False,False,True,no typed relation
+823774,Qwen/Qwen2.5-32B-Instruct-AWQ,text-generation,True,True,False,True,quantised
+821817,unslothai/repeat,feature-extraction,False,False,False,True,no typed relation
+821453,HuggingFaceTB/SmolLM2-135M-Instruct,text-generation,True,True,False,True,quantised
+805022,hugging-quants/gemma-2-9b-it-AWQ-INT4,text-generation,True,True,False,True,quantised
+797720,unsloth/gemma-4-E4B-it-GGUF,image-text-to-text,True,True,False,True,quantised
+796903,RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic,image-text-to-text,True,True,False,True,quantised
+790813,bigscience/bloomz-560m,text-generation,True,False,True,True,no typed relation
+788951,lmstudio-community/Inkling-2-Mini-MLX-8bit,image-text-to-text,True,True,False,True,quantised
+785632,lmstudio-community/Inkling-2-Mini-MLX-4bit,image-text-to-text,True,True,False,True,quantised
+783798,unsloth/Qwen3.6-35B-A3B-NVFP4,image-text-to-text,True,True,False,True,quantised
+782250,intfloat/e5-large-v2,sentence-similarity,True,False,False,True,no typed relation
+780199,nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4,text-generation,True,False,False,True,no typed relation
+779901,unsloth/GLM-5.3-Flash-GGUF,text-generation,True,True,False,True,quantised
+779217,llamafactory/tiny-random-Llama-3,text-generation,True,False,False,True,no typed relation
+775832,onnx-community/embeddinggemma-300m-ONNX,sentence-similarity,True,True,False,True,quantised
+774976,facebook/w2v-bert-2.0,feature-extraction,True,False,False,True,no typed relation
+773142,lmstudio-community/Inkling-2-Mini-MLX-6bit,image-text-to-text,True,True,False,True,quantised
+772325,sentence-transformers-testing/stsb-bert-tiny-safetensors,sentence-similarity,False,False,False,True,no typed relation
+767534,Qwen/Qwen3-VL-30B-A3B-Instruct-FP8,image-text-to-text,True,True,False,True,quantised
+766612,meta-llama/Llama-3.2-1B,text-generation,True,False,False,True,no typed relation
+765640,openbmb/MiniCPM5-2B-GGUF,text-generation,True,False,True,True,no typed relation
+764331,NeuML/pubmedbert-base-embeddings,sentence-similarity,True,True,False,True,fine-tune
+761105,sentence-transformers/multi-qa-MiniLM-L6-cos-v1,sentence-similarity,False,False,True,True,no typed relation
+741932,Qwen/Qwen3-1.7B-Base,text-generation,True,False,False,True,no typed relation
+738456,conservationxlabs/miewid-msv3,feature-extraction,False,False,False,True,no typed relation
+737176,ornith-ai/Ornith-1.0-9B,text-generation,True,False,False,True,no typed relation
+722754,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4,text-generation,True,True,True,True,quantised
+721995,llava-hf/llava-1.5-7b-hf,image-text-to-text,True,False,True,True,no typed relation
+720761,Qwen/Qwen3-VL-8B-Instruct-FP8,image-text-to-text,True,True,False,True,quantised
+716761,Qwen/Qwen2.5-32B-Instruct,text-generation,True,True,False,True,fine-tune
+716047,Qwen/Qwen3-30B-A3B-Instruct-2507,text-generation,True,False,False,True,no typed relation
+713927,RedHatAI/gemma-4-26B-A4B-it-NVFP4,image-text-to-text,True,True,False,True,quantised
+713830,Qwen/Qwen2.5-14B-Instruct-AWQ,text-generation,True,True,False,True,quantised
+710986,RedHatAI/Qwen3.6-35B-A3B-NVFP4,image-text-to-text,True,True,False,True,quantised
+707233,Qwen/Qwen3-8B-Base,text-generation,True,False,False,True,no typed relation
+706898,lmstudio-community/Qwen3.5-9B-MLX-4bit,image-text-to-text,True,True,False,True,quantised
+705973,ai-forever/FRIDA,feature-extraction,True,True,True,True,fine-tune
+701542,OBLITERATUS/Qwen3.8-27B-OBLITERATED,text-generation,True,True,False,True,quantised
+700459,unsloth/LFM2.5-24B-A2B-GGUF,text-generation,True,True,False,True,quantised
+700184,Inferact/Qwen3.8-27B-NVFP4,image-text-to-text,True,True,False,True,quantised
+698139,ATH-MaaS/OvisOCR3,image-text-to-text,True,True,False,True,fine-tune
+695326,Qwen/Qwen3.8-Flash-Next,image-text-to-text,True,False,False,True,no typed relation
+695160,Qwen/Qwen3.5-0.8B-Base,image-text-to-text,True,False,False,True,no typed relation
+694904,Qwen/Qwen2.5-Math-PRM-7B,text-classification,True,True,False,True,fine-tune
+693328,eustlb/higgs-audio-v2-tokenizer,feature-extraction,False,False,False,True,no typed relation
+691757,unsloth/Qwen3.6-35B-A3B-NVFP4-Fast,image-text-to-text,True,True,False,True,quantised
+689794,deepseek-ai/DeepSeek-V4.1-Flash,image-text-to-text,True,False,False,True,no typed relation
+681915,unsloth/Qwen3.5-2B-GGUF,image-text-to-text,True,True,False,True,quantised
+678200,RedHatAI/Qwen3.5-9B-FP8-dynamic,image-text-to-text,True,True,False,True,quantised
+677978,BAAI/bge-base-en,feature-extraction,True,False,False,True,no typed relation
+672204,RadixArk/Qwen3.8-27B-NVFP4,image-text-to-text,True,True,False,True,quantised
+669948,microsoft/wavlm-base-plus,feature-extraction,False,False,False,True,no typed relation
+669325,AtomicChat/Qwen3.8-Flash-Next-GGUF,text-generation,True,True,False,True,quantised
+664837,Qwen/Qwen3-VL-4B-Instruct-GGUF,image-text-to-text,True,True,False,True,quantised
+663844,InternScience/Sage-A1.5-Q8_0-GGUF,text-generation,True,True,False,True,quantised
+661509,Qwen/Qwen2.5-Coder-7B-Instruct-AWQ,text-generation,True,True,False,True,quantised
+658007,unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF,text-generation,True,True,True,True,quantised
+657185,AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-GGUF,image-text-to-text,True,True,False,True,fine-tune
+656013,soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf,text-generation,True,True,True,True,quantised
+654188,Maximilian228/Qwen3.8-Flash-Next-NVIDIA-NVFP4-Strata,text-generation,True,True,False,True,quantised
+653665,PassingByPixels/Qwen3.8-27B-NVFP4,image-text-to-text,True,True,False,True,quantised
+652594,OpenGVLab/InternVL3_5-GPT-OSS-20B-A4B-Preview-HF,image-text-to-text,True,True,True,True,merged
+649273,lmstudio-community/Qwen3.5-9B-MLX-8bit,image-text-to-text,True,True,False,True,quantised
+645532,Xenova/ms-marco-MiniLM-L-6-v2,text-classification,False,True,False,True,quantised
+644755,nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16,text-generation,True,False,True,True,no typed relation
+642515,bkai-foundation-models/vietnamese-bi-encoder,sentence-similarity,True,False,False,True,no typed relation
+641904,cyankiwi/MiniCPM-SALA-AWQ-8bit,text-generation,True,True,False,True,quantised
+638563,Xenova/multilingual-e5-small,feature-extraction,False,True,False,True,quantised
+634725,redis/langcache-embed-v1,sentence-similarity,False,True,False,True,quantised
+633591,zai-org/GLM-5.3,text-generation,True,False,False,True,no typed relation
+633369,rinna/japanese-gpt-neox-small,text-generation,True,False,True,True,no typed relation
+631857,mixedbread-ai/deepset-mxbai-embed-de-large-v1,feature-extraction,True,False,False,True,no typed relation
+628672,ornith-ai/Ornith-1.5-9B,text-generation,True,False,False,True,no typed relation
+626831,ibm-granite/granite-docling-258M,image-text-to-text,True,False,True,True,no typed relation
+624651,llmfan46/Qwen3-Coder-Next-Uncensored-Heretic-GGUF,text-generation,True,True,False,True,quantised
+622145,ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF,image-text-to-text,True,True,False,True,quantised
+616517,Qwen/Qwen2.5-0.5B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+614346,philbert440/Qwen3.8-27B-Uncensored-Cyber-GGUF,image-text-to-text,True,True,False,True,quantised
+613945,intfloat/e5-base,sentence-similarity,True,False,False,True,no typed relation
+612149,InternScience/Sage-A1.5-Q4_K_M-GGUF,text-generation,True,True,False,True,quantised
+609784,Kujira/Underdog-Saluki-27B-1.0-MTP-Abliterated-GGUF,text-generation,True,True,False,True,fine-tune
+607488,meta-llama/Llama-3.2-3B-Instruct,text-generation,True,False,False,True,no typed relation
+599971,sentence-transformers/all-roberta-large-v1,sentence-similarity,True,False,False,True,no typed relation
+599652,unsloth/Qwen3-4B-GGUF,text-generation,True,True,False,True,quantised
+599207,Alibaba-NLP/gte-base-en-v1.5,sentence-similarity,True,False,False,True,no typed relation
+598069,tencent/HunyuanOCR,image-text-to-text,True,False,False,True,no typed relation
+595661,unsloth/gpt-oss-20b-GGUF,text-generation,True,True,False,True,quantised
+590087,deepseek-ai/DeepSeek-R1-Distill-Qwen-32B,text-generation,True,False,False,True,no typed relation
+586599,sentence-transformers/nli-mpnet-base-v2,sentence-similarity,True,False,False,True,no typed relation
+585645,shibing624/text2vec-base-chinese,sentence-similarity,True,False,True,True,no typed relation
+582922,Lorbus/Qwen3.6-27B-int4-AutoRound,image-text-to-text,True,True,False,True,quantised
+582173,ornith-ai/Ornith-1.5-35B-A3B-FP8,text-generation,True,False,False,True,no typed relation
+580120,nanonets/Nanonets-OCR2-3B,image-text-to-text,False,True,False,True,fine-tune
+576579,EleutherAI/pythia-70m-deduped,text-generation,True,False,True,True,no typed relation
+575712,Qwen/Qwen2.5-Coder-32B-Instruct-AWQ,text-generation,True,True,False,True,quantised
+573110,deepseek-ai/DeepSeek-R1-0528-Qwen3-8B,text-generation,True,False,False,True,no typed relation
+572490,empero-ai/Qwen3.8-4B-Distill-GGUF,text-generation,True,True,False,True,quantised
+569358,Qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q,sentence-similarity,True,False,False,True,no typed relation
+564875,deepseek-ai/DeepSeek-V4.1-Flash-1017,image-text-to-text,True,False,False,True,no typed relation
+563839,VoVanPhuc/sup-SimCSE-VietNamese-phobert-base,sentence-similarity,False,False,False,True,no typed relation
+561565,unsloth/gemma-4-31B-it-GGUF,image-text-to-text,True,True,False,True,quantised
+561388,nvidia/Gemma-4-31B-IT-NVFP4,text-generation,True,True,False,True,quantised
+561264,Qwen/Qwen2.5-7B,text-generation,True,False,False,True,no typed relation
+560725,bartowski/Qwen2.5-32B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+556574,nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4,text-generation,True,False,True,True,no typed relation
+554364,meta-llama/Meta-Llama-3-8B-Instruct,text-generation,True,False,False,True,no typed relation
+553926,ggml-org/gpt-oss-20b-GGUF,text-generation,True,True,False,True,quantised
+549841,Qwen/Qwen2.5-3B-Instruct-AWQ,text-generation,True,True,False,True,quantised
+547603,Qwen/Qwen2.5-Coder-7B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+547448,ornith-ai/Ornith-1.5-397B-NVFP4,text-generation,True,False,False,True,no typed relation
+546539,baidu/Unlimited-OCR-2,image-text-to-text,True,False,False,True,no typed relation
+540724,Qwen/Qwen3-Coder-Next-FP8,text-generation,True,False,False,True,no typed relation
+537947,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16,text-generation,True,False,True,True,no typed relation
+533953,cointegrated/rubert-tiny2,sentence-similarity,True,False,False,True,no typed relation
+533232,YituTech/conv-bert-base,feature-extraction,False,False,False,False,no typed relation
+532864,incoai/Qwen3.8-27B-DFlash2,text-generation,True,True,False,True,fine-tune
+531833,sentence-transformers/msmarco-bert-base-dot-v5,sentence-similarity,False,False,False,True,no typed relation
+529175,nomic-ai/nomic-embed-text-v2-moe,sentence-similarity,True,True,False,True,fine-tune
+526961,HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive,image-text-to-text,True,True,False,True,no typed relation
+525629,pfnet/plamo-embedding-1b,sentence-similarity,True,False,False,True,no typed relation
+524246,deepvk/USER-bge-m3,sentence-similarity,True,False,True,True,no typed relation
+522000,unsloth/bge-small-en-v1.5,feature-extraction,True,False,False,True,no typed relation
+517995,Qwen/Qwen2.5-1.5B,text-generation,True,False,False,True,no typed relation
+515498,empero-ai/Qwen3.8-9B-Distill-GGUF,text-generation,True,True,False,True,quantised
+514545,casperhansen/llama-3.3-70b-instruct-awq,text-generation,True,True,False,True,quantised
+512217,empero-ai/Qwen3.8-2B-Distill-GGUF,text-generation,True,True,False,True,quantised
+510329,HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP,image-text-to-text,True,True,False,True,quantised
+506619,antirez/deepseek-v4-gguf,text-generation,True,True,False,True,quantised
+504063,ncbi/MedCPT-Cross-Encoder,text-classification,True,False,False,True,no typed relation
+502924,moonshotai/Kimi-K3,image-text-to-text,True,False,False,True,no typed relation
+501613,nlpai-lab/KURE-v1,feature-extraction,True,True,False,True,fine-tune
+501348,jialinyyzz/humanizer,text-generation,True,True,False,True,fine-tune
+499068,openbmb/MiniCPM-V-4.7-1B,image-text-to-text,True,False,False,True,no typed relation
+498802,unsloth/Ornith-1.0-9B-GGUF,text-generation,True,True,False,True,quantised
+494775,ggml-org/gpt-oss-120b-GGUF,text-generation,True,True,False,True,quantised
+493296,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16,text-generation,True,False,True,True,no typed relation
+492329,unsloth/Qwen3.6-27B-NVFP4,image-text-to-text,True,True,False,True,quantised
+492313,ornith-ai/Ornith-1.5-122B-FP8,text-generation,True,False,False,True,no typed relation
+488677,MilaNLProc/xlm-emo-t,text-classification,False,False,False,True,no typed relation
+488484,pysentimiento/robertuito-sentiment-analysis,text-classification,False,False,False,True,no typed relation
+487783,nlptown/bert-base-multilingual-uncased-sentiment,text-classification,True,False,False,True,no typed relation
+486195,rapid-mlx/Ling-3.0-tiny-MLX-4bit,text-generation,True,True,False,True,quantised
+480678,erwanf/gpt2-mini,text-generation,True,False,True,True,no typed relation
+479193,laion/larger_clap_general,feature-extraction,True,False,False,True,no typed relation
+476605,Qwen/Qwen3-4B-Base,text-generation,True,False,False,True,no typed relation
+475943,unsloth/Qwen3.5-0.8B-GGUF,image-text-to-text,True,True,False,True,quantised
+473685,Qwen/Qwen3-32B-AWQ,text-generation,True,True,False,True,quantised
+473229,FINAL-Bench/POCKET-Darwin-180B-GGUF,text-generation,True,True,False,True,quantised
+471992,MBZUAI/AIN,image-text-to-text,True,True,False,True,no typed relation
+471982,mesolitica/llama2-embedding-1b-8k,feature-extraction,False,False,False,True,no typed relation
+470428,sentence-transformers/msmarco-distilbert-base-tas-b,sentence-similarity,True,False,True,True,no typed relation
+468877,cis-lmu/glotlid,text-classification,True,False,True,True,no typed relation
+466706,openbmb/MiniCPM-OCR-1.0,image-text-to-text,True,True,False,True,fine-tune
+464198,Qwen/Qwen3.8-Flash-Next-FP8,image-text-to-text,True,True,False,True,quantised
+464167,google/embeddinggemma-2,feature-extraction,True,False,False,True,no typed relation
+463634,unsloth/Qwen3.5-35B-A3B-GGUF,image-text-to-text,True,True,False,True,quantised
+460248,ornith-ai/Ornith-1.5-397B-FP8,text-generation,True,False,False,True,no typed relation
+460084,unsloth/Qwen3.5-27B-GGUF,image-text-to-text,True,True,False,True,quantised
+458576,LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct,text-generation,True,False,False,True,no typed relation
+458043,peasantsmith/Hy4-Flash-Maya-GGUF,image-text-to-text,True,True,False,True,quantised
+457282,DavidAU/Qwen3.8-27B-Cold-Fusion-GAIN-V1.1-NM-DAU-NEO-MAX-MTP-GGUF,image-text-to-text,True,True,True,True,quantised
+456463,unslothai/lambda,feature-extraction,False,False,False,False,no typed relation
+455583,ornith-ai/Ornith-1.5-35B-A3B-MLX,text-generation,False,False,False,True,no typed relation
+454630,NexVeridian/Qwen3-Coder-Next-8bit,text-generation,True,True,False,True,quantised
+453777,naver/splade-cocondenser-ensembledistil,feature-extraction,True,False,True,True,no typed relation
+451530,deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,text-generation,True,False,False,True,no typed relation
+451488,unslothai/vram-16,feature-extraction,False,False,False,True,no typed relation
+449740,abenzerps/Apodex-1.1-mini-GGUF,text-generation,True,True,False,True,quantised
+446833,jinaai/jina-embeddings-v5-omni-small,feature-extraction,True,False,False,True,no typed relation
+446367,unsloth/Qwen3-1.7B-GGUF,text-generation,True,True,False,True,quantised
+442330,Qwen/Qwen3-0.6B-Base,text-generation,True,False,False,True,no typed relation
+439582,RedHatAI/Qwen2.5-7B-Instruct-FP8-dynamic,text-generation,True,True,False,True,quantised
+439362,bigscience/bloom-560m,text-generation,True,False,False,True,no typed relation
+438975,google/medgemma-4b-it,image-text-to-text,True,True,False,True,fine-tune
+436269,openbmb/MiniCPM-V-4.7-35B-A3B-gguf,image-text-to-text,True,True,False,True,quantised
+436148,nicosuter/Qwen3.8-27B-AWQ,image-text-to-text,True,True,True,True,quantised
+432335,onnx-community/embeddinggemma-2-ONNX,feature-extraction,True,True,False,True,quantised
+431401,farbodtavakkoli/OTel-2.0-LLM-31B-IT,text-generation,True,True,False,True,no typed relation
+431178,ornith-ai/Ornith-1.5-9B-MLX,text-generation,False,False,False,True,no typed relation
+430666,ornith-ai/Ornith-1.5-9B-MLX-8bit,text-generation,False,False,False,True,no typed relation
+430041,meta-llama/Llama-3.1-405B-FP8,text-generation,True,False,False,True,no typed relation
+427217,McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp,sentence-similarity,True,False,False,True,no typed relation
+424185,monologg/kobert,feature-extraction,True,False,False,True,no typed relation
+423576,Qwen/Qwen2.5-3B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+423281,ukisai/Swift-Qwen3.8-27B-GGUF,image-text-to-text,True,True,False,True,quantised
+421318,Snowflake/snowflake-arctic-embed-xs,sentence-similarity,False,False,False,True,no typed relation
+421289,TimKond/S-PubMedBert-MedQuAD,sentence-similarity,True,False,False,True,no typed relation
+420983,orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF,image-text-to-text,True,True,False,True,quantised
+419708,Qwen/Qwen3-14B-GGUF,text-generation,True,True,False,True,quantised
+418811,IlyaGusev/saiga_llama3_8b,text-generation,True,False,True,True,no typed relation
+418309,skt/kobert-base-v1,feature-extraction,False,False,False,False,no typed relation
+417420,datalab-to/surya-ocr-2-gguf,image-text-to-text,True,False,False,True,no typed relation
+413782,Qwen/Qwen2.5-Coder-32B-Instruct,text-generation,True,True,False,True,fine-tune
+413700,DavidAU/Qwen3.8-Flash-Next-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-GGUF,image-text-to-text,True,True,False,True,quantised
+413077,cyjin-yl/Qwen3.8-27B-Uncensored-Cyber-agentic-imatrix-GGUF,image-text-to-text,True,True,False,True,quantised
+408687,nvidia/Cosmos-Reason2-2B,image-text-to-text,True,True,False,True,fine-tune
+408215,google/gemma-3-12b-it,image-text-to-text,True,True,False,True,fine-tune
+407719,FremyCompany/BioLORD-2023,sentence-similarity,True,False,True,True,no typed relation
+407548,LoyalAI/Underdog-Saluki-27B-1.0,text-generation,True,True,False,True,quantised
+405134,Qwen/Qwen2.5-14B-Instruct,text-generation,True,True,False,True,fine-tune
+402448,z-lab/Qwen3.8-27B-DFlash2-GGUF,text-generation,True,True,False,True,quantised
+402266,cyankiwi/Qwen3.6-27B-AWQ-INT4,image-text-to-text,True,True,False,True,quantised
+400929,Qwen/Qwen2-VL-7B-Instruct,image-text-to-text,True,True,False,True,fine-tune
+400157,cl-nagoya/ruri-v3-310m,sentence-similarity,True,True,True,True,fine-tune
+400014,unsloth/mistral-7b-v0.3-bnb-4bit,text-generation,True,True,False,True,quantised
+399158,Qwen/Qwen2.5-Coder-1.5B,text-generation,True,True,False,True,fine-tune
+396386,bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+395883,meta-llama/Llama-3.1-8B,text-generation,True,False,False,True,no typed relation
+395212,ornith-ai/Ornith-1.5-35B-A3B,text-generation,True,False,False,True,no typed relation
+387079,sentence-transformers/all-distilroberta-v1,sentence-similarity,True,False,True,True,no typed relation
+384093,ornith-ai/Ornith-1.5-9B-MLX-4bit,text-generation,False,False,False,True,no typed relation
+383612,prem-research/DeepSeek-V4-Flash-0731-abliterated,text-generation,True,True,True,True,quantised
+383341,BAAI/bge-large-zh-v1.5,feature-extraction,True,False,False,True,no typed relation
+383203,bartowski/thomsonreuters_Thomson-1.0-Small-GGUF,image-text-to-text,True,True,False,True,quantised
+382844,EleutherAI/pythia-14m,text-generation,True,False,True,True,no typed relation
+381994,Xenova/paraphrase-multilingual-MiniLM-L12-v2,feature-extraction,False,True,False,True,quantised
+381426,LiquidAI/LFM3-1.7B-GGUF,text-generation,True,True,False,True,quantised
+380312,huihui-ai/Qwen2.5-VL-7B-Instruct-abliterated,image-text-to-text,True,True,False,True,fine-tune
+376720,nvidia/Qwen2.5-VL-7B-Instruct-NVFP4,text-generation,True,True,False,True,quantised
+376337,jimmy31chen/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored-IQ3_S-Strata,text-generation,True,True,False,True,quantised
+375665,lightonai/LightOnOCR-2-1B,image-text-to-text,True,False,False,True,no typed relation
+375474,deepseek-ai/DeepSeek-V3.1,text-generation,True,True,False,True,quantised
+375242,zai-org/GLM-4.5-Air,text-generation,True,False,False,True,no typed relation
+374469,emrecan/bert-base-turkish-cased-mean-nli-stsb-tr,sentence-similarity,True,False,True,True,no typed relation
+374383,Snowflake/snowflake-arctic-embed-m,sentence-similarity,True,False,False,True,no typed relation
+373294,MiniMaxAI/MiniMax-M3,image-text-to-text,True,False,False,True,no typed relation
+372882,Qwen/Qwen3-Coder-Next,text-generation,True,False,False,True,no typed relation
+372774,trl-internal-testing/tiny-Qwen2_5_VLForConditionalGeneration,image-text-to-text,False,False,False,True,no typed relation
+371076,Qwen/Qwen2.5-Coder-3B-Instruct,text-generation,True,True,False,True,fine-tune
+371015,Qwen/Qwen2.5-VL-32B-Instruct-AWQ,image-text-to-text,True,True,False,True,quantised
+370545,google/gemma-4-26B-A4B-it-qat-q4_0-gguf,image-text-to-text,True,True,False,True,quantised
+370380,nvidia/Qwen3.8-27B-NVFP4,text-generation,True,True,False,True,quantised
+366530,Qwen/Qwen3-VL-2B-Instruct-GGUF,image-text-to-text,True,True,False,True,quantised
+366011,ornith-ai/Ornith-1.5-397B,text-generation,True,False,False,True,no typed relation
+365605,abenzerps/Spark-X2.5-4B-GGUF,text-generation,True,True,False,True,quantised
+364976,Qwen/Qwen3.5-4B-Base,image-text-to-text,True,False,False,True,no typed relation
+364122,yiyanghkust/finbert-tone,text-classification,False,False,False,True,no typed relation
+361099,gittensor-model-hub/Qwen3.8-27B-NVFP4-RTX5090,image-text-to-text,True,True,False,True,quantised
+360764,ggml-org/Qwen3.6-35B-A3B-GGUF,image-text-to-text,True,True,False,True,quantised
+359555,Qwen/Qwen2.5-7B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+358755,dragonkue/BGE-m3-ko,sentence-similarity,True,True,False,True,fine-tune
+358728,unsloth/GLM-5.3-GGUF,text-generation,True,True,False,True,quantised
+358369,taronaeo/Granite-4.2-3B-BE-GGUF,text-generation,True,True,False,True,quantised
+356858,alesha-pro/Qwen3.8-Flash-Next-abliterated-GSQ-RCO-Strata-GGUF,image-text-to-text,True,True,False,True,quantised
+356604,cyankiwi/Ornith-1.0-9B-AWQ-INT4,text-generation,True,True,False,True,quantised
+356567,nokeepai/Inkling-2-Mini-Unbound-GGUF,image-text-to-text,True,True,False,True,quantised
+354261,protectai/deberta-v3-base-prompt-injection-v2,text-classification,True,True,True,True,quantised
+353771,lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit,image-text-to-text,True,True,False,True,no typed relation
+353368,nomic-ai/nomic-embed-text-v1.5-GGUF,sentence-similarity,True,True,False,True,quantised
+353321,lmstudio-community/Qwen3.6-27B-MLX-4bit,image-text-to-text,True,True,False,True,quantised
+353315,nvidia/llama-nemotron-embed-1b-v2,feature-extraction,True,False,False,True,no typed relation
+353211,j-hartmann/emotion-english-distilroberta-base,text-classification,False,False,False,True,no typed relation
+352325,OBLITERATUS/Ornith-1.5-9B-OBLITERATED,text-generation,True,True,False,True,quantised
+350618,Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-IQ2_XXS-GGUF,text-generation,True,True,False,True,quantised
+350442,Kujira/Underdog-Saluki-27B-1.0-MTP-GGUF,text-generation,True,True,False,True,quantised
+347273,ornith-ai/Ornith-1.5-9B-MLX-6bit,text-generation,False,False,False,True,no typed relation
+345141,oliverguhr/german-sentiment-bert,text-classification,True,False,False,True,no typed relation
+343808,peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF,image-text-to-text,True,True,False,True,quantised
+342043,unsloth/Llama-3.2-1B-Instruct,text-generation,True,True,False,True,fine-tune
+341447,unsloth/Muse-Glimmer-30B-GGUF,image-text-to-text,True,True,False,True,quantised
+341032,Qwen/Qwen2.5-32B-Instruct-GPTQ-Int8,text-generation,True,True,False,True,quantised
+340195,ornith-ai/Ornith-1.5-35B-A3B-MLX-4bit,text-generation,False,False,False,True,no typed relation
+339443,h2oai/h2o-danube3-500m-chat,text-generation,True,False,False,True,no typed relation
+338977,bartowski/Qwen_Qwen3.6-35B-A3B-GGUF,image-text-to-text,True,True,False,True,quantised
+337443,google/diffusiongemma-26B-A4B-it,image-text-to-text,True,False,False,True,no typed relation
+335761,bartowski/Qwen3.8-27B-GGUF,image-text-to-text,True,True,False,True,quantised
+334243,facebook/fasttext-language-identification,text-classification,True,False,False,True,no typed relation
+333975,ibm-granite/granite-4.1-30b-fp8,text-generation,True,True,False,True,quantised
+331404,prism-ml/Ternary-Bonsai-2-4B-gguf,image-text-to-text,True,True,False,True,quantised
+330489,ornith-ai/Ornith-1.5-122B,text-generation,True,False,False,True,no typed relation
+330227,janhq/Jan-v3.5-4B-gguf,text-generation,True,True,False,True,quantised
+329627,jinaai/jina-embeddings-v2-base-en,feature-extraction,True,False,True,True,no typed relation
+328334,google/gemma-2-9b-it,text-generation,True,True,False,True,fine-tune
+328296,raxcore-dev/Rax-4.5,image-text-to-text,True,True,False,True,fine-tune
+327848,lmstudio-community/Qwen3.6-27B-MLX-8bit,image-text-to-text,True,True,False,True,quantised
+327547,ornith-ai/Ornith-1.5-35B-A3B-MLX-8bit,text-generation,False,False,False,True,no typed relation
+326750,moonshotai/Kimi-K2.7-Code,image-text-to-text,True,False,False,True,no typed relation
+325807,lmstudio-community/Qwen3.6-27B-MLX-5bit,image-text-to-text,True,True,False,True,quantised
+324557,NousResearch/Hermes-3-Llama-3.1-8B,text-generation,True,True,False,True,fine-tune
+324144,Qwen/Qwen3.5-35B-A3B-FP8,image-text-to-text,True,True,False,True,quantised
+324049,abhishek085/spark-s1-4b-v6-GGUF,text-classification,True,True,False,True,quantised
+322581,lmstudio-community/Qwen3.6-27B-MLX-6bit,image-text-to-text,True,True,False,True,quantised
+321282,nvidia/Kimi-K2-Thinking-NVFP4,text-generation,True,True,False,True,quantised
+321217,RedHatAI/gemma-4-31B-it-FP8-block,image-text-to-text,True,True,False,True,quantised
+317866,Qwen/Qwen3-VL-Embedding-2B,sentence-similarity,True,True,False,True,fine-tune
+317561,QuantTrio/Qwen3.5-27B-AWQ,image-text-to-text,True,True,False,True,quantised
+316921,joe32140/ModernBERT-base-msmarco,sentence-similarity,False,True,True,True,fine-tune
+316202,Snowflake/snowflake-arctic-embed-l,sentence-similarity,True,False,False,True,no typed relation
+314575,roneneldan/TinyStories-1M,text-generation,False,False,True,True,no typed relation
+314197,meta-llama/Llama-3.2-3B,text-generation,True,False,False,True,no typed relation
+314010,cyankiwi/Qwen3.5-27B-AWQ-4bit,image-text-to-text,True,True,False,True,quantised
+313744,Qwen/Qwen2.5-Coder-14B-Instruct-AWQ,text-generation,True,True,False,True,quantised
+312846,Qwen/Qwen2.5-Coder-7B,text-generation,True,True,False,True,fine-tune
+312485,unsloth/gemma-4-E4B-it,image-text-to-text,True,True,False,True,fine-tune
+311261,ibm-granite/granite-embedding-278m-multilingual,sentence-similarity,True,False,False,True,no typed relation
+311181,microsoft/Phi-3-mini-4k-instruct,text-generation,True,False,False,True,no typed relation
+311079,cybersectony/phishing-email-detection-distilbert_v2.4.1,text-classification,True,True,True,True,fine-tune
+309151,bartowski/Llama-3.2-1B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+304073,ornith-ai/Ornith-1.5-35B-A3B-MLX-6bit,text-generation,False,False,False,True,no typed relation
+303730,unsloth/Qwen3-0.6B-GGUF,text-generation,True,True,False,True,quantised
+302808,google/gemma-4-31B-it-qat-w4a16-ct,image-text-to-text,True,True,False,True,quantised
+302681,OrdalieTech/Solon-embeddings-large-0.1,feature-extraction,True,False,False,True,no typed relation
+302502,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,text-generation,True,False,False,True,no typed relation
+302495,mistralai/Mistral-7B-v0.1,text-generation,True,False,False,True,no typed relation
+302042,esatapedico/Qwen3.8-27B-NVFP4-MTP-GGUF,text-generation,True,True,False,True,quantised
+301687,bartowski/Qwen2.5-7B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+300316,microsoft/Phi-4-mini-instruct,text-generation,True,False,False,True,no typed relation
+299980,unsloth/Qwen3.6-27B-GGUF,image-text-to-text,True,True,False,True,quantised
+299486,bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+298585,nvidia/NVIDIA-Nemotron-Nano-9B-v2,text-generation,True,True,True,True,fine-tune
+297736,lmstudio-community/Qwen3.6-35B-A3B-MLX-4bit,image-text-to-text,True,True,False,True,quantised
+297450,sentence-transformers/multi-qa-MiniLM-L6-dot-v1,sentence-similarity,False,False,False,True,no typed relation
+296887,google/t5gemma-2b-2b-ul2-it,text-generation,True,True,False,True,fine-tune
+296746,nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16,text-generation,True,True,True,True,fine-tune
+294385,E-MIMIC/inclusively-classification,text-classification,True,False,False,True,no typed relation
+293187,katuni4ka/tiny-random-phi3,text-generation,False,False,False,False,no typed relation
+290328,datalab-to/surya-ocr-2,image-text-to-text,True,False,False,True,no typed relation
+289757,empero-ai/Qwen3.8-27B-Ridge-GGUF,image-text-to-text,True,True,False,True,quantised
+289343,thenlper/gte-large,sentence-similarity,True,False,False,True,no typed relation
+288777,XHToken/Spark-X2.5-4B-GGUF,text-generation,True,True,False,True,quantised
+288243,Qwen/Qwen3-VL-235B-A22B-Instruct,image-text-to-text,True,False,False,True,no typed relation
+286752,thinkingmachines/Inkling-2-Mini,image-text-to-text,True,False,False,True,no typed relation
+286300,openbmb/MiniCPM5-2B-DSpark,text-generation,True,False,True,True,no typed relation
+285845,llm-jp/llm-jp-4-33b-thinking-gguf,text-generation,True,False,False,True,no typed relation
+285621,unsloth/Llama-3.1-8B-Instruct,text-generation,True,True,False,True,fine-tune
+285088,sentence-transformers/bert-base-nli-mean-tokens,sentence-similarity,True,False,False,True,no typed relation
+284379,SC117/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF,image-text-to-text,True,True,False,True,quantised
+284166,XLabs-AI/xflux_text_encoders,text-generation,True,False,False,True,no typed relation
+283945,trl-internal-testing/tiny-Phi3ForCausalLM-3,text-generation,False,False,False,True,no typed relation
+283282,OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano,feature-extraction,True,False,False,True,no typed relation
+281002,unsloth/Qwen2.5-VL-7B-Instruct-GGUF,image-text-to-text,True,True,False,True,quantised
+280538,webAI-Official/TwIL-LM3,text-generation,True,True,False,True,adapter
+278985,Qwen/Qwen3.5-27B-FP8,image-text-to-text,True,True,False,True,quantised
+277139,unsloth/GLM-4.7-Flash-GGUF,text-generation,True,True,False,True,quantised
+276954,cardiffnlp/twitter-xlm-roberta-base-sentiment,text-classification,False,False,False,True,no typed relation
+276900,lmstudio-community/Qwen3.6-35B-A3B-MLX-8bit,image-text-to-text,True,True,False,True,quantised
+276663,DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-NEO-MAX-MTP-GGUF,image-text-to-text,True,True,True,True,quantised
+274842,Qwen/Qwen3-8B-FP8,text-generation,True,True,False,True,quantised
+272552,microsoft/Phi-3.5-vision-instruct,image-text-to-text,True,False,False,True,no typed relation
+271583,lmstudio-community/Qwen3.6-35B-A3B-MLX-6bit,image-text-to-text,True,True,False,True,quantised
+271495,sentence-transformers/paraphrase-albert-small-v2,sentence-similarity,True,False,True,True,no typed relation
+271232,RadixArk/Qwen3.8-Flash-Next-NVFP4,image-text-to-text,True,True,False,True,quantised
+270551,QuantTrio/Qwen3-VL-32B-Instruct-AWQ,image-text-to-text,True,True,False,True,quantised
+269427,moonshotai/Kimi-K2.5,image-text-to-text,True,False,False,True,no typed relation
+269312,AtomicChat/Inkling-2-Mini-GGUF,image-text-to-text,True,True,False,True,quantised
+268611,Qwen/Qwen3.5-2B-Base,image-text-to-text,True,False,False,True,no typed relation
+267661,HuggingFaceM4/tiny-random-LlamaForCausalLM,text-generation,False,False,False,False,no typed relation
+267341,HuggingFaceTB/SmolVLM-256M-Instruct,image-text-to-text,True,True,True,True,quantised
+266897,taronaeo/Granite-4.0-3B-Vision-BE-GGUF,image-text-to-text,True,True,False,True,quantised
+266874,Qwen/Qwen3-VL-30B-A3B-Instruct,image-text-to-text,True,False,False,True,no typed relation
+265953,Qdrant/all_miniLM_L6_v2_with_attentions,sentence-similarity,True,False,False,True,no typed relation
+263791,nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16,text-generation,True,False,True,True,no typed relation
+263302,unslothai/other,feature-extraction,False,False,False,True,no typed relation
+262879,Salesforce/blip2-opt-2.7b,image-text-to-text,True,False,False,True,no typed relation
+262501,lmstudio-community/gemma-3-1b-it-GGUF,text-generation,True,True,False,True,quantised
+262371,XHToken/Spark-X2.5-1.7B-GGUF,text-generation,True,True,False,True,quantised
+261088,cyankiwi/Qwen3.6-35B-A3B-AWQ-4bit,image-text-to-text,True,True,False,True,quantised
+260138,bloomer010/Ling-3.0-tiny-GGUF,text-generation,True,True,False,True,quantised
+259943,QUASAR-QAT/Qwen3.8-27B-QUASAR-NVFP4,image-text-to-text,True,True,False,True,quantised
+259585,Qwen/Qwen3.5-9B-Base,image-text-to-text,True,False,False,True,no typed relation
+259130,MongoDB/voyage-4-nano,feature-extraction,True,False,False,True,no typed relation
+258946,microsoft/Florence-2-large,image-text-to-text,True,False,False,True,no typed relation
+258873,google/gemma-2-2b-it,text-generation,True,True,False,True,fine-tune
+258225,ibm-granite/granite-4.1-3b,text-generation,True,False,False,True,no typed relation
+257111,ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF,text-generation,True,True,False,True,quantised
+256868,finiteautomata/bertweet-base-sentiment-analysis,text-classification,False,False,False,True,no typed relation
+255781,McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp-supervised,sentence-similarity,True,False,False,True,no typed relation
+255586,mlx-community/Qwen2.5-Coder-7B-Instruct-4bit,text-generation,True,True,False,True,fine-tune
+255267,AtomicChat/Ling-3.0-flash-GGUF,text-generation,True,True,False,True,quantised
+254920,superwhisper/s1-mini-GGUF,text-generation,True,True,False,True,quantised
+254127,huihui-ai/Huihui-DeepSeek-V4-Flash-0731-abliterated-GGUF,text-generation,True,True,False,True,quantised
+254093,huihui-ai/Huihui-Qwen3.8-27B-abliterated,image-text-to-text,True,True,False,True,fine-tune
+253512,Qwen/Qwen2-7B-Instruct,text-generation,True,True,False,True,fine-tune
+253409,nvidia/Llama-3.1-Nemotron-Nano-VL-8B-V1,image-text-to-text,True,False,False,True,no typed relation
+251621,facebook/hubert-large-ll60k,feature-extraction,True,False,True,True,no typed relation
+251454,jinaai/jina-clip-v1,feature-extraction,True,False,False,True,no typed relation
+249173,nvidia/Nemotron-Labs-Diffusion-3B,text-generation,True,False,False,True,no typed relation
+249132,bartowski/Llama-3.3-70B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+247827,ptouch/phishing-distilbert-cyber207,text-classification,False,False,False,True,no typed relation
+247522,Edge0/Edge0-145B-q3k,text-generation,True,True,False,True,quantised
+246526,Qwen/Qwen3.5-35B-A3B-GPTQ-Int4,image-text-to-text,True,True,False,True,quantised
+246320,nvidia/Nemotron-Mini-4B-Instruct,text-generation,True,False,False,True,no typed relation
+246085,Zyphra/ZAYA1-VL-8B,image-text-to-text,True,True,False,True,fine-tune
+246068,LiquidAI/LFM2.5-350M-GGUF,text-generation,True,True,False,True,quantised
+245669,mlx-community/olmOCR-2-7B-1025-mlx-8bit,image-text-to-text,True,True,False,True,quantised
+245546,openbmb/MiniCPM5-1B,text-generation,True,False,True,True,no typed relation
+245348,OpenGVLab/InternVL2_5-4B-MPO,image-text-to-text,True,True,True,True,fine-tune
+244696,nvidia/Nemotron-Labs-Diffusion-8B,text-generation,True,False,False,True,no typed relation
+243194,SamLowe/roberta-base-go_emotions,text-classification,True,False,True,True,no typed relation
+242783,Qwen/Qwen2-VL-7B-Instruct-AWQ,image-text-to-text,True,True,False,True,quantised
+241906,deepseek-ai/DeepSeek-V4-Pro,text-generation,True,False,False,True,no typed relation
+241367,naver/splade-cocondenser-selfdistil,feature-extraction,True,False,True,True,no typed relation
+240058,sdadas/mmlw-retrieval-roberta-large,sentence-similarity,True,False,False,True,no typed relation
+239722,sentence-transformers/msmarco-MiniLM-L6-v3,sentence-similarity,True,False,False,True,no typed relation
+239202,EleutherAI/gpt-neox-20b,text-generation,True,False,True,True,no typed relation
+237536,unsloth/gemma-3n-E4B-it,image-text-to-text,True,True,False,True,fine-tune
+237080,AxionML/Qwen3.5-9B-NVFP4,image-text-to-text,True,True,False,True,quantised
+236651,ElKulako/cryptobert,text-classification,True,False,True,True,no typed relation
+236243,unsloth/gemma-4-26B-A4B-it-qat-GGUF,image-text-to-text,True,True,False,True,quantised
+235896,trl-internal-testing/tiny-Gemma2ForCausalLM,text-generation,False,False,False,True,no typed relation
+234406,AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF,text-generation,True,True,False,True,quantised
+234316,cbert33/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-FP8-KV-Calibrated,image-text-to-text,True,True,False,True,quantised
+233942,ibm-granite/granite-embedding-97m-multilingual-r2,feature-extraction,True,False,False,True,no typed relation
+233932,laion/larger_clap_music_and_speech,feature-extraction,True,False,False,True,no typed relation
+231995,trl-internal-testing/tiny-Qwen3_5ForConditionalGeneration-NoThink,image-text-to-text,False,False,False,True,no typed relation
+231621,facebook/bart-base,feature-extraction,True,False,False,True,no typed relation
+230796,cointegrated/rubert-tiny-sentiment-balanced,text-classification,False,False,False,True,no typed relation
+230677,nvidia/dragon-multiturn-query-encoder,feature-extraction,True,False,False,True,no typed relation
+230399,nvidia/dragon-multiturn-context-encoder,feature-extraction,True,False,False,True,no typed relation
+230289,ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF,text-generation,True,True,False,True,quantised
+228989,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,text-generation,True,True,True,True,quantised
+228360,ByteDance-Seed/UI-TARS-1.5-7B,image-text-to-text,True,False,False,True,no typed relation
+227517,HuggingFaceTB/SmolLM2-360M-Instruct,text-generation,True,True,False,True,quantised
+226630,Octen/Octen-Embedding-4B,sentence-similarity,True,True,False,True,fine-tune
+226265,Qwen/Qwen3-VL-32B-Instruct,image-text-to-text,True,False,False,True,no typed relation
+225989,jinaai/jina-embeddings-v3-hf,feature-extraction,True,False,False,True,no typed relation
+225845,alexliap/Qwen3-Embedding-8B-NVFP4,feature-extraction,True,True,False,True,quantised
+224944,allegro/herbert-base-cased,feature-extraction,True,False,False,True,no typed relation
+224417,Jackrong/DeepSeek-V4-Pro-Qwen3.5-9B-MTP-GGUF,text-generation,True,True,False,True,quantised
+223818,imvladikon/sentence-transformers-alephbert,sentence-similarity,False,False,False,True,no typed relation
+223510,datificate/gpt2-small-spanish,text-generation,True,False,True,True,no typed relation
+223385,ggml-org/Qwen3.5-4B-GGUF,image-text-to-text,True,True,False,True,quantised
+222061,software-mansion/LFM2.5-ExecuTorch,image-text-to-text,True,False,False,True,no typed relation
+221827,ornith-ai/Ornith-1.0-397B-FP8,text-generation,True,False,False,True,no typed relation
+221406,meta-models/Muse-Spark-Open-816B-A42B-NVFP4,image-text-to-text,True,True,False,True,quantised
+220699,microsoft/Florence-2-base-ft,image-text-to-text,True,False,False,True,no typed relation
+219735,Qwen/Qwen2-7B,text-generation,True,False,False,True,no typed relation
+218795,microsoft/unixcoder-base,feature-extraction,True,False,False,True,no typed relation
+218674,Salesforce/Llama-xLAM-2-8b-fc-r,text-generation,True,False,True,True,no typed relation
+216933,trl-internal-testing/tiny-random-LlamaForCausalLM,text-generation,False,False,False,True,no typed relation
+216918,bartowski/Qwen_Qwen3-0.6B-GGUF,text-generation,False,True,False,True,quantised
+216903,meta-llama/Llama-3.3-70B-Instruct,text-generation,True,True,False,True,fine-tune
+216892,NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct,image-text-to-text,True,False,True,True,no typed relation
+216851,philbert440/Qwen3.8-27B-W4A16-AWQ,image-text-to-text,True,True,False,True,quantised
+216750,HuggingFaceTB/SmolLM-135M,text-generation,True,False,True,True,no typed relation
+216545,cambridgeltl/SapBERT-UMLS-2020AB-all-lang-from-XLMR,feature-extraction,False,False,False,False,no typed relation
+216471,QuantTrio/Qwen3.6-35B-A3B-AWQ,image-text-to-text,True,True,False,True,quantised
+216117,litert-community/Qwen2.5-1.5B-Instruct,text-generation,True,True,False,True,fine-tune
+215425,cardiffnlp/twitter-roberta-base-sentiment,text-classification,False,False,True,True,no typed relation
+215006,unsloth/Qwen2.5-Coder-7B-Instruct,text-generation,True,True,False,True,fine-tune
+214837,LiquidAI/LFM2.5-1.2B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+214321,unsloth/Qwen3-Coder-Next-GGUF,text-generation,True,True,False,True,quantised
+213828,ahmedrachid/FinancialBERT-Sentiment-Analysis,text-classification,False,False,True,True,no typed relation
+213198,DavidAU/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-GGUF,image-text-to-text,True,True,False,True,quantised
+212626,Qwen/Qwen3-235B-A22B,text-generation,True,False,False,True,no typed relation
+212586,HuggingFaceTB/SmolLM2-1.7B-Instruct,text-generation,True,True,False,True,quantised
+212307,heman10x/rlcd-modernbert-151m,text-classification,True,True,False,True,quantised
+211649,peft-internal-testing/tiny-random-OPTForCausalLM,text-generation,False,False,False,True,no typed relation
+211429,QuantTrio/Qwen3.6-27B-AWQ,image-text-to-text,True,True,False,True,quantised
+210896,nvidia/NV-Embed-v2,feature-extraction,True,False,False,True,no typed relation
+210543,meta-llama/Llama-3.1-70B-Instruct,text-generation,True,True,False,True,fine-tune
+210466,unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+210163,cjvt/GaMS3-12B-Instruct,text-generation,True,True,False,True,fine-tune
+207388,allenai/wildguard,text-generation,True,False,True,True,no typed relation
+207378,Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-Coder-GGUF,text-generation,True,True,False,True,quantised
+207266,unsloth/Qwen3-8B-GGUF,text-generation,True,True,False,True,quantised
+207229,jitesh/emotion-english,text-classification,True,False,False,True,no typed relation
+206611,nomic-ai/nomic-embed-code,sentence-similarity,True,True,True,True,fine-tune
+206509,Qwen/Qwen3-0.6B-GGUF,text-generation,True,True,False,True,quantised
+206261,KDHyun08/TAACO_STS,sentence-similarity,False,False,False,True,no typed relation
+204153,Qwen/Qwen3.5-122B-A10B-FP8,image-text-to-text,True,True,False,True,quantised
+203876,DavidAU/Qwen3.8-27B-Ultimate-Heretic-Uncensored-Turbo-Brilliance-50x-AGI-NEO-GGUF,image-text-to-text,True,True,True,True,quantised
+202797,TokenTinkerer/Cyber-Tiel-Coder-35B-A3B-MTP-TTQ-GGUF,text-generation,True,True,False,True,quantised
+202725,unsloth/Qwen3.5-4B,image-text-to-text,True,True,False,True,fine-tune
+202262,zhx123/ftrobertallm,text-classification,True,False,False,True,no typed relation
+201376,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4,text-generation,True,False,True,True,no typed relation
+201329,nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,text-generation,True,True,True,True,quantised
+200941,Cactus-Compute/needle3,text-generation,True,False,False,True,no typed relation
+200161,thinkingmachines/Inkling,image-text-to-text,True,False,False,True,no typed relation
+199721,unsloth/gemma-3-4b-it-GGUF,image-text-to-text,True,True,False,True,quantised
+198917,GuardrailsAI/prompt-saturation-attack-detector,text-classification,False,True,False,True,fine-tune
+197584,RedHatAI/Qwen2.5-VL-7B-Instruct-FP8-Dynamic,image-text-to-text,True,True,False,True,quantised
+197119,HuggingFaceTB/SmolVLM2-2.2B-Instruct,image-text-to-text,True,True,True,True,fine-tune
+197002,BoldingBuilds/GLM-5.3-Flash-Uncensored-GGUF,image-text-to-text,True,True,False,True,quantised
+196993,Qwen/Qwen3-VL-Embedding-8B,sentence-similarity,True,True,False,True,fine-tune
+196142,martin-ha/toxic-comment-model,text-classification,False,False,False,True,no typed relation
+196016,bartowski/Llama-3.2-3B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+195895,moonshotai/Kimi-K2-Instruct,text-generation,True,False,False,True,no typed relation
+195323,lmstudio-community/DeepSeek-R1-0528-Qwen3-8B-MLX-4bit,text-generation,True,True,False,True,quantised
+195177,HuggingFaceTB/SmolVLM-500M-Instruct,image-text-to-text,True,True,True,True,quantised
+194964,google/gemma-3-1b-it,text-generation,True,True,False,True,fine-tune
+194946,microsoft/phi-2,text-generation,True,False,False,True,no typed relation
+194874,google/gemma-3-27b-it,image-text-to-text,True,True,False,True,fine-tune
+194252,PhillyLabs/KAT-Coder-V2.5-Dev-35B-A3B-ABLITERATED-UNCENSORED-PHILADELPHIA-CLASS,text-generation,True,True,False,True,quantised
+193898,Qwen/Qwen2.5-Coder-1.5B-Instruct,text-generation,True,True,False,True,fine-tune
+193426,AEON-7/supergemma4-26b-abliterated-multimodal-nvfp4,text-generation,True,True,False,True,quantised
+193133,trl-internal-testing/tiny-NemotronHForCausalLM-nano,text-generation,False,False,False,True,no typed relation
+192571,Qwen/Qwen3-1.7B-GGUF,text-generation,True,True,False,True,quantised
+192203,datalab-to/surya-ocr-2.5-gguf,image-text-to-text,True,True,False,True,quantised
+191539,nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF,image-text-to-text,True,True,True,True,quantised
+191211,indobenchmark/indobert-base-p1,feature-extraction,True,False,True,True,no typed relation
+191060,nvidia/Nemotron-3-Embed-1B-BF16,sentence-similarity,True,True,False,True,fine-tune
+190729,FacebookAI/roberta-large-mnli,text-classification,True,False,True,True,no typed relation
+190041,sh0wie/Qwen3.8-Flash-Next-REAP-288-MLX-4bit,image-text-to-text,True,True,False,True,quantised
+189724,unsloth/Qwen3-VL-8B-Instruct-GGUF,image-text-to-text,True,True,False,True,quantised
+189346,unsloth/Qwen3-Embedding-4B,feature-extraction,True,True,False,True,fine-tune
+189308,leliuga/all-MiniLM-L6-v2-GGUF,sentence-similarity,True,True,True,True,quantised
+189294,OpenGVLab/InternVL3_5-8B,image-text-to-text,True,True,True,True,fine-tune
+188816,Inferact/Qwen3.8-Flash-Next-NVFP4,image-text-to-text,True,True,False,True,quantised
+188637,Myric/KAT-Coder-V2.5-Dev-MTP-APEX-GGUF,text-generation,True,True,False,True,quantised
+188503,tiny-random/qwen3.5-moe,image-text-to-text,False,True,False,True,fine-tune
+188309,MiniMaxAI/MiniMax-M2.5,text-generation,True,False,False,True,no typed relation
+187946,Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Speed,image-text-to-text,True,True,False,True,quantised
+187219,nomic-ai/nomic-embed-text-v2-moe-GGUF,sentence-similarity,True,True,False,True,quantised
+187016,Qwen/Qwen2-0.5B-Instruct,text-generation,True,True,False,True,fine-tune
+186888,katuni4ka/tiny-random-olmo-hf,text-generation,False,False,False,False,no typed relation
+186591,EleutherAI/gpt-neo-125m,text-generation,True,False,True,True,no typed relation
+186501,katuni4ka/tiny-random-deepseek-v3,text-generation,False,False,False,True,no typed relation
+186444,AEON-7/Qwen3.8-27B-AEON-ULTIMATE-UNCENSORED-BF16,text-generation,True,True,False,True,fine-tune
+186365,Kwaipilot/KAT-Coder-V2.5-Dev,text-generation,True,True,False,True,no typed relation
+186334,Ma7ee7/Qwen3.8_4B_Distilled_GGUF,text-generation,True,True,True,True,quantised
+186179,datalab-to/surya-ocr-2.5,image-text-to-text,True,False,False,True,no typed relation
+186091,AEON-7/Gemma-4-26B-A4B-it-Uncensored-NVFP4,text-generation,True,True,False,True,quantised
+185833,ornith-ai/Ornith-1.0-35B-FP8,text-generation,True,False,False,True,no typed relation
+185762,Solstice-AI/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NM-DAU-NVFP4,image-text-to-text,True,True,False,True,quantised
+185702,bartowski/Qwen_Qwen3.5-9B-GGUF,image-text-to-text,True,True,False,True,quantised
+185488,primitive-ai/Qwen3.8-Flash-Next-NVFP4,image-text-to-text,True,True,False,True,quantised
+185206,Bahushruth/Qwen3.6-35B-A3B-abliterated-v4,text-generation,True,True,True,True,fine-tune
+185150,unsloth/DeepSeek-R1-GGUF-UD,text-generation,True,True,False,True,quantised
+184524,AEON-7/Qwen3.6-27B-AEON-Ultimate-Uncensored-Multimodal-MLX-FP4,image-text-to-text,True,True,False,True,quantised
+184474,TensorFold/Qwen3.8-Flash-Next-MLX-4bit,image-text-to-text,True,True,False,True,quantised
+183916,hkunlp/instructor-large,sentence-similarity,True,False,False,True,no typed relation
+183892,katanemo/Arch-Router-1.5B,text-generation,True,True,False,True,fine-tune
+183868,unsloth/Llama-3.2-3B-Instruct,text-generation,True,True,False,True,fine-tune
+183807,Qwen/Qwen3-4B-Thinking-2507,text-generation,True,False,False,True,no typed relation
+183758,AEON-7/Qwen3.6-27B-AEON-Ultimate-Uncensored-BF16,text-generation,True,True,False,True,fine-tune
+183710,AEON-7/Gemma-4-12B-it-AEON-Abliterated-K4-BF16,text-generation,True,True,False,True,fine-tune
+183650,DavidAU/Qwen3.8-27B-TWIN-TURBO-Fable-Cold-Fusion-709-ULTRA-HERETIC-Uncensored-NM-DAU-NEO-MTP-GGUF,image-text-to-text,True,True,True,True,quantised
+183648,mlx-community/KAT-Coder-V2.5-Dev-OptiQ-4bit,text-generation,True,True,False,True,quantised
+183533,lmstudio-community/KAT-Dev-MLX-8bit,text-generation,True,True,False,True,quantised
+183533,AEON-7/Gemma-4-12B-it-AEON-Abliterated-MLX-8bit,image-text-to-text,True,True,False,True,quantised
+183405,orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF,text-generation,True,True,False,True,quantised
+183235,facebook/opt-350m,text-generation,True,False,False,True,no typed relation
+183162,nvidia/NVIDIA-Nemotron-Labs-3-Puzzle-75B-A9B-NVFP4,text-generation,True,True,True,True,quantised
+183122,AEON-7/Ornith-1.0-35B-AEON-Ultimate-Uncensored-BF16,text-generation,True,True,False,True,fine-tune
+182926,AEON-7/Qwen3.6-27B-AEON-Ultimate-Uncensored-Multimodal-MLX-8bit,image-text-to-text,True,True,False,True,quantised
+182870,AEON-7/Qwen3.6-35B-A3B-heretic-NVFP4,image-text-to-text,True,True,False,True,quantised
+182762,Sawfwair/Qwen3.8-Flash-Next-MLX-Mixed-2bit,image-text-to-text,True,True,False,True,quantised
+182754,AEON-7/Gemma-4-12B-it-AEON-Abliterated-MLXFP4,image-text-to-text,True,True,False,True,quantised
+182725,sakamakismile/Qwen3.6-27B-Text-NVFP4-MTP,text-generation,True,True,False,True,quantised
+182676,AEON-7/Ornith-1.0-35B-AEON-Ultimate-Uncensored-NVFP4,text-generation,True,True,False,True,quantised
+182630,AEON-7/Gemma-4-E4B-it-Uncensored-NVFP4,text-generation,True,True,False,True,quantised
+182577,AEON-7/Gemma-4-31B-it-DECKARD-HERETIC-Uncensored-NVFP4,text-generation,True,True,False,True,quantised
+182439,AEON-7/Qwen3.6-27B-AEON-Ultimate-Uncensored-NVFP4,text-generation,True,True,False,True,quantised
+182429,AEON-7/AEON-DFlash-Qwen3.6-35B-A3B,text-generation,True,True,False,True,adapter
+182411,dots-studio/dots.ocr,image-text-to-text,True,False,False,True,no typed relation
+182411,Ttimms/KAT-Coder-V2.5-Dev-REAP-50-NVFP4A16,text-generation,True,True,True,True,quantised
+182408,Intel/Qwen3.8-Flash-Next-W4A16-AutoRound,image-text-to-text,True,True,False,True,quantised
+182383,AEON-7/Gemma-4-31B-it-DECKARD-HERETIC-Uncensored-NVFP4-SVDQuant,text-generation,True,True,False,True,quantised
+182374,AEON-7/Gemma-4-12B-it-AEON-Abliterated-K4-NVFP4-FP8,text-generation,True,True,False,True,quantised
+182363,AEON-7/Gemma-4-E4B-DECKARD-HERETIC-NVFP4,text-generation,True,True,False,True,no typed relation
+182332,AEON-7/Qwen3.6-27B-AEON-Ultimate-Uncensored-Multimodal-NVFP4-MTP-XS,text-generation,True,True,False,True,quantised
+182314,AEON-7/Gemma-4-12B-it-AEON-Abliterated-K4-NVFP4,text-generation,True,True,False,True,quantised
+182304,AEON-7/Qwen3.6-27B-AEON-Ultimate-Uncensored-Multimodal-NVFP4-MTP,text-generation,True,True,False,True,quantised
+182248,AEON-7/Qwen3.6-27B-AEON-Ultimate-Uncensored-Text-NVFP4-MTP-XS,text-generation,True,True,False,True,quantised
+182169,AEON-7/Gemma-4-12B-it-AEON-Abliterated-K4-FP8,text-generation,True,True,False,True,quantised
+182158,AEON-7/Qwen3.6-27B-AEON-Ultimate-Uncensored-Text-NVFP4-MTP,text-generation,True,True,False,True,quantised
+182109,cyankiwi/KAT-Coder-V2.5-Dev-AWQ-INT4,text-generation,True,True,False,True,quantised
+182068,sahilchachra/KAT-Coder-V2.5-Dev-W4A16,text-generation,True,True,False,True,quantised
+182049,sahilchachra/KAT-Coder-V2.5-Dev-NVFP4A16,text-generation,True,True,False,True,quantised
+181991,sentence-transformers/paraphrase-xlm-r-multilingual-v1,sentence-similarity,True,False,False,True,no typed relation
+181986,katuni4ka/tiny-random-llava,image-text-to-text,False,False,False,True,no typed relation
+181951,LeaderboardModel1/KAT-Coder-V2.5-Dev-AutoRound-W4A16-Tuning,text-generation,False,True,False,True,quantised
+181857,RedHatAI/Qwen3.8-27B-INT4,image-text-to-text,True,True,False,True,quantised
+181839,nightmedia/Qwen3.6-35B-A3B-Fable-Holo3.1-Qwopus-KAT-Coder-C-qx86-hi-mlx,image-text-to-text,True,True,False,True,adapter
+181736,TaylorAI/bge-micro-v2,sentence-similarity,True,False,False,True,no typed relation
+181707,EternalDragon/G4-MeroMero-26B-A4B-Heretic2,image-text-to-text,True,True,False,True,fine-tune
+181653,OpenYourMind/OpenYourMind-NVIDIA-Nemotron-3-Ultra-550B-A55B-abliterated-uncensored-NVFP4,text-generation,True,True,False,True,quantised
+181488,deepseek-ai/DeepSeek-V4-Flash-DSpark,text-generation,True,False,False,True,no typed relation
+181125,shawnw3i/Huihui-Qwen3.6-27B-abliterated-AWQ-MTP,image-text-to-text,True,True,False,True,quantised
+180809,pekkAi/Qwen3.8-27B-Uncensored-NVFP4-RTX5090,image-text-to-text,True,True,False,True,quantised
+180389,unsloth/Kimi-K3-GGUF,image-text-to-text,True,True,False,True,quantised
+180085,unsloth/Qwen3-14B-unsloth-bnb-4bit,text-generation,True,True,False,True,quantised
+180084,microsoft/phi-4,text-generation,True,False,False,True,no typed relation
+179597,unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF,text-generation,True,True,False,True,quantised
+179371,BAAI/bge-reranker-v2-minicpm-layerwise,text-classification,True,False,False,True,no typed relation
+178994,sentence-transformers/msmarco-MiniLM-L12-cos-v5,sentence-similarity,False,False,False,True,no typed relation
+178967,Hcompany/Holo-3.1-35B-A3B-GGUF,image-text-to-text,True,True,False,True,quantised
+178171,bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF,text-generation,False,True,False,True,quantised
+177922,google/gemma-4-31B-it-qat-q4_0-gguf,image-text-to-text,True,True,False,True,quantised
+177164,YuYu1015/Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated-NVFP4,text-generation,True,True,False,True,quantised
+176958,huihui-ai/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF,image-text-to-text,True,True,False,True,quantised
+176525,openbmb/MiniCPM-V-4.7-1B-gguf,image-text-to-text,True,True,False,True,quantised
+176240,huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-GGUF,image-text-to-text,True,True,False,True,quantised
+176161,nvidia/Kimi-K2.5-NVFP4,text-generation,True,True,False,True,quantised
+175804,T-Systems-onsite/cross-en-de-roberta-sentence-transformer,feature-extraction,True,False,True,True,no typed relation
+175256,Sakura721/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF,image-text-to-text,True,True,False,True,quantised
+175123,microsoft/Phi-3-mini-128k-instruct,text-generation,True,False,False,True,no typed relation
+174920,openai-community/roberta-base-openai-detector,text-classification,True,False,True,True,no typed relation
+174812,meta-llama/Llama-2-7b-hf,text-generation,True,False,False,True,no typed relation
+174623,microsoft/codebert-base,feature-extraction,False,False,False,False,no typed relation
+174368,mlx-community/gpt-oss-20b-MXFP4-Q8,text-generation,True,True,False,True,quantised
+173755,sensenova/SenseNova-Loop-9B-GGUF,image-text-to-text,True,True,False,True,quantised
+173606,circulus/koelectra-polite-v1,text-classification,False,False,False,False,no typed relation
+173395,lmstudio-community/DeepSeek-R1-0528-Qwen3-8B-MLX-8bit,text-generation,True,True,False,True,quantised
+173133,unsloth/Qwen3-VL-4B-Instruct-GGUF,image-text-to-text,True,True,False,True,quantised
+172628,zai-org/GLM-5,text-generation,True,False,False,True,no typed relation
+171986,laion/delphi-1e22-9_7Bparams-160Btokens-base-wc386k_lr1e5-sft,text-generation,True,False,False,True,no typed relation
+171506,trl-internal-testing/tiny-DiffusionGemmaForBlockDiffusion,image-text-to-text,False,False,False,True,no typed relation
+171373,Qwen/Qwen2.5-Math-1.5B-Instruct,text-generation,True,True,False,True,fine-tune
+171325,vllm/tiny-random-LlamaForCausalLM,text-generation,False,False,False,True,no typed relation
+170657,HIT-TMG/KaLM-embedding-multilingual-mini-v1,sentence-similarity,True,False,False,True,no typed relation
+170227,Qwen/Qwen2.5-72B-Instruct,text-generation,True,True,False,True,fine-tune
+170099,nvidia/DeepSeek-V4-Flash-NVFP4,text-generation,True,True,False,True,quantised
+169961,allenai/OLMo-2-0425-1B,text-generation,True,False,False,True,no typed relation
+169865,Qwen/Qwen3.5-122B-A10B,image-text-to-text,True,False,False,True,no typed relation
+169581,TheBloke/Mistral-7B-Instruct-v0.2-AWQ,text-generation,True,True,False,True,quantised
+169163,meta-llama/Llama-Guard-4-12B,image-text-to-text,True,False,False,True,no typed relation
+167950,crypter70/IndoBERT-Sentiment-Analysis,text-classification,True,True,True,True,fine-tune
+167818,thoriqfy/indobert-emotion-classification,text-classification,False,False,False,True,no typed relation
+167675,llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-GGUF,image-text-to-text,True,True,False,True,quantised
+167518,azukivc/Qwen3.8-27B-Uncensored-GGUF,text-generation,True,True,False,True,quantised
+167495,prism-ml/Bonsai-1.7B-gguf,text-generation,True,True,False,True,quantised
+167238,stepfun-ai/Step-3.5-Flash,text-generation,True,True,False,True,no typed relation
+166892,cardiffnlp/twitter-xlm-roberta-base-sentiment-multilingual,text-classification,False,False,True,True,no typed relation
+166630,mlx-community/Kimi-K2.5,text-generation,True,True,False,True,quantised
+166481,empero-ai/Qwythos-9B-v2-GGUF,image-text-to-text,True,True,False,True,quantised
+166431,openai-community/gpt2-medium,text-generation,True,False,False,True,no typed relation
+166422,Qwen/Qwen2.5-3B,text-generation,True,False,False,True,no typed relation
+165945,unsloth/Qwen2.5-7B-Instruct,text-generation,True,True,False,True,fine-tune
+165273,BAAI/bge-reranker-v2.5-gemma2-lightweight,text-classification,True,False,False,True,no typed relation
+164690,google/paligemma-3b-pt-224,image-text-to-text,True,False,False,True,no typed relation
+164668,nreimers/TinyBERT_L-4_H-312_v2,feature-extraction,False,False,False,False,no typed relation
+164504,Qwen/Qwen2.5-Coder-14B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+164360,drawais/Qwen3-Embedding-8B-AWQ-INT4,text-generation,True,True,False,True,quantised
+164255,microsoft/Phi-3.5-mini-instruct,text-generation,True,False,False,True,no typed relation
+163658,ibm-granite/granite-speech-4.1-2b-nar,feature-extraction,True,True,False,True,fine-tune
+163636,openbmb/MiniCPM5-2B-MLX,text-generation,True,False,True,True,no typed relation
+163268,ggml-org/gemma-3-4b-it-GGUF,image-text-to-text,True,True,False,True,quantised
+162913,unslothai/vram-40,feature-extraction,False,False,False,True,no typed relation
+162778,rrivera1849/LUAR-MUD,feature-extraction,True,False,False,True,no typed relation
+162447,hfmlsoc/ncii-guard-v02,text-classification,False,True,False,True,merged
+161737,zai-org/GLM-4.5,text-generation,True,False,False,True,no typed relation
+161678,christian-phu/bert-finetuned-japanese-sentiment,text-classification,True,False,False,True,no typed relation
+161437,openbmb/MiniCPM-V-4.6,image-text-to-text,True,False,False,True,no typed relation
+160800,peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF,text-generation,True,True,False,True,quantised
+160138,trl-internal-testing/tiny-GptOssForCausalLM,text-generation,False,False,False,True,no typed relation
+159471,lukey03/Qwen3.5-9B-abliterated-GGUF,image-text-to-text,True,True,False,True,quantised
+159391,iapp/OpenThai2.2-OCR-Markdown-20261127,image-text-to-text,True,True,False,True,quantised
+159150,culturerevolt/gemma-4-12b-heretic-abliterated-GGUF,text-generation,True,True,False,True,quantised
+159113,dragonkue/snowflake-arctic-embed-l-v2.0-ko,sentence-similarity,True,True,False,True,fine-tune
+159063,cyankiwi/Qwen3.5-4B-AWQ-BF16-INT8,image-text-to-text,True,True,False,True,quantised
+159060,bartowski/Qwen2.5-14B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+158777,thinkingmachines/Inkling-Small,image-text-to-text,True,False,False,True,no typed relation
+158225,bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF,image-text-to-text,True,True,False,True,quantised
+157696,llm-jp/llm-jp-4.1-8b-thinking,text-generation,True,False,False,True,no typed relation
+156704,alesha-pro/Hy4-flash-Uncensored-GGUF,image-text-to-text,True,True,False,True,quantised
+156526,farbodtavakkoli/OTel-LLM-32B-IT,text-generation,True,True,True,True,fine-tune
+156223,nvidia/gpt-oss-120b-Eagle3-short-context,text-generation,True,True,False,True,fine-tune
+156066,stepfun-ai/GOT-OCR-2.0-hf,image-text-to-text,True,False,False,True,no typed relation
+155879,unsloth/gemma-3-12b-it-qat-GGUF,image-text-to-text,True,True,False,True,quantised
+155818,sentence-transformers/distilbert-base-nli-stsb-mean-tokens,sentence-similarity,True,False,False,True,no typed relation
+155518,mlx-community/Llama-3.2-1B-Instruct-4bit,text-generation,True,True,False,True,quantised
+155474,failspy/Meta-Llama-3-8B-Instruct-abliterated-v3,text-generation,True,False,False,True,no typed relation
+155022,LiquidAI/LFM3-VL-2B-GGUF,image-text-to-text,True,True,False,True,quantised
+154929,braindecode/duin-pretrained,feature-extraction,True,False,True,True,no typed relation
+154454,thenlper/gte-base,sentence-similarity,True,False,False,True,no typed relation
+153915,thinkingmachines/Inkling-Small-NVFP4,image-text-to-text,True,True,False,True,quantised
+153814,ibm-research/MoLFormer-XL-both-10pct,feature-extraction,True,False,False,True,no typed relation
+153445,second-state/All-MiniLM-L6-v2-Embedding-GGUF,feature-extraction,True,True,False,True,quantised
+153133,thinkingmachines/Inkling-2-Small,image-text-to-text,True,False,False,True,no typed relation
+152863,unsloth/Meta-Llama-3.1-8B-Instruct,text-generation,True,True,False,True,fine-tune
+152462,llamafactory/tiny-random-qwen3,text-generation,True,True,False,True,fine-tune
+151718,kyutai/mimi,feature-extraction,True,False,False,True,no typed relation
+151616,lmstudio-community/gemma-4-26B-A4B-it-MLX-4bit,image-text-to-text,True,True,False,True,quantised
+151271,aipib/Florence-2-VQAJP2,image-text-to-text,True,True,True,True,fine-tune
+151252,antirez/qwen3.8-flash-next-gguf,text-generation,True,True,False,True,quantised
+150942,facebook/hubert-base-ls960,feature-extraction,True,False,True,True,no typed relation
+150814,MiniMaxAI/MiniMax-M3.1-Flash,image-text-to-text,True,False,False,True,no typed relation
+150775,gmunkhtur/paraphrase-multilingual-minilm-l12-v3-mn,sentence-similarity,False,True,False,True,fine-tune
+150648,deepseek-ai/DeepSeek-V2-Lite-Chat,text-generation,True,False,False,True,no typed relation
+150182,meta-models/Muse-Glimmer-30B,image-text-to-text,True,False,False,True,no typed relation
+150177,lxe/DeepSeek-V4.1-Flash-1017-dsx-t16,text-generation,True,True,False,True,quantised
+150117,unsloth/GLM-4.5-Air-GGUF,text-generation,True,True,False,True,quantised
+149905,MiniMaxAI/MiniMax-M2.7,text-generation,True,False,False,True,no typed relation
+149822,microsoft/harrier-oss-v1-0.6b,feature-extraction,True,False,False,True,no typed relation
+149805,mistralai/Mistral-7B-Instruct-v0.1,text-generation,True,True,False,True,fine-tune
+149519,deepseek-ai/DeepSeek-R1-0528,text-generation,True,False,False,True,no typed relation
+149222,ornith-ai/Ornith-1.0-397B,text-generation,True,False,False,True,no typed relation
+149111,AtomicChat/LFM3-1.7B-Uncensored-GGUF,text-generation,True,True,False,True,quantised
+148847,EleutherAI/pythia-410m,text-generation,True,False,True,True,no typed relation
+148832,LiquidAI/LFM2.5-8B-A1B-GGUF,text-generation,True,True,False,True,quantised
+148802,LiquidAI/LFM2.5-24B-A2B-GGUF,text-generation,True,True,False,True,quantised
+148775,peft-internal-testing/tiny-dummy-qwen2,text-generation,False,False,False,True,no typed relation
+147975,incoai/Qwen3.8-Flash-Next-DFlash2,text-generation,True,True,False,True,fine-tune
+147948,unsloth/flint-GGUF,text-generation,True,True,False,True,quantised
+147686,meta-llama/Llama-Guard-3-1B,text-generation,True,False,False,True,no typed relation
+147602,Qwen/Qwen2.5-VL-7B-Instruct-AWQ,image-text-to-text,True,True,False,True,quantised
+147579,Qwen/Qwen2-0.5B,text-generation,True,False,False,True,no typed relation
+147229,llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF,image-text-to-text,True,True,False,True,quantised
+146861,iarfmoose/bert-base-cased-qa-evaluator,text-classification,False,False,False,False,no typed relation
+146650,Qwen/Qwen3-VL-2B-Instruct-FP8,image-text-to-text,True,True,False,True,quantised
+146208,lmstudio-community/gemma-4-26B-A4B-it-MLX-8bit,image-text-to-text,True,True,False,True,quantised
+145944,Qwen/Qwen2.5-Coder-7B-Instruct-GPTQ-Int4,text-generation,True,True,False,True,quantised
+145480,cl-nagoya/ruri-v3-30m,sentence-similarity,True,True,True,True,fine-tune
+144659,microsoft/DialoGPT-medium,text-generation,True,False,False,True,no typed relation
+144163,RedHatAI/Meta-Llama-3.1-70B-Instruct-FP8,text-generation,True,True,False,True,quantised
+143935,lmstudio-community/gemma-4-26B-A4B-it-MLX-6bit,image-text-to-text,True,True,False,True,quantised
+143881,lmstudio-community/gemma-4-26B-A4B-it-MLX-5bit,image-text-to-text,True,True,False,True,quantised
+143211,AtomicChat/Ripple-65B-Preview-GGUF,text-generation,True,True,False,True,quantised
+142972,unsloth/Qwen3.5-2B,image-text-to-text,True,True,False,True,fine-tune
+142631,Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF,text-generation,True,True,False,True,quantised
+142625,setu4993/LEALLA-base,sentence-similarity,True,False,True,True,no typed relation
+142615,optimum-intel-internal-testing/tiny-random-llava,image-text-to-text,False,False,False,True,no typed relation
+142549,meta-llama/Llama-2-13b-chat-hf,text-generation,True,False,False,True,no typed relation
+142201,Qwen/Qwen3.5-397B-A17B,image-text-to-text,True,False,False,True,no typed relation
+142179,HuggingFaceTB/SmolLM3-3B,text-generation,True,True,False,True,fine-tune
+142167,HuggingFaceTB/SmolLM2-360M,text-generation,True,False,False,True,no typed relation
+141946,unsloth/gpt-oss-120b-GGUF,text-generation,True,True,False,True,quantised
+141805,tencent/Hy3-preview,text-generation,True,False,False,True,no typed relation
+141029,orcarouter/Qwen3.8-27B-Uncensored-GGUF,image-text-to-text,True,True,False,True,quantised
+140946,lmstudio-community/Qwen3-4B-Instruct-2507-GGUF,text-generation,False,True,False,True,quantised
+140429,laion/larger_clap_music,feature-extraction,True,False,False,True,no typed relation
+139591,MaziyarPanahi/Qwen3-0.6B-GGUF,text-generation,False,True,False,True,quantised
+138833,moonshotai/Kimi-K3.1-Pro,image-text-to-text,True,False,False,True,no typed relation
+138647,llava-hf/llava-v1.6-mistral-7b-hf,image-text-to-text,True,False,False,True,no typed relation
+138461,LiquidAI/LFM2.5-VL-3B,image-text-to-text,True,True,False,True,fine-tune
+138383,Qdrant/bge-base-en-v1.5-onnx-Q,sentence-similarity,True,True,False,True,quantised
+138267,HauhauCS/Qwen3.5-35B-A3B-Uncensored-HauhauCS-Aggressive,image-text-to-text,True,True,False,True,quantised
+138205,Qwen/Qwen3-30B-A3B-GGUF,text-generation,True,True,False,True,quantised
+138131,ggml-org/gemma-4-26B-A4B-it-GGUF,image-text-to-text,True,True,False,True,quantised
+137338,empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF,image-text-to-text,True,True,False,True,quantised
+137189,MaziyarPanahi/Qwen3-4B-GGUF,text-generation,False,True,False,True,quantised
+136902,meshllm/Kimi-K3-UD-Q4_K_XL-layers,image-text-to-text,True,True,False,True,quantised
+136834,ChristianAzinn/mxbai-embed-large-v1-gguf,feature-extraction,True,True,False,True,quantised
+136575,CohereLabs/c4ai-command-r-v01,text-generation,True,False,False,True,no typed relation
+136447,nvidia/GLM-5.3-NVFP4,text-generation,True,True,False,True,quantised
+135852,sentence-transformers/sentence-t5-base,sentence-similarity,True,False,False,True,no typed relation
+135643,BAAI/bge-base-zh-v1.5,feature-extraction,True,False,False,True,no typed relation
+135615,moonshotai/Kimi-K2.6,image-text-to-text,True,False,False,True,no typed relation
+135518,MaziyarPanahi/Qwen3-1.7B-GGUF,text-generation,False,True,False,True,quantised
+135376,sentence-transformers/multi-qa-mpnet-base-cos-v1,sentence-similarity,False,False,False,True,no typed relation
+135346,SergiioB/Qwen3.8-27B-GPTQ-Int4-sym-G128-MTP-BF16,text-generation,True,True,False,True,quantised
+135205,jinaai/jina-embeddings-v2-base-de,feature-extraction,True,False,False,True,no typed relation
+135089,allenai/OLMoE-1B-7B-0125-Instruct,text-generation,True,True,True,True,fine-tune
+134936,lmstudio-community/gemma-4-31B-it-MLX-8bit,image-text-to-text,True,True,False,True,quantised
+134606,MaziyarPanahi/Qwen3-14B-GGUF,text-generation,False,True,False,True,quantised
+134481,JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF,text-generation,True,True,False,True,quantised
+134412,MaziyarPanahi/Qwen3-8B-GGUF,text-generation,False,True,False,True,quantised
+134373,ggml-org/Qwen3.8-Flash-Next-GGUF,image-text-to-text,True,True,False,True,quantised
+134025,Qwen/Qwen3-8B-AWQ,text-generation,True,True,False,True,quantised
+133155,nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4,image-text-to-text,True,True,False,True,quantised
+133022,HuggingFaceH4/tiny-random-LlamaForCausalLM,text-generation,False,False,False,True,no typed relation
+132805,LiquidAI/LFM3-1.7B,text-generation,True,True,False,True,fine-tune
+132803,hiiamsid/sentence_similarity_spanish_es,sentence-similarity,True,False,False,True,no typed relation
+132686,lmstudio-community/gemma-4-31B-it-MLX-4bit,image-text-to-text,True,True,False,True,quantised
+132481,bartowski/LingSante-3.1-air-VL-GGUF,image-text-to-text,True,True,False,True,quantised
+132387,cointegrated/rubert-tiny-toxicity,text-classification,True,True,False,True,fine-tune
+131587,Edge0/Edge0-145B-NVFP4,text-generation,True,True,False,True,quantised
+131490,meta-models/Muse-Glimmer-30B-GGUF,image-text-to-text,True,True,False,True,quantised
+131304,deepseek-ai/DeepSeek-OCR-2,image-text-to-text,True,False,False,True,no typed relation
+131146,bumbuk/Qwen3.5-4B-AWQ-text-flat,text-generation,True,True,False,True,quantised
+131094,MaziyarPanahi/Qwen3-30B-A3B-GGUF,text-generation,False,True,False,True,quantised
+130973,MaziyarPanahi/Qwen3-32B-GGUF,text-generation,False,True,False,True,quantised
+130937,trl-internal-testing/tiny-Gemma3ForConditionalGeneration,image-text-to-text,False,False,False,True,no typed relation
+130861,google/paligemma-3b-ft-cococap-448,image-text-to-text,True,False,False,True,no typed relation
+130637,HauhauCS/Gemma-4-E2B-Uncensored-HauhauCS-Aggressive,image-text-to-text,True,True,False,True,no typed relation
+130516,sentence-transformers/paraphrase-MiniLM-L12-v2,sentence-similarity,True,False,False,True,no typed relation
+130319,llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF,image-text-to-text,True,True,False,True,quantised
+130214,dongfangshuo/Dongfangshuo-Qwen3.8-27B-NSFW-v4,image-text-to-text,True,True,False,True,fine-tune
+129955,xlnet/xlnet-base-cased,text-generation,True,False,True,True,no typed relation
+129845,Stern5497/sbert-legal-xlm-roberta-base,sentence-similarity,False,False,False,True,no typed relation
+129839,turintech/Nemotron-3.5-Bolt-E4B-Artemis-GGUF,text-generation,True,True,False,True,quantised

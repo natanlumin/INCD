@@ -36,6 +36,8 @@ def stacked(name, title, sub, cats, series, data, note):
     legend(out, series, L, H - B + 36); out.append(f'<text x="{L}" y="{H-B+72}" font-size="10.5" fill="#555">{note}</text></svg>')
     open(os.path.join(cdir, name + ".svg"), "w").write("\n".join(out)); open(os.path.join(cdir, name + ".html"), "w").write('<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff}</style></head><body>' + "\n".join(out) + "</body></html>")
 # chart 1: models created per quarter by task tag, 2023Q1 to 2026Q3
+DTXT = datetime.date.fromisoformat(date).strftime("%-d %B")
+NIDX = int(next(r["models"] for r in rd("account_concentration.csv") if r["top_n_accounts"] == "all accounts"))
 q = collections.Counter()
 for r in rd("volume_by_month_tag.csv"):
     m = r["month"]; y = int(m[:4]); qq = f"{y}Q{(int(m[5:])-1)//3+1}"; q[(qq, r["task_tag"])] += int(r["models_created"])
@@ -43,18 +45,18 @@ tags = ["text-generation", "image-text-to-text", "text-classification", "feature
 cats = [c for c in sorted({a for a, _ in q}) if "2023Q1" <= c <= "2026Q3"]
 stacked("chart1_volume_by_quarter", "Models created on the Hub per quarter, by task tag",
         f"Five task tags of the report's segmentation; {sum(q[(c,t)] for c in cats for t in tags):,} repositories created 2023Q1 to 2026Q3; creation date of the Hub record. Pull of {date}.",
-        cats, tags, q, "2026Q4 omitted (12 days). Method: process/scrum-286/method-note.md. Higher = more models created.")
+        cats, tags, q, f"2026Q4 omitted (partial quarter, to {DTXT}). Method: process/scrum-286/method-note.md. Higher = more models created.")
 # chart 2: derivative kind by year
 k = collections.Counter()
 for r in rd("volume_by_month_kind.csv"): k[(r["month"][:4], r["derivative_kind"])] += int(r["models_created"])
 kinds = ["no typed relation", "fine-tune", "quantised", "adapter", "merged"]; years = [y for y in sorted({a for a, _ in k}) if y >= "2022"]
 stacked("chart2_derivatives_by_year", "Models created per year, by declared derivative kind",
         f"Typed base-model relation in the model card (fine-tune, quantised, adapter, merged); 'no typed relation' = base models and derivatives with no declared parent. Pull of {date}.",
-        years, kinds, k, "2026 covers 1 January to 12 October. A declared relation is the uploader's statement, not verified by the Hub. Higher = more models created.")
+        years, kinds, k, f"2026 covers 1 January to {DTXT}. A declared relation is the uploader's statement, not verified by the Hub. Higher = more models created.")
 # chart 3: producer concentration, cumulative share of the index by producer rank (log x)
 conc = [(int(r["top_n_accounts"]), float(r["share_of_index"])) for r in rd("account_concentration.csv") if r["top_n_accounts"].isdigit()]
 nprod = next(r["models"] for r in rd("account_concentration.csv") if r["top_n_accounts"] == "number of accounts")
-out = frame("Account concentration: share of the index held by the accounts with most models", f"{nprod} Hub accounts hold 631,129 models; cumulative share by account rank. Pull of {date}.")
+out = frame("Account concentration: share of the index held by the accounts with most models", f"{int(nprod):,} Hub accounts hold {NIDX:,} models; cumulative share by account rank. Pull of {date}.")
 yaxis(out, 1.0, lambda v: f"{v*100:.0f}%"); import math
 xs = [1, 10, 100, 1000, 10000]; pts = []
 for n, sh in conc:

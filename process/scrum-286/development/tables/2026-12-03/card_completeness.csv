@@ -1,0 +1,11 @@
+field,present,models,share
+base model field,False,329935,0.4917
+base model field,True,341017,0.5083
+card front matter present,False,66990,0.0998
+card front matter present,True,603962,0.9002
+datasets field,False,570433,0.8502
+datasets field,True,100519,0.1498
+language field,False,461281,0.6875
+language field,True,209671,0.3125
+licence field,False,330246,0.4922
+licence field,True,340706,0.5078

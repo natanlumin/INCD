@@ -6,23 +6,23 @@ Sections 1, 1a, 2 and 3 are the drafted subsections for the skeleton's 3.3, 3.4 
 
 ## 1. Release trends and ecosystem growth
 
-The Hugging Face Hub, the main model repository, held 631,129 model repositories under the five task tags on the cut-off date, two thirds of them under text generation [EC-01]. Creation of new repositories has grown every year since 2022 and has not slowed: the first nine and a half months of 2026 already match the whole of 2025 (Table 1). The year-on-year numbers are the creation dates of the repositories on the repository platform, not release dates; a model first released elsewhere is counted when it reaches the platform.
+The Hugging Face Hub, the main model repository, held 670,952 model repositories under the five task tags on the cut-off date, two thirds of them under text generation [EC-01]. Creation of new repositories has grown every year since 2022 and has not slowed: the first eleven months of 2026 already exceed the whole of 2025 (Table 1). The year-on-year numbers are the creation dates of the repositories on the repository platform, not release dates; a model first released elsewhere is counted when it reaches the platform.
 
-**Table 1. Model repositories created per year, by task tag** (index pull of 12 October 2026; method in `method-note.md`)
+**Table 1. Model repositories created per year, by task tag** (index pull of 3 December 2026; method in `method-note.md`)
 
 | Year | text-generation | image-text-to-text | text-classification | feature-extraction | sentence-similarity | All five |
 |---|---|---|---|---|---|---|
-| 2022 | 8,791 | 229 | 12,526 | 2,240 | 1,095 | 24,881 |
-| 2023 | 32,211 | 1,578 | 29,991 | 3,162 | 1,631 | 68,573 |
-| 2024 | 114,278 | 4,206 | 32,807 | 4,126 | 4,645 | 160,062 |
-| 2025 | 138,205 | 10,922 | 31,029 | 5,553 | 7,061 | 192,770 |
-| 2026 (to 12 Oct) | 129,400 | 25,208 | 17,799 | 6,456 | 5,980 | 184,843 |
+| 2022 | 8,781 | 229 | 12,521 | 2,239 | 1,095 | 24,865 |
+| 2023 | 32,196 | 1,575 | 29,970 | 3,153 | 1,630 | 68,524 |
+| 2024 | 113,705 | 4,179 | 32,775 | 4,125 | 4,649 | 159,433 |
+| 2025 | 136,749 | 10,774 | 30,926 | 5,541 | 7,045 | 191,035 |
+| 2026 (to 3 Dec) | 154,753 | 34,051 | 24,233 | 7,560 | 6,498 | 227,095 |
 
-**Figure 1. Models created per quarter, by task tag** (same pull; 2026Q4 omitted, twelve days)
+**Figure 1. Models created per quarter, by task tag** (same pull; 2026Q4 omitted, a partial quarter)
 
-![Models created per quarter by task tag](development/charts/2026-10-12/chart1_volume_by_quarter.png)
+![Models created per quarter by task tag](development/charts/2026-12-03/chart1_volume_by_quarter.png)
 
-Three things in the quarterly series matter for assessment. Text generation is the volume: about 40,000 new repositories a quarter through 2026. Image-and-text input, the input qualifier of the segmentation, is the growth: 2,840 in the third quarter of 2025, 10,695 in the third quarter of 2026, nearly fourfold in a year, and already a quarter of the text-generation rate. Classification and embedding models are flat to falling in count while remaining the bulk of what is deployed by download, which is where the widely used sample of section 2 looks.
+Three things in the quarterly series matter for assessment. Text generation is the volume: about 40,000 new repositories a quarter through 2026. Image-and-text input, the input qualifier of the segmentation, is the growth: 2,815 in the third quarter of 2025, 10,411 in the third quarter of 2026, nearly fourfold in a year, and already a quarter of the text-generation rate. Classification and embedding models are flat to falling in count while remaining the bulk of what is deployed by download, which is where the widely used sample of section 2 looks.
 
 ### 1.1 Derivative and quantised variants
 
@@ -32,36 +32,36 @@ A model card may declare the model's base model, and the platform types the rela
 
 | Year | no typed relation | fine-tune | quantised | adapter | merged | Typed relation, share |
 |---|---|---|---|---|---|---|
-| 2022 | 24,662 | 212 | 7 | 0 | 0 | 1% |
-| 2023 | 59,456 | 6,481 | 2,436 | 188 | 12 | 13% |
-| 2024 | 105,757 | 33,177 | 13,706 | 1,257 | 6,165 | 34% |
-| 2025 | 93,474 | 62,567 | 22,763 | 8,517 | 5,449 | 52% |
-| 2026 (to 12 Oct) | 55,930 | 53,992 | 36,030 | 37,419 | 1,472 | 70% |
+| 2022 | 24,644 | 214 | 7 | 0 | 0 | 1% |
+| 2023 | 59,359 | 6,479 | 2,442 | 232 | 12 | 13% |
+| 2024 | 105,109 | 33,216 | 13,773 | 1,297 | 6,038 | 34% |
+| 2025 | 92,384 | 62,341 | 22,674 | 8,580 | 5,056 | 52% |
+| 2026 (to 3 Dec) | 65,322 | 68,636 | 48,378 | 42,958 | 1,801 | 71% |
 
-**Figure 2. Models created per year, by declared derivative kind** (same pull; 2026 to 12 October)
+**Figure 2. Models created per year, by declared derivative kind** (same pull; 2026 to 3 December)
 
-![Models created per year by derivative kind](development/charts/2026-10-12/chart2_derivatives_by_year.png)
+![Models created per year by derivative kind](development/charts/2026-12-03/chart2_derivatives_by_year.png)
 
-Within the derivatives, the kinds have changed order. Fine-tunes led until 2025. In 2026 adapters are the fastest-growing kind, from 8,517 in 2025 to 37,419 in nine and a half months, and quantised copies grew by more than half; merged models fell back. For the lifecycle framework this means that the object an organisation selects is, more often each year, an adapter or a quantised copy whose relation to a base model is a declared field, and whose assessment therefore starts from a declared parent rather than from a file the platform guarantees anything about.
+Within the derivatives, the kinds have changed order. Fine-tunes led until 2025. In 2026 adapters are the fastest-growing kind, from 8,580 in 2025 to 42,958 in eleven months, and quantised copies more than doubled; merged models fell back. For the lifecycle framework this means that the object an organisation selects is, more often each year, an adapter or a quantised copy whose relation to a base model is a declared field, and whose assessment therefore starts from a declared parent rather than from a file the platform guarantees anything about.
 
 ### 1.2 Concentration by publishing account
 
-The item asks for "publisher concentration". The unit here is the platform account that holds a repository, because that is what the index records; an account is a producer in the glossary's sense only when it trained the model, and the accounts that publish most are not those. Publication is not concentrated: 131,244 accounts hold the 631,129 repositories; the largest holds 0.7%, the ten largest 5.6%, and it takes the top 10,000 accounts to reach two thirds (Table 3, Figure 3). The accounts at the top of the count are, by their own naming and by the relations their repositories declare, conversion and quantisation accounts and automated generators rather than producers; the list is in `development/tables/2026-10-12/accounts_top100.csv`. Concentration by use, as opposed to by count, is a different picture and is read from the widely used sample in section 2.
+The item asks for "publisher concentration". The unit here is the platform account that holds a repository, because that is what the index records; an account is a producer in the glossary's sense only when it trained the model, and the accounts that publish most are not those. Publication is not concentrated: 140,893 accounts hold the 670,952 repositories; the largest holds 0.7%, the ten largest 5.3%, and it takes the top 10,000 accounts to reach nearly two thirds (Table 3, Figure 3). The accounts at the top of the count are, by their own naming and by the relations their repositories declare, conversion and quantisation accounts and automated generators rather than producers; the list is in `development/tables/2026-12-03/accounts_top100.csv`. Concentration by use, as opposed to by count, is a different picture and is read from the widely used sample in section 2.
 
 **Table 3. Account concentration** (same pull; an account is the platform account that holds the repository, a producer, a converter or an individual)
 
 | Accounts, ranked by models | Models | Share of the index |
 |---|---|---|
 | top 1 | 4,566 | 0.7% |
-| top 10 | 35,589 | 5.6% |
-| top 100 | 115,223 | 18.3% |
-| top 1,000 | 236,223 | 37.4% |
-| top 10,000 | 406,318 | 64.4% |
-| all 131,244 accounts | 631,129 | 100% |
+| top 10 | 35,755 | 5.3% |
+| top 100 | 118,114 | 17.6% |
+| top 1,000 | 243,183 | 36.2% |
+| top 10,000 | 423,467 | 63.1% |
+| all 140,893 accounts | 670,952 | 100% |
 
 **Figure 3. Share of the index held by the accounts with most models** (same pull)
 
-![Account concentration](development/charts/2026-10-12/chart3_account_concentration.png)
+![Account concentration](development/charts/2026-12-03/chart3_account_concentration.png)
 
 <!-- eco:start -->
 ## 1a. The other repositories beside the Hub
@@ -158,23 +158,23 @@ What can be known about a model before running it is what its card and the platf
 
 ### 2.1 Licence families
 
-Half of the index carries no licence field (Table 4). Where a licence is stated it is overwhelmingly permissive, Apache, MIT, BSD or Creative Commons attribution; producer licences, the Llama, Gemma, DeepSeek and Qwen terms, are a twentieth of the index and a twelfth of the licensed part. The licence field is a free choice of the uploader; the platform offers the list but does not require a value [HF-14, HF-15].
+Half of the index carries no licence field (Table 4). Where a licence is stated it is overwhelmingly permissive, Apache, MIT, BSD or Creative Commons attribution; producer licences, the Llama, Gemma, DeepSeek and Qwen terms, are a twentieth of the index and a thirteenth of the licensed part. The licence field is a free choice of the uploader; the platform offers the list but does not require a value [HF-14, HF-15].
 
 **Table 4. Licence families** (same pull; grouping in `development/analyse_index.py`)
 
 | Licence family | Models | Share of the index |
 |---|---|---|
-| no licence field | 325,264 | 51.5% |
-| permissive | 236,505 | 37.5% |
-| other, stated as 'other' | 27,749 | 4.4% |
-| producer licence | 24,956 | 4.0% |
-| non-commercial | 9,609 | 1.5% |
-| copyleft | 2,647 | 0.4% |
-| open rail | 2,129 | 0.3% |
-| other named licence | 1,779 | 0.3% |
-| stated as unknown | 491 | 0.1% |
+| no licence field | 330,246 | 49.2% |
+| permissive | 263,930 | 39.3% |
+| other, stated as 'other' | 32,148 | 4.8% |
+| producer licence | 26,249 | 3.9% |
+| non-commercial | 10,837 | 1.6% |
+| copyleft | 2,920 | 0.4% |
+| open rail | 2,178 | 0.3% |
+| other named licence | 1,942 | 0.3% |
+| stated as unknown | 502 | 0.1% |
 
-The field is being filled in more often. Two in three repositories created in 2026 state a licence, against two in five in each of the three years before (Table 4a). The cause is not in the data; the platform's upload flow and its licence list are the likely drivers and this is recorded as emerging, not established.
+The field is being filled in more often. Seven in ten repositories created in 2026 state a licence, against two in five in each of the three years before (Table 4a). The cause is not in the data; the platform's upload flow and its licence list are the likely drivers and this is recorded as emerging, not established.
 
 **Table 4a. Licence field by creation year** (same pull)
 
@@ -183,51 +183,51 @@ The field is being filled in more often. Two in three repositories created in 20
 | 2022 | 28% | 89% | 0% |
 | 2023 | 43% | 72% | 7% |
 | 2024 | 42% | 71% | 12% |
-| 2025 | 41% | 81% | 9% |
-| 2026 | 66% | 79% | 6% |
+| 2025 | 42% | 81% | 9% |
+| 2026 | 70% | 79% | 6% |
 
 ### 2.2 Model-card completeness
 
-Nine in ten repositories have a card with machine-readable front matter, but the fields that carry provenance are much rarer: a base model in half, training datasets in one in seven (Table 5). The gated flag, the platform's one access control at selection, is set on 1.8% of the index.
+Nine in ten repositories have a card with machine-readable front matter, but the fields that carry provenance are much rarer: a base model in half, training datasets in one in seven (Table 5). The gated flag, the platform's one access control at selection, is set on 2.0% of the index.
 
 **Table 5. Model-card fields present** (same pull)
 
 | Field | Models with it | Share of the index |
 |---|---|---|
-| card front matter present | 564,125 | 89.4% |
-| licence field | 305,865 | 48.5% |
-| base model field | 308,609 | 48.9% |
-| datasets field | 90,660 | 14.4% |
-| language field | 186,935 | 29.6% |
+| card front matter present | 603,962 | 90.0% |
+| licence field | 340,706 | 50.8% |
+| base model field | 341,017 | 50.8% |
+| datasets field | 100,519 | 15.0% |
+| language field | 209,671 | 31.3% |
 
 ### 2.3 Provenance metadata among widely used models
 
-The acceptance criterion asks what fraction of widely used models carry usable provenance metadata. Sample: the 1,000 repositories with the most downloads in the 30 days before the cut-off, across the five task tags, threshold 130,168 downloads; the sample and threshold are in `development/tables/2026-10-12/widely_used_sample.csv`, and the top 100 and top 10,000 are given beside it to show the sensitivity to the cut (Table 6). Usable provenance metadata is defined as the two fields the framework reads at selection: a licence and a declared parent relation; the stricter column adds declared training data.
+The acceptance criterion asks what fraction of widely used models carry usable provenance metadata. Sample: the 1,000 repositories with the most downloads in the 30 days before the cut-off, across the five task tags, threshold 129,839 downloads; the sample and threshold are in `development/tables/2026-12-03/widely_used_sample.csv`, and the top 100 and top 10,000 are given beside it to show the sensitivity to the cut (Table 6). Usable provenance metadata is defined as the two fields the framework reads at selection: a licence and a declared parent relation; the stricter column adds declared training data.
 
 **Table 6. Declared fields present, by population** (same pull; downloads are the platform's 30-day counter on the cut-off date [EC-03])
 
 | Population | Models | Licence field | Base-model field | Datasets field | Licence and base model | All three |
 |---|---|---|---|---|---|---|
-| top 100 by 30-day downloads | 100 | 96% | 46% | 10% | 45% | 4% |
-| top 1,000 (the widely used sample) by 30-day downloads | 1,000 | 88% | 53% | 13% | 49% | 5% |
-| top 10,000 by 30-day downloads | 10,000 | 86% | 68% | 17% | 62% | 10% |
-| all models in the index | 631,129 | 48% | 49% | 14% | 34% | 8% |
+| top 100 by 30-day downloads | 100 | 97% | 56% | 8% | 56% | 4% |
+| top 1,000 (the widely used sample) by 30-day downloads | 1,000 | 90% | 58% | 11% | 56% | 4% |
+| top 10,000 by 30-day downloads | 10,000 | 89% | 70% | 15% | 65% | 9% |
+| all models in the index | 670,952 | 51% | 51% | 15% | 37% | 9% |
 
-The finding: among the thousand most used models, 49% carry both a licence and a declared parent; 5% also declare their training data. Licence coverage is far higher in the widely used set than in the index, 88% against 48%, because the used set is dominated by named producers and by quantisers who copy the parent's licence. The parent field is not: 53% in the sample, and 46% in the top hundred, which contains the base models themselves, for which no parent exists. The sample holds 379 quantised copies, 139 fine-tunes, 5 adapters and 4 merged models against 473 with no typed relation, and nothing in the metadata says which of those 473 are base models and which are derivatives with the parent left blank. That is the practical limit of attestable provenance on the platform: the field exists, the platform types and displays it [EC-02], but its absence is uninformative and its presence is unverified.
+The finding: among the thousand most used models, 56% carry both a licence and a declared parent; 4% also declare their training data. Licence coverage is far higher in the widely used set than in the index, 90% against 51%, because the used set is dominated by named producers and by quantisers who copy the parent's licence. The parent field is not: 58% in the sample, and 56% in the top hundred, which contains the base models themselves, for which no parent exists. The sample holds 442 quantised copies, 126 fine-tunes, 4 adapters and 3 merged models against 425 with no typed relation, and nothing in the metadata says which of those 425 are base models and which are derivatives with the parent left blank. That is the practical limit of attestable provenance on the platform: the field exists, the platform types and displays it [EC-02], but its absence is uninformative and its presence is unverified.
 
 ## 3. Ecosystem outlook, 12 to 24 months
 
-Every item in this section is the authors' assessment on the trend measured above and carries the forecast label, dated 12 October 2026. None is a measured result. The observed trend each extends is named so that the two are not confused.
+Every item in this section is the authors' assessment on the trend measured above and carries the forecast label, dated 3 December 2026. None is a measured result. The observed trend each extends is named so that the two are not confused.
 
-**Table 7. Forecast items** (authors' assessment, 12 October 2026)
+**Table 7. Forecast items** (authors' assessment, 3 December 2026)
 
 | # | Observed trend (established, sections 1 and 2) | Forecast, 12 to 24 months | Label |
 |---|---|---|---|
-| 1 | 160,000, 193,000 and 185,000 new repositories in 2024, 2025 and the first nine and a half months of 2026 | 220,000 to 260,000 new repositories a year under the five tags; the index passes one million entries during 2027 | forecast |
-| 2 | Typed derivative share of new repositories 34%, 52%, 70% over the same three years; adapters fourfold in a year | Three in four new repositories declare a parent by 2027; adapters and quantised copies, not fine-tunes, are the typical derivative | forecast |
+| 1 | 159,000, 191,000 and 227,000 new repositories in 2024, 2025 and the first eleven months of 2026 | 220,000 to 260,000 new repositories a year under the five tags; the index passes one million entries during 2027 | forecast |
+| 2 | Typed derivative share of new repositories 34%, 52%, 71% over the same three years; adapters fivefold in a year | Three in four new repositories declare a parent by 2027; adapters and quantised copies, not fine-tunes, are the typical derivative | forecast |
 | 3 | Image-and-text input nearly fourfold in a year, a quarter of the text-generation rate by 2026Q3 | Image-and-text input becomes the common case for new generative models rather than a qualifier on a few; assessment methods that assume text-only input cover a shrinking share | forecast |
-| 4 | Licence field present on 66% of 2026 repositories against 41% to 43% in 2023 to 2025 | A licence on most new repositories by 2027; training-data disclosure stays below one in five, so the assessment gaps at selection remain the parent relation and the training data | forecast |
-| 5 | 131,244 publishing accounts; the top 10,000 hold two thirds | No consolidation by count; the number of accounts an organisation may meet at selection keeps growing, and the account name carries less information about the producer each year | forecast |
+| 4 | Licence field present on 70% of 2026 repositories against 42% to 43% in 2023 to 2025 | A licence on most new repositories by 2027; training-data disclosure stays below one in five, so the assessment gaps at selection remain the parent relation and the training data | forecast |
+| 5 | 140,893 publishing accounts; the top 10,000 hold nearly two thirds | No consolidation by count; the number of accounts an organisation may meet at selection keeps growing, and the account name carries less information about the producer each year | forecast |
 
 What this implies for assessment burden, as the authors' assessment:
 
@@ -248,6 +248,6 @@ Research cut-off 12 October 2026. Platform-prefixed citations resolve to the SCR
 
 | ID | Source | URL | Date or version on page | Verified |
 |---|---|---|---|---|
-| EC-01 | Hub model API, index pull of 12 October 2026; Hugging Face; this item's `method-note.md` and `development/pull_index.py` | https://huggingface.co/api/models (queries in the method note); Hub API documentation https://huggingface.co/docs/hub/api | pull 14:50 to 15:01 UTC, 12 October 2026 | [CHECKED] measured data: 631,129 records; per-tag counts match the search page's same-day totals to within three |
-| EC-02 | Model Cards, "Specifying a base model"; Hugging Face Hub documentation | https://huggingface.co/docs/hub/model-cards | no date shown; read 12 October 2026 | [CHECKED] "The Hub will infer the type of relationship from the current model to the base model ("adapter", "merge", "quantized", "finetune") but you can also set it explicitly"; base_model is card metadata set by the uploader |
-| EC-03 | Models Download Stats; Hugging Face Hub documentation | https://huggingface.co/docs/hub/models-download-stats | no date shown; read 12 October 2026 | [PARTIAL] page body not readable without a browser session; the API field `downloads` used here is the counter the page documents, and `downloadsAllTime` is kept in the records as the lifetime counter |
+| EC-01 | Hub model API, index pull of 3 December 2026; Hugging Face; this item's `method-note.md` and `development/pull_index.py` | https://huggingface.co/api/models (queries in the method note); Hub API documentation https://huggingface.co/docs/hub/api | pull 10:09 to 10:17 UTC, 3 December 2026 | [CHECKED] measured data: 670,952 records; per-tag counts match the search page's same-day totals to within three |
+| EC-02 | Model Cards, "Specifying a base model"; Hugging Face Hub documentation | https://huggingface.co/docs/hub/model-cards | no date shown; read 12 October 2026, re-read 3 December 2026 | [CHECKED] "The Hub will infer the type of relationship from the current model to the base model ("adapter", "merge", "quantized", "finetune") but you can also set it explicitly"; base_model is card metadata set by the uploader |
+| EC-03 | Models Download Stats; Hugging Face Hub documentation | https://huggingface.co/docs/hub/models-download-stats | no date shown; read 12 October 2026, re-read 3 December 2026 | [PARTIAL] page body not readable without a browser session; the API field `downloads` used here is the counter the page documents, and `downloadsAllTime` is kept in the records as the lifetime counter |

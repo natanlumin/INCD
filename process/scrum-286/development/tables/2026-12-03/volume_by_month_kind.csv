@@ -1,0 +1,248 @@
+month,derivative_kind,models_created
+2022-03,fine-tune,69
+2022-03,no typed relation,10120
+2022-03,quantised,4
+2022-04,fine-tune,11
+2022-04,no typed relation,1722
+2022-05,fine-tune,11
+2022-05,no typed relation,1946
+2022-06,fine-tune,18
+2022-06,no typed relation,1910
+2022-06,quantised,3
+2022-07,fine-tune,17
+2022-07,no typed relation,1158
+2022-08,fine-tune,16
+2022-08,no typed relation,1087
+2022-09,fine-tune,15
+2022-09,no typed relation,1164
+2022-10,fine-tune,14
+2022-10,no typed relation,1386
+2022-11,fine-tune,20
+2022-11,no typed relation,2210
+2022-12,fine-tune,23
+2022-12,no typed relation,1941
+2023-01,fine-tune,53
+2023-01,no typed relation,2672
+2023-01,quantised,2
+2023-02,fine-tune,25
+2023-02,no typed relation,2399
+2023-02,quantised,1
+2023-03,fine-tune,24
+2023-03,no typed relation,3775
+2023-04,adapter,1
+2023-04,fine-tune,31
+2023-04,no typed relation,3758
+2023-04,quantised,1
+2023-05,adapter,3
+2023-05,fine-tune,39
+2023-05,no typed relation,4690
+2023-05,quantised,59
+2023-06,adapter,5
+2023-06,fine-tune,36
+2023-06,no typed relation,4824
+2023-06,quantised,40
+2023-07,adapter,26
+2023-07,fine-tune,415
+2023-07,no typed relation,4421
+2023-07,quantised,53
+2023-08,adapter,20
+2023-08,fine-tune,801
+2023-08,no typed relation,4788
+2023-08,quantised,154
+2023-09,adapter,33
+2023-09,fine-tune,890
+2023-09,no typed relation,4749
+2023-09,quantised,552
+2023-10,adapter,36
+2023-10,fine-tune,1187
+2023-10,no typed relation,5535
+2023-10,quantised,405
+2023-11,adapter,51
+2023-11,fine-tune,1366
+2023-11,no typed relation,10394
+2023-11,quantised,533
+2023-12,adapter,57
+2023-12,fine-tune,1612
+2023-12,merged,12
+2023-12,no typed relation,7354
+2023-12,quantised,642
+2024-01,adapter,53
+2024-01,fine-tune,1746
+2024-01,merged,327
+2024-01,no typed relation,9946
+2024-01,quantised,653
+2024-02,adapter,655
+2024-02,fine-tune,1704
+2024-02,merged,413
+2024-02,no typed relation,9272
+2024-02,quantised,238
+2024-03,adapter,53
+2024-03,fine-tune,2292
+2024-03,merged,647
+2024-03,no typed relation,9553
+2024-03,quantised,511
+2024-04,adapter,56
+2024-04,fine-tune,2807
+2024-04,merged,1591
+2024-04,no typed relation,11115
+2024-04,quantised,643
+2024-05,adapter,59
+2024-05,fine-tune,3142
+2024-05,merged,440
+2024-05,no typed relation,15254
+2024-05,quantised,1012
+2024-06,adapter,35
+2024-06,fine-tune,3035
+2024-06,merged,377
+2024-06,no typed relation,12269
+2024-06,quantised,973
+2024-07,adapter,114
+2024-07,fine-tune,2518
+2024-07,merged,176
+2024-07,no typed relation,9867
+2024-07,quantised,904
+2024-08,adapter,33
+2024-08,fine-tune,1434
+2024-08,merged,202
+2024-08,no typed relation,5783
+2024-08,quantised,957
+2024-09,adapter,56
+2024-09,fine-tune,2584
+2024-09,merged,303
+2024-09,no typed relation,4569
+2024-09,quantised,1179
+2024-10,adapter,44
+2024-10,fine-tune,2616
+2024-10,merged,427
+2024-10,no typed relation,4880
+2024-10,quantised,1446
+2024-11,adapter,68
+2024-11,fine-tune,3983
+2024-11,merged,387
+2024-11,no typed relation,6915
+2024-11,quantised,3227
+2024-12,adapter,71
+2024-12,fine-tune,5355
+2024-12,merged,748
+2024-12,no typed relation,5686
+2024-12,quantised,2030
+2025-01,adapter,214
+2025-01,fine-tune,6346
+2025-01,merged,695
+2025-01,no typed relation,6650
+2025-01,quantised,2002
+2025-02,adapter,152
+2025-02,fine-tune,4701
+2025-02,merged,872
+2025-02,no typed relation,9201
+2025-02,quantised,1898
+2025-03,adapter,120
+2025-03,fine-tune,6129
+2025-03,merged,1039
+2025-03,no typed relation,8658
+2025-03,quantised,2056
+2025-04,adapter,178
+2025-04,fine-tune,8854
+2025-04,merged,811
+2025-04,no typed relation,11298
+2025-04,quantised,1885
+2025-05,adapter,133
+2025-05,fine-tune,5632
+2025-05,merged,371
+2025-05,no typed relation,7913
+2025-05,quantised,2657
+2025-06,adapter,117
+2025-06,fine-tune,4849
+2025-06,merged,157
+2025-06,no typed relation,7784
+2025-06,quantised,2556
+2025-07,adapter,969
+2025-07,fine-tune,4094
+2025-07,merged,166
+2025-07,no typed relation,7499
+2025-07,quantised,1616
+2025-08,adapter,967
+2025-08,fine-tune,5421
+2025-08,merged,285
+2025-08,no typed relation,5793
+2025-08,quantised,1609
+2025-09,adapter,1081
+2025-09,fine-tune,4296
+2025-09,merged,239
+2025-09,no typed relation,7044
+2025-09,quantised,1223
+2025-10,adapter,1265
+2025-10,fine-tune,3421
+2025-10,merged,115
+2025-10,no typed relation,6797
+2025-10,quantised,1786
+2025-11,adapter,1442
+2025-11,fine-tune,4398
+2025-11,merged,124
+2025-11,no typed relation,7273
+2025-11,quantised,1601
+2025-12,adapter,1942
+2025-12,fine-tune,4200
+2025-12,merged,182
+2025-12,no typed relation,6474
+2025-12,quantised,1785
+2026-01,adapter,2729
+2026-01,fine-tune,4512
+2026-01,merged,177
+2026-01,no typed relation,6074
+2026-01,quantised,1589
+2026-02,adapter,7065
+2026-02,fine-tune,4880
+2026-02,merged,142
+2026-02,no typed relation,4182
+2026-02,quantised,2323
+2026-03,adapter,4883
+2026-03,fine-tune,4682
+2026-03,merged,135
+2026-03,no typed relation,5102
+2026-03,quantised,3865
+2026-04,adapter,3762
+2026-04,fine-tune,6133
+2026-04,merged,160
+2026-04,no typed relation,6954
+2026-04,quantised,3459
+2026-05,adapter,4185
+2026-05,fine-tune,5599
+2026-05,merged,119
+2026-05,no typed relation,7595
+2026-05,quantised,3580
+2026-06,adapter,2696
+2026-06,fine-tune,5024
+2026-06,merged,189
+2026-06,no typed relation,5218
+2026-06,quantised,3943
+2026-07,adapter,3280
+2026-07,fine-tune,5821
+2026-07,merged,155
+2026-07,no typed relation,5168
+2026-07,quantised,3848
+2026-08,adapter,3915
+2026-08,fine-tune,6280
+2026-08,merged,138
+2026-08,no typed relation,5148
+2026-08,quantised,5587
+2026-09,adapter,3122
+2026-09,fine-tune,6913
+2026-09,merged,135
+2026-09,no typed relation,7939
+2026-09,quantised,4959
+2026-10,adapter,3777
+2026-10,fine-tune,8893
+2026-10,merged,200
+2026-10,no typed relation,5817
+2026-10,quantised,7250
+2026-11,adapter,3264
+2026-11,fine-tune,9151
+2026-11,merged,230
+2026-11,no typed relation,5473
+2026-11,quantised,7209
+2026-12,adapter,280
+2026-12,fine-tune,748
+2026-12,merged,21
+2026-12,no typed relation,652
+2026-12,quantised,766
