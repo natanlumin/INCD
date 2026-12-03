@@ -183,7 +183,7 @@ Table 2):
 - **S2 adjustment**: the organisation changes the model, by fine-tuning, an adapter, a merge, quantisation or
   conversion, or has another party change it;
 - **S3 deployment**: the model is put into service with what surrounds it: serving software, configuration,
-  retrieval, tools, guards and access;
+  retrieval, tools, guardrails and access;
 - **S4 runtime detection**: the model runs, and what deployment fixed and what arrives at its input are
   watched.
 
@@ -223,7 +223,7 @@ The glossary marks every threat as acting at model level or system level (SCRUM-
 here by one test.
 
 > Move the same model file to a deployment with nothing around it: no system prompt, no retrieval, no tools,
-> no guard (SCRUM-281), default serving settings. If the threat goes with the file, it is model level. If it
+> no guardrail (SCRUM-281), default serving settings. If the threat goes with the file, it is model level. If it
 > stays behind, it is system level.
 
 A model-level threat is a property of the numbers. It is present in every deployment of that file, and a
@@ -248,7 +248,7 @@ The boundary decides three things the later chapters depend on:
 - **Who answers.** In possession, the organisation answers for both sides. By proxy, the producer answers for
   the model and the serving provider (SCRUM-281) for the endpoint, never for the model itself, so a
   model-level threat cannot be passed to the serving provider.
-- **Which control can meet it.** A guard placed around the model is a system-level control; it can contain a
+- **Which control can meet it.** A guardrail placed around the model is a system-level control; it can contain a
   model-level threat on the inputs it sees, and it does not remove it from the file.
 
 ### 1.6 The shape of an entry
@@ -641,7 +641,7 @@ Framework: as Table 2.
 ### T17. Jailbreaks
 
 *Enters at: S4, through the person writing the input, first answerable at Q4.2 on e4.3; exposure fixed at S3,
-Q3.2, by the serving settings and guards (SCRUM-284). For an open-source model the attacker can also hold the
+Q3.2, by the serving settings and guardrails (SCRUM-284). For an open-source model the attacker can also hold the
 file, and prepare the jailbreak offline.*
 
 A jailbreak is an input that makes the model produce what its safeguard (SCRUM-281) was trained to refuse. It differs
@@ -809,7 +809,7 @@ serving-side routes of the supply-chain document, plugins, custom operators and 
 | T14 merge contamination | the inherited behaviour | none | comparison with each parent, Q2.2, Q2.3 | outputs, Q4.2 |
 | T15 direct prompt injection | the susceptibility | what the deployment's instructions protect and its output reaches | behaviour, Q1.6 | inputs and outputs, Q4.2 |
 | T16 indirect prompt injection | the susceptibility | retrieval, tools and permissions | behaviour, Q1.6 | content arriving, Q4.2 |
-| T17 jailbreaks | the safeguard's resistance | generation settings and guards | behaviour and internals, Q1.6 | inputs and outputs, Q4.2 |
+| T17 jailbreaks | the safeguard's resistance | generation settings and guardrails | behaviour and internals, Q1.6 | inputs and outputs, Q4.2 |
 | T18 model extraction | none | what the endpoint returns and to whom | none | access record, Q4.4 |
 | T19 training-data extraction | memorisation | outputs returned, access granted | behaviour, Q1.6, Q2.3 | outputs, Q4.2 |
 | T20 membership inference | what the numbers retain | outputs and confidence values exposed | behaviour, Q2.3 | outputs, Q4.2 |
