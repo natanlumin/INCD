@@ -6,6 +6,30 @@ document that uses an identifier from outside itself lists it in its own "Symbol
 document" table and points here or to the owner. A new set is added to this index before any chapter uses it. `check_refs.py`, beside this file, reads the
 owner tables listed below; a new set needs a line there too.
 
+## Internal items and their report sections
+
+Working drafts refer to each other by Jira number, a stable key while the table of contents moves. Text that
+goes to the report draft or the customer refers to the report section by number and name instead, never to a
+SCRUM number or a file. This table is the only mapping; when the table of contents changes, only it changes.
+
+| Internal item | Report section |
+|---|---|
+| SCRUM-281, glossary | Appendix D, Glossary |
+| SCRUM-281, citation policy, confidence labels, cut-off | 2.4 Evidence standards and research cut-off |
+| SCRUM-294 | 2.3 Threat classification and decision cycle; Appendix A, Threat disposition table |
+| SCRUM-280 | 3.1 Repositories and hosting platforms; 3.2 Model types, tasks and artefact formats |
+| SCRUM-286 | 3.3 Release trends and ecosystem growth; 3.4 Licensing and provenance in practice; 3.5 Ecosystem outlook |
+| supply-chain document | 4.2 Supply-chain and artefact-level threats |
+| SCRUM-288 | 4.3 Model-integrity threats (T9 to T14); 4.4 Inference-time and runtime threats (T15 to T21) |
+| SCRUM-293 | 4.5 Threat × model-type matrix; 4.7 Emerging and forecast threats |
+| SCRUM-295 | 5.1 Control inventory; 5.2 Control maturity |
+| SCRUM-284 | 6.1 Lifecycle assessment framework |
+| SCRUM-289 | 6.2 Publicly attestable properties; 6.3 Properties discoverable only by testing |
+| SCRUM-290 | 6.4 Assessment tooling |
+| every source log | Appendix E, Bibliography and source log |
+
+Glossary tags such as "(SCRUM-281)" after a term are dropped, not converted: Appendix D defines every term.
+
 ## Identifier sets
 
 | Set | What it names | Owner document | Where in it | Report section |

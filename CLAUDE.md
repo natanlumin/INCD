@@ -23,6 +23,9 @@ follow on every change.
 - `python3 governing/check_refs.py` reports 0 errors (ids, short labels, source logs, symbol tables).
 - `python3 process/scrum-295/check295.py` passes after any change to the rubric or a score.
 - No em or en dashes anywhere; ranges are written "1 to 5".
+- Anything leaving the repo for the report draft or the customer (paste lists, shared pages) passes
+  `python3 governing/check_public.py FILE`: no SCRUM numbers, plan labels or file paths; report sections
+  by number and name instead, mapped in `governing/ids.md`. Working drafts keep SCRUM keys until assembly.
 
 ## Fixed decisions (3 December 2026)
 
