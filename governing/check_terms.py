@@ -10,7 +10,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCOPE = ["governing", "foundation", "landscape", "lay-package", "report-sections", "process"]
-SKIP_DIRS = {"development", ".git"}
+SKIP_DIRS = {"development", ".git", "report-draft-sync"}  # report-draft-sync quotes the old draft wording it replaces
 # research files dated at the cut-off keep their wording; they are sources, not report text
 RESEARCH = {"landscape"}
 # report text awaiting a decision: listed, not counted
