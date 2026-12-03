@@ -16,6 +16,8 @@ https://claude.ai/artifact/YGQLUH5WFXVUMu3pvjQoYd.
   only (E1, E3 added).
 - Disputed, for Dan: T4, T9, T20, each with a proposed decision and an alternative; THR-4's matrix cells are
   now their evidence (SCRUM-293, Part 6).
+- December refresh (cut-off 3 December 2026): new public items for T1 to T21 and E1 to E3 screened; none
+  changes a threat label or a disposition. Two Hub malware reports (blogs) are motivating only (style guide §2.2).
 - Dan's signature: pending.
 
 ## Done when THR-4 (SCRUM-293) was drafted (3 December 2026), kept for the record
