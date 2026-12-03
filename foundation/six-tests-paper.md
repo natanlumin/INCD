@@ -168,7 +168,7 @@ of r (r′ = r(D + δD)). Hence: same framework, two classes of operator.
 | Steering-vector poisoning | how firmly the line is drawn | perturbation of the contrastive set | estimator of r | 1 − cos(r_pois, r_clean), null-controlled |
 
 The attacker's prize is the same on every axis: fluent compliance. All three test the robustness of
-the safeguard that lives inside the file, as opposed to any guard placed around it.
+the safeguard that lives inside the file, as opposed to any guardrail placed around it.
 
 ### 4.2 Angular steering (the twist test)
 

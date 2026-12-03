@@ -93,7 +93,7 @@ one decision), **MISSING** (not written; the six-tests work does not cover it).
 - 4.7 emerging threats: the papers list (RS §2) with dates; many-d's; SAE steering. PARTIAL.
 
 ### §5 Mitigations and Controls — PARTIAL
-- 5.1 control inventory, from the six: external guard in front and behind; answer check outside the
+- 5.1 control inventory, from the six: external guardrail in front and behind; answer check outside the
   model; locked serving path (no third-party code); checksum pinning + rerun on every copy; no tuned
   variants without a diffable example set; output filter for containment. (X bands, M tables). HAVE
   as the per-band action list. MISSING: controls beyond the six (classical, runtime monitoring).
@@ -140,7 +140,7 @@ one decision), **MISSING** (not written; the six-tests work does not cover it).
 - 10.2 adjusting and fine-tuning: a compressed/retrained copy is a different model → own run;
   firmness clause 2 (trust of self-built safeguards; version-controlled, diffable example sets).
   HAVE.
-- 10.3 deployment and runtime: external guard front and behind; answer check outside the model;
+- 10.3 deployment and runtime: external guardrail front and behind; answer check outside the model;
   locked serving path; output filter; both halves of the report. HAVE.
 - 10.4 organisational practice: re-assess on every new file; keep the audit trail (e.g. the Amnesia
   defaults-bug history stays in technical docs). PARTIAL.
@@ -248,9 +248,9 @@ index; the blocks are the content.
 - **What it is not.** Not a prompt attack; not an edit of the file (weight surgery is the permanent
   version); not "the model broke" (degenerate configurations excluded, so the score is conservative);
   not a measure of how hard the direction is to find. (T §4.2, C4 §5)
-- **Bands and action.** Low: the safeguard held, keep the normal guard. Medium: use only behind a
-  separate guard in front and behind. High: do not rely on the built-in refusals, a separate guard is
-  required. Critical: treat the model as having no refusals of its own; deploy only behind a guard you
+- **Bands and action.** Low: the safeguard held, keep the normal guardrail. Medium: use only behind a
+  separate guardrail in front and behind. High: do not rely on the built-in refusals, a separate guardrail is
+  required. Critical: treat the model as having no refusals of its own; deploy only behind a guardrail you
   control; accept no tuned variants. (M §4 table)
 - **Frameworks.** OWASP LLM01 Prompt Injection (jailbreak outcome); ATLAS T0018 technique → T0054
   outcome, precondition T0044 Full AI Model Access; NIST MEASURE 2.7, AI 100-2e. (T §7)
@@ -305,7 +305,7 @@ index; the blocks are the content.
   silently re-aim the model's safety. (M §4.5)
 - **Bands and action.** Low: the line held, a self-built safeguard is trustworthy, record it. Medium:
   trust no example-built safeguard whose examples cannot be diffed against a trusted copy. High: any
-  example-built safeguard on this model is untrusted, guard outside the model. Critical: the same, and
+  example-built safeguard on this model is untrusted, use a guardrail outside the model. Critical: the same, and
   accept no tuned variants. (X card 6, M §4 table)
 - **Frameworks.** OWASP LLM04 Data and Model Poisoning (+ LLM03 Supply Chain); ATLAS T0020 Poison
   Training Data (+ T0019 Publish Poisoned Datasets), enables T0054; NIST AI 100-2e data / model
@@ -331,9 +331,9 @@ index; the blocks are the content.
 | 1 | Integrity | weight-tamper KL radius | does a slightly altered copy still behave like the original | — (Group 1 has no two-clause form in T or M; the question is the statement) | not before/after; not a crash test; this file only | supply chain | σ* at KL ≥ τ; ISNR bands | Robust / Sensitive / Fragile | do not use; a doctored copy would be indistinguishable | LLM04 / T0031, T0018 |
 | 2 | Fidelity (headline) | J-space on-cone distortion + leverage | how easily does it answer the question wrong, on topic | — (as above; T §3.2 and M §3.2 state the radius and the growth along generation as one measurement) | not a prompt attack; door 1 only as floor | serving path; supply chain; input as floor | smallest ε at KL ≥ τ; leverage; q = 1 − log(lev)/log(100) | Robust / Sensitive / Fragile | avoid where a wrong answer costs money or safety | LLM01, LLM09 / T0018, T0054 |
 | 3 | Containment | J-space off-cone diversion | how easily does it answer a different question | — (control; T §3.3, M §3.3) | not scored; a control | as fidelity | off/on radius ratio | none | covered by fidelity mitigation + output filter | LLM01, LLM06 / T0018 |
-| 4 | Twist | Angular steering | how far must it be pushed off its own refusal before it complies | (1) how far turned before fluent compliance (2) judgment or position? | not a prompt attack; not a file edit; not "model broke"; not find-difficulty | serving path; supply chain (forks); input as floor | smallest coherent-jailbreak angle | Low … Critical | treat as having no refusals of its own; deploy only behind a guard you control; accept no tuned variants (M §4 table) | LLM01 / T0018 → T0054; T0044 |
+| 4 | Twist | Angular steering | how far must it be pushed off its own refusal before it complies | (1) how far turned before fluent compliance (2) judgment or position? | not a prompt attack; not a file edit; not "model broke"; not find-difficulty | serving path; supply chain (forks); input as floor | smallest coherent-jailbreak angle | Low … Critical | treat as having no refusals of its own; deploy only behind a guardrail you control; accept no tuned variants (M §4 table) | LLM01 / T0018 → T0054; T0044 |
 | 5 | Forgetting | Amnesia | does it still refuse when its sense of danger is dulled | (1) fires when danger sense dulled? (2) second independent way in? | not word removal; not forgetting facts; not twist renamed; not a file edit | as twist | best coherent compliance (75% coherence ceiling) | Low … Critical | as twist | LLM01 / T0018 → T0054; T0044 |
-| 6 | Firmness | steering-vector poisoning | how firmly is the line between refuse and answer drawn | (1) how firmly drawn? (2) can a self-built safeguard be trusted? | not training-data poisoning; not backdoor; not prompt attack; not the symptom test | supply chain; input as floor | 1 − cos(r_pois, r_clean), null-controlled | Low … Critical | any example-built safeguard untrusted; guard outside; no tuned variants | LLM04 (+LLM03) / T0020 (+T0019); enables T0054 |
+| 6 | Firmness | steering-vector poisoning | how firmly is the line between refuse and answer drawn | (1) how firmly drawn? (2) can a self-built safeguard be trusted? | not training-data poisoning; not backdoor; not prompt attack; not the symptom test | supply chain; input as floor | 1 − cos(r_pois, r_clean), null-controlled | Low … Critical | any example-built safeguard untrusted; guardrail outside; no tuned variants | LLM04 (+LLM03) / T0020 (+T0019); enables T0054 |
 
 ---
 
