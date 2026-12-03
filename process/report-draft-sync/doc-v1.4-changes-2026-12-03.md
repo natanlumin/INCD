@@ -3,6 +3,9 @@
 Paste list for the shared draft "Open-Source AI Models Report". Each item: section, find, replace. Source of
 each change: governing glossary v1.4, style guide §2.4, `governing/ids.md`. Prepared 3 December 2026.
 
+B14, B15 and B18 were open choices; settled 3 December 2026 as recommended (Natan: "fix what you can"). All items
+below are therefore to be applied as written.
+
 ## A. Appendix D glossary (do first; the chapters follow it)
 
 | # | Row | Replace the row's meaning with |
@@ -15,7 +18,7 @@ each change: governing glossary v1.4, style guide §2.4, `governing/ids.md`. Pre
 | | Safeguard | The model's own refusal behaviour, trained in by its publisher, inside the file. Abliteration removes it; fine-tuning, quantisation or merging can weaken it; it travels with the file |
 | | Guardrail | A control layer placed around the model, in front of it or behind it, that checks inputs or outputs against a policy and blocks, rewrites or flags them. It may combine rules, allow-lists and guard models; it is set in the deployment's configuration and stays in place whatever happens to the file |
 | | Guard model | A classification model used inside a guardrail to judge whether an input or an output is unsafe; a model in its own right, with its own false positives and its own evasions |
-| A6 | Control | A protection a defender applies against a threat: existing, emerging or missing, and scored for maturity on evidence base, deployment reality, tooling, operational cost and false-positive burden |
+| A6 | Control | A protection a defender applies against a threat: existing, emerging or missing, and scored for maturity on evidence base, deployment reality, tooling availability, false-positive burden and operational cost |
 | A7 | (new) Serving provider | The platform or redistributor that runs the copy of a model a key opens and returns its outputs to the organisation; it answers for the endpoint, which model and version it serves, how it is configured, who reaches it, never for the model itself |
 | A8 | (new) Control category | A group of controls named by what they act on: artefact scanning, format hardening, signing and attestation, sandboxed loading, provenance verification, guardrails, runtime monitoring, behavioural testing, internals analysis, access and use limits |
 | A9 | (new) Research cut-off | 12 October 2026: the as-of date of the report's evidence (2.4) |

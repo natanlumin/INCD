@@ -18,7 +18,7 @@ tooling availability, false-positive burden, operational cost); Natan applies it
 |---|---|---|
 | Catalogue across the eight named categories | Part 1.2: the eight, plus internals analysis and access and use limits; Tables 3 and 4 grouped by control category | met (8 of 8, plus 2) |
 | Name explicitly what does not exist | Part 5, Table 5: ten missing controls, each with its threats, the source showing nothing provides it, and its gap kind | met |
-| Rubric on evidence base, deployment reality, tooling availability, false-positive burden, operational cost | Part 2, Table 2: the five criteria, four levels each, fixed by published markers | proposed, with decisions D1 to D4 below applied; Dan to define or confirm |
+| Rubric on evidence base, deployment reality, tooling availability, false-positive burden, operational cost | Part 2, Table 2: the five criteria, four levels each, fixed by published markers | proposed, with decisions R1 to R4 below applied; Dan to define or confirm |
 | Control inventory table: control, maturity score, lifecycle stage, threats addressed, availability | Part 4, Table 4: thirty-five controls, one column each, plus model type and access | met |
 | The "missing" column is a required output | Table 4, "Missing" column, filled for every row; Part 5 for controls that do not exist | met |
 | Scoring reproducible by a third party from the rubric alone | Part 2.4 rules; Table 3 gives the marker behind every level; Part 6 scores K6 step by step; `check295.py` recomputes every total, band and availability | met |
@@ -29,20 +29,20 @@ Completion check run 3 Dec (`python3 check295.py`): Table 3 and Table 4 agree on
 band and availability follows the rubric; every CT id cited has a log row and every row is cited; no em or en
 dashes; HTML rebuilt from the task.
 
-## Decisions for Dan, applied as proposed (3 December, Dan absent)
+## Decisions for Dan (R1 to R7), applied as proposed (3 December, Dan absent)
 
 Applied in the task so that the inventory stands complete; each can be reversed by changing the rubric line
 and re-running `check295.py` after rescoring the rows named.
 
 | # | Decision | What changed | Rows affected |
 |---|---|---|---|
-| D1 | A control whose effect follows from its specification (hash, signature, a format that cannot hold code) scores EB 2, not 3: no evaluation has tested it | Table 2, EB levels 3 and 2; Part 2.1 | K5, K9, K10, K11, K14, K15, K25, each 1 lower |
-| D2 | FB 0 means "no rate published", not "a high rate"; the level is kept and its meaning stated | Part 2.1, FB note | none |
-| D3 | A false-positive rate published only by the control's producer or maintainer caps FB at 1, as such evidence caps EB at 1 | Table 2, FB levels 2 and 1 | K20 and K22, each 1 lower |
-| D4 | Bands stay at 11 and 6, stated as three equal spans of five points | Part 2.2 | none |
-| D5 | Glossary v1.4: deployment reality added to the control row; "emerging control" convention; new row control category | `governing/`, `process/scrum-281/glossary-changes-2026-12-03.md` | terms throughout |
-| D6 | A tenth category, access and use limits, so that the framework's Q3.4 and Q4.4 have controls; K32 to K34, and K35 under guardrails | Parts 1.2, 3, 4; CT-08 to CT-14 | new rows; Part 5 reading on T18 and T20 |
-| D7 | Each missing control is named a mitigation gap (would prevent or limit) or an assessment gap (would detect or measure) | Part 5, Table 5 | M1 to M10 |
+| R1 | A control whose effect follows from its specification (hash, signature, a format that cannot hold code) scores EB 2, not 3: no evaluation has tested it | Table 2, EB levels 3 and 2; Part 2.1 | K5, K9, K10, K11, K14, K15, K25, each 1 lower |
+| R2 | FB 0 means "no rate published", not "a high rate"; the level is kept and its meaning stated | Part 2.1, FB note | none |
+| R3 | A false-positive rate published only by the control's producer or maintainer caps FB at 1, as such evidence caps EB at 1 | Table 2, FB levels 2 and 1 | K20 and K22, each 1 lower |
+| R4 | Bands stay at 11 and 6, stated as three equal spans of five points | Part 2.2 | none |
+| R5 | Glossary v1.4: deployment reality added to the control row; "emerging control" convention; new row control category | `governing/`, `process/scrum-281/glossary-changes-2026-12-03.md` | terms throughout |
+| R6 | A tenth category, access and use limits, so that the framework's Q3.4 and Q4.4 have controls; K32 to K34, and K35 under guardrails | Parts 1.2, 3, 4; CT-08 to CT-14 | new rows; Part 5 reading on T18 and T20 |
+| R7 | Each missing control is named a mitigation gap (would prevent or limit) or an assessment gap (would detect or measure) | Part 5, Table 5 | M1 to M10 |
 
 ## Notation and content bound to the earlier items
 
@@ -66,7 +66,7 @@ and re-running `check295.py` after rescoring the rows named.
    published in the supply-chain document and SCRUM-288; it is re-keyed when THR-4 is published, together
    with the ADV-2 table (SCRUM-294). Only that column depends on it.
 2. **The rubric is proposed, not defined.** The Jira gives the rubric to Dan. The task applies a full
-   proposal, with D1 to D4, so that the inventory and its scores exist for review; the task labels it as
+   proposal, with R1 to R4, so that the inventory and its scores exist for review; the task labels it as
    proposed.
 3. **Controls, not tools.** A control is counted once; its TA level takes the grade of its best tool from
    SCRUM-290, Table 9, so the inventory does not repeat the tool comparison. A tool not in Table 9 (Envoy,

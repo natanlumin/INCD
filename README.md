@@ -37,7 +37,7 @@ Where the material answers a section of the report, and where it does not yet.
 | 4.3 Model-integrity threats | `process/scrum-288/scrum288.md` (SCRUM-288, THR-3), Part 2, T9 to T14 | drafted, pending Dan's review |
 | 4.4 Inference-time and runtime threats | `process/scrum-288/scrum288.md` Part 3, T15 to T21, and its boundary part; `landscape/serving-and-compiled-artefacts.md` for the serving layer | drafted, pending Dan's review |
 | 4.5 Threat x model-type matrix | rows from `scrum-280` Table 4; threats from THR-4 (SCRUM-293) | rows fixed; blocked on THR-4, not yet written |
-| 5.1 Control inventory; 5.2 Control maturity | `process/scrum-295/scrum295.md` (SCRUM-295, THR-5) | drafted; rubric decisions D1 to D7 pending Dan |
+| 5.1 Control inventory; 5.2 Control maturity | `process/scrum-295/scrum295.md` (SCRUM-295, THR-5) | drafted; rubric decisions R1 to R7 pending Dan |
 | 5.3 Threat-to-control coverage | the model-type column of `scrum-295` Table 4, crossed with 4.5 | blocked on THR-4 |
 | 6.1 Lifecycle assessment framework | `process/scrum-284/scrum284.md` (subsection, figure, summary tables, source log) with `stage-tables.md` (full stage tables, method-to-stage mapping) | drafted |
 | 6.2 Publicly attestable properties | `process/scrum-289/scrum289.md` (SCRUM-289, ASM-2), Part 2, with `landscape/` controls and metadata columns | drafted, pending Dan's review |

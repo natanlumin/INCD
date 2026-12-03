@@ -44,8 +44,7 @@ T9 to T21 have names short enough to be used in full; they have no separate shor
 short labels are those of the report draft's Table 4.2 (orchestration complexity) and are defined in the
 supply-chain document's Table 6.
 
-## Known clash
+## Reserved letters
 
-SCRUM-295's README numbers its decisions for Dan D1 to D7. These are working-file decision numbers, not
-report identifiers, and collide with SCRUM-289's D1 to D5; in report text D always means a SCRUM-289
-property. To be renamed if the decisions are carried into a report section.
+D always means a SCRUM-289 property discoverable only by testing. Working-file decisions are numbered with R
+(SCRUM-295's README: R1 to R7, the rubric decisions for Dan), never with D.
