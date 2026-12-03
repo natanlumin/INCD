@@ -467,7 +467,7 @@ them does. Gating guards the owner's terms and tells the owner who asked; it say
 Private visibility guards the owner's content from others, and may lower the scanning coverage of that
 content. Moderation acts after a report, at the platform's discretion, on an undocumented timescale, and the
 terms describe nothing for a dependent of a removed repository [HF-01]. For a model held by proxy the
-position is narrower still: provider pinning, C18, is the only control the Hub offers, and none of C1 to
+position is narrower still: serving provider pinning, C18, is the only control the Hub offers, and none of C1 to
 C17 follows the key to the partner's copy.
 
 ### 3.4 The threats against the controls
@@ -483,7 +483,7 @@ C17 follows the key to the partner's copy.
 | T5 code and templates | C4 in part | antivirus signatures only; custom code is an ordinary file to the Hub | keeping trust_remote_code off; reading the shipped code and the template; a loader that sandboxes templates |
 | T6 malicious adapters | C5 to C8, as for T3 | the same advisory scans; the declared (SCRUM-281) base link is not checked | assessing the model-plus-adapter pair; refusing pickle adapters |
 | T7 revision drift | C16; C1, C2, C13 | pinning where adopted; hash, history and refs make a change detectable | pinning a full commit hash in every deployment; recording the hashes it reviewed |
-| T8 software during loading | C18 by proxy, in part | provider choice only | everything on the loader's side, which is outside the Hub |
+| T8 software during loading | C18 by proxy, in part | serving provider choice only | everything on the loader's side, which is outside the Hub |
 
 Read down the second column, two threats have no Hub-side control at all, T4 and the in-possession case of
 T8, and three more are met only by controls the producer must have adopted. Read down the fourth column, the
@@ -569,7 +569,7 @@ forecast (SCRUM-281) label.
 | T4 format and parser exploits | artefact | system | in possession | GGUF files, chiefly generative and image-and-text models; ONNX files | established for GGUF and ONNX; safetensors (SCRUM-281) parsers not established | SC-14, SV-16, TX-05, TX-07, TX-11 |
 | T5 code and templates shipped with the model | artefact | system | in possession | every format when the loader honours custom code; chat templates on instruct and chat models | established | SC-08, LC-01, SV-14, SC-06, SC-07, SC-13, SC-21 |
 | T6 malicious adapters | artefact | system; model for the change | in possession | adapter files of every model type | established | TX-14, TX-12, SV-12, HF-14 |
-| T7 revision drift | artefact | system | in possession; by proxy the provider's choice | every model type and format | established for the mechanism; frequency of unpinned deployments not measured | HF-17, SV-15, HF-15 |
+| T7 revision drift | artefact | system | in possession; by proxy the serving provider's choice | every model type and format | established for the mechanism; frequency of unpinned deployments not measured | HF-17, SV-15, HF-15 |
 | T8 software installed or executed during loading | loading | system | in possession, including packaged by a redistributor; by proxy through the Hub's own serving | every model type and format; engines and containers received instead of a file (SCRUM-281) | established | SC-15, LC-01, SV-12, SV-16, SV-18, SV-23, SC-09 to SC-12, SV-11, SV-13, SV-17, SC-27, HF-18 |
 
 **Table 7. Orchestration complexity** (forecast; higher is harder for the attacker)
@@ -607,7 +607,7 @@ does not.
 | signatures and attestations where offered | T2, T7 | who published and that it has not changed: GPG commits, Sigstore attestations on GitHub, NVIDIA signing, model-signing manifests of file hashes [HF-11, GH-06, CG-12, CG-13, SC-24] | adoption: optional on the Hub and GitHub, standard only at NVIDIA |
 | bill of materials for the model | T7, T8 | a record of what was received: CycloneDX records machine-learning models as components since version 1.5 [SC-25]; NVIDIA ships one per image [CG-11] | its truth, which is declared by whoever wrote it |
 | sealed loading environment: no network, no installer, no writable cache or plugin path | T8 | that loading installs nothing and the cache is not writable by others [SV-12] | the native library a graph or a model library legitimately needs [SV-16, SV-23] |
-| provider pinning, and the provider's declaration of loader, options and revision | T8 by proxy (SCRUM-281), T7 by proxy | which partner answers [SC-27] | anything the provider does not declare; none of the file-side controls follow the key |
+| serving provider pinning, and the serving provider's declaration of loader, options and revision | T8 by proxy (SCRUM-281), T7 by proxy | which partner answers [SC-27] | anything the serving provider does not declare; none of the file-side controls follow the key |
 
 ## Source log
 

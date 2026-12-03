@@ -108,7 +108,7 @@ T3 to T6 are answered at Q1.3 by the static family on e1.4 and
 e1.6, with the Hub's advisory scan as e1.5; T1 and T2 at Q1.1 and Q1.2 by the provenance family on e1.1 and
 e1.3; T7 at Q3.4 and Q4.1 by the provenance family against the recorded revision; T8 at Q3.2 and Q3.4 by the
 static family on the organisation's own deployment, and at Q4.1 thereafter. By proxy, all of them pass to
-the serving provider, and the organisation holds only the provider's declaration.
+the serving provider, and the organisation holds only the serving provider's declaration.
 
 ### Assessment gaps (moved out of the task on 27 October; for 9.2)
 
