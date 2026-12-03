@@ -49,5 +49,6 @@ follow on every change.
 - A refresh to a December cut-off may be wanted, to raise around 6 to 7 December 2026: re-pull the index
   (`process/scrum-286/development/pull_*.py`), re-read the volatile landscape sources, carry the numbers
   through, then move the cut-off for the whole report at once. Not to be started unasked.
-- `process/report-draft-sync/` holds paste lists for the shared Google Doc draft; the Doc is edited by
-  Natan, not by Claude.
+- This repository is the report's knowledge base. Claude does not update the Google Doc and does not produce
+  paste lists for it unasked (`process/report-draft-sync/` keeps the earlier ones). Dan's reviews run in
+  parallel and never block the next item.
