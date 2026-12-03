@@ -7,8 +7,8 @@ labels deliverable-1c, incd, research, wa-asm, wave-3; reporter Dan Klein.
 
 ## What the Jira asks
 
-Desk survey across categories: artefact and format scanners, red-team and adversarial frameworks, guardrail
-layers, runtime monitors, provenance verifiers. Compared on coverage, lifecycle stage, maturity, licensing and
+The Jira, verbatim: "Desk survey across categories: artefact and format scanners, red-team and adversarial
+frameworks, guardrail layers, runtime monitors, provenance verifiers." Compared on coverage, lifecycle stage, maturity, licensing and
 operational fit. Desk-based, no hands-on evaluation at this stage.
 
 ## Definition of done (acceptance criteria), state on 18 November
