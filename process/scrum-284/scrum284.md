@@ -95,7 +95,7 @@ serving provider's model identifier and version is all that stands for it.
 Runtime detection has no entry event and no end. It watches two things: whether what deployment fixed is
 still in place, and what the model does on inputs the organisation did not write. Nothing is set here; a
 change it finds returns the model to the stage that owns it. By proxy the freeze on the model and its
-configuration is a serving provider's statement, and providers retire and replace versions on published
+configuration is a serving provider's statement, and serving providers retire and replace versions on published
 schedules [CG-10], so the first job of the stage by proxy is to find a change that was not announced, and
 the only evidence that can do so is behaviour on the same inputs as before. The inference-time and runtime
 threats of the taxonomy are seen here, and only here, as inputs given and outputs returned.
