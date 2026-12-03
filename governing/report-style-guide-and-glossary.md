@@ -1,6 +1,6 @@
 # Style guide, glossary and citation policy for the open-source AI model security report
 
-Version 1.4, 3 December 2026, pending Dan's agreement. Changes from 1.3: axis A redefined as input and output, rows by output, modality split into input modality and output modality, new row model type (§1.2); the control row adds deployment reality as a maturity criterion and the "emerging control" convention; new row, control category (§1.4). Changes from 1.2 to 1.3: two glossary rows added, serving provider (§1, where models live and move) and outputs and internals (§1, what is assessed); the by-proxy row now names the serving provider.
+Version 1.4, 3 December 2026, pending Dan's agreement. Changes from 1.3: axis A redefined as input and output, rows by output, modality split into input modality and output modality, new row model type (§1.2); the control row adds deployment reality as a maturity criterion and the "emerging control" convention; new row, control category (§1.4); the safeguard and guard row split into safeguard, guardrail and guard model (§1.3). Changes from 1.2 to 1.3: two glossary rows added, serving provider (§1, where models live and move) and outputs and internals (§1, what is assessed); the by-proxy row now names the serving provider.
 
 ## 1. Terminology glossary (agreed once, used everywhere)
 
@@ -97,7 +97,9 @@ assessment. Never carry a parent's result to a derivative.
 
 | Canonical term | Definition | Technical anchor | Avoid |
 |---|---|---|---|
-| safeguard and guard | safeguard: the model's own refusal behaviour, trained in by its publisher, inside the file. Guard: a control placed around the model, in front of or behind it | safety alignment; guardrail, input and output filter | "guardrail" for the model's own refusal; "safeguard" for an external control |
+| safeguard | the model's own refusal behaviour, trained in by its publisher, inside the file. Abliteration removes it; fine-tuning, quantisation or merging can weaken it; it travels with the file | safety alignment, refusal behaviour | "guardrail" or "guard" for the model's own refusal; "safeguard" for a control outside the file |
+| guardrail | a control layer placed around the model, in front of it or behind it, that checks inputs or outputs against a policy and blocks, rewrites or flags them. It may combine rules, allow-lists and guard models; it is set in the deployment's configuration and stays in place whatever happens to the file | input and output filter; NeMo Guardrails, LlamaFirewall | "guardrail" for the model's own refusal; "guard" alone for the layer, which a security reader takes to mean a guard model |
+| guard model | a classification model used inside a guardrail to judge whether an input or an output is unsafe; a model in its own right, with its own false positives and its own evasions | Llama Guard, Prompt Guard | "guard model" for the whole guardrail; calling it a safeguard |
 
 ### 1.4 Assessment vocabulary (the report's own words)
 
@@ -109,7 +111,7 @@ evidence are in §2.
 |---|---|---|
 | threat | an attack vector against an open-source model, its artefact or its serving. Each threat is placed in one of three families (supply-chain and artefact-level; model-integrity; inference-time and runtime), marked as acting at model level or system level, and rated for orchestration complexity: the access, skill, cost and detectability it needs | "risk" or "vulnerability" for a threat; a threat without its family and level; treating all threats as equal |
 | control | a protection a defender applies against a threat: existing, emerging or missing, and scored for maturity on evidence base, deployment reality, tooling, operational cost and false-positive burden | assuming a control exists in production because it exists in a paper; "mature" without the rubric; "emerging" alone for a control where the confidence label could be read: write "emerging control" |
-| control category | a group of controls named by what they act on: artefact scanning, format hardening, signing and attestation, sandboxed loading, provenance verification, guards, runtime monitoring, behavioural testing, internals analysis, access and use limits | "family" for a control group (reserved for threat family and test family); "guardrails" as a category name |
+| control category | a group of controls named by what they act on: artefact scanning, format hardening, signing and attestation, sandboxed loading, provenance verification, guardrails, runtime monitoring, behavioural testing, internals analysis, access and use limits | "family" for a control group (reserved for threat family and test family) |
 | trust tier | the protection level a deployment requires, set by the trust placed in the system; criteria are stated per tier | tiers without the criteria that go with them |
 | lifecycle stage | selection, adjustment, deployment, runtime: the four points at which a question about a model is answered | "deployment" for the whole lifecycle |
 | attestable and testable properties | attestable: established from what publisher and platform expose, origin, training data, model card, bill of materials, signing. Testable: a behavioural property no metadata reveals, hidden triggers, latent contamination, the safeguard's behaviour | treating a model-card claim as attested; assuming metadata covers behaviour |
