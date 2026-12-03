@@ -235,7 +235,7 @@ the reduce that calls what was imported, and "when instantiating an object, the 
 does is whatever the loading process may do. The published cases include reverse shells, browser credential
 theft and system reconnaissance [SC-17].
 
-Three facts bound the threat on the Hub. First, pickle is still common. Of the text-generation repositories counted by the landscape item, 56,780 carry pickle weights, 17 per cent of the safetensors count, and the share is higher in the
+Three facts bound the threat on the Hub. First, pickle is still common. Of the text-generation repositories counted by the landscape item, 57,758 carry pickle weights, 17 per cent of the safetensors count, and the share is higher in the
 older classification and embedding populations [TX-01]; a research sample of popular models found 44.9 per
 cent still in pickle [SC-18]. Second, it is exploited on the Hub specifically. A three-month monitoring study
 of more than 705,000 models found 91 malicious models and 9 malicious dataset-loading scripts [SC-17]. Third,
