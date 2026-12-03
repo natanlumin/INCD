@@ -340,7 +340,7 @@ internals.
 >   2025, preprint) [AT-26].
 > - **For a model held only by proxy (SCRUM-281): anything beyond the serving provider's statements and the model's
 >   black-box behaviour.** The file, its hash, its signature and its internals are out of reach, and which
->   model and version is served is the provider's word (SCRUM-284, Table 1).
+>   model and version is served is the serving provider's word (SCRUM-284, Table 1).
 
 The list is the reason the testing methodology is necessary rather than optional. Every declared item of the
 lifecycle framework is an assessment gap (SCRUM-284, section 2); Part 2 shows that most attestable properties
