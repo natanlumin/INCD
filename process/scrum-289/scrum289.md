@@ -134,7 +134,7 @@ empty (Hugging Face, Model Cards) [AT-04]; among widely used models only a minor
 section 2.3). Where card sections are filled, the training section is the most consistently filled and
 limitations and evaluation the least (Liang et al., Nature Machine Intelligence 2024) [AT-18], but a filled
 section is a statement, not the data. Among major developers, data access, data labour and copyright status
-remain systemically opaque (Bommasani et al., TMLR 2025) [AT-19]. Regulation now requires the providers of
+remain systemically opaque (Bommasani et al., TMLR 2025) [AT-19]. Regulation now requires the "providers" (the AI Act's term) of
 general-purpose models, open-source ones included, to publish a sufficiently detailed summary of the content
 used for training, on a template that sets a common minimal baseline (EU AI Act, Article 53(1)(d) and 53(2);
 European Commission template) [AT-01, AT-02]. The obligation raises how often a statement exists; it does not
