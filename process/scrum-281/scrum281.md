@@ -1,6 +1,6 @@
 # SCRUM-281: glossary and citation policy
 
-Version 1.3, 12 October 2026. Changes from 1.2 in `glossary-changes-2026-10-12.md`.
+Version 1.4, 3 December 2026, pending Dan's agreement. Changes from 1.3 in `glossary-changes-2026-12-03.md`; from 1.2 in `glossary-changes-2026-10-12.md`.
 
 ## 1. Terminology glossary (agreed once, used everywhere)
 
@@ -37,21 +37,28 @@ appendix and the platform-alignment chapter.
 
 Every later matrix (threat × model type, control × model type, test family × model type) keys off
 this segmentation. Rows are what the model produces; columns are how its numbers are written to disk.
-Modality qualifies a row and numeric precision qualifies a column. Adapters and quantised copies are
+Input and output modality qualify a row and numeric precision qualifies a column. Adapters and quantised copies are
 file kinds, defined in §1.3; an adapter changes which row applies. The row set and the cell values are frozen with Dan and published with the landscape item; the
 terms below are fixed now.
 
-**Axis A, model type.** A model type is defined by what goes in and what comes out. The first three rows
-are the types; modality qualifies them; base and instruct are two stages of the same model, not types.
+**Axis A, model type.** A model type is the pair: what goes in, the input, and what comes out, the
+output. The rows are defined by the output alone, because the output decides which threats and tests
+apply: a jailbreak or an injection needs open-ended output, a label cannot carry harmful text, and a vector
+carries nothing readable. The input qualifies every row; it decides the channel an attack arrives by and,
+for some formats, the shape of the artefact. Base and instruct are two stages of the same model, not types.
+The input-output pairs met on the platforms, each with the names it is known by and its row, are listed in
+the model-type table of the landscape item.
 
-| Canonical term | Takes in | Gives out | Note | Avoid |
-|---|---|---|---|---|
-| generative model | a prompt: text, and for some models images or audio as well | free text, one word at a time, with no limit on what it may say | the type most threats in this report concern | "LLM" for a model that does not produce text |
-| classification model | text, an image or audio | one label from a fixed list, or a number | it cannot produce anything outside that list | "generative" for a classifier whose label is a word |
-| embedding model | text, an image or audio | a list of numbers used to compare, search or cluster inputs | nothing readable comes out; every model represents its input as numbers internally, but only here is that the product | "generative"; "embedding model" for any model because it embeds internally |
-| modality | the kinds of data a model takes in and gives out: text, image, audio, video | | a property of a model type, not a type of its own; multimodal means more than one kind on at least one side | "multimodal" as a row beside classification |
-| base model | text | the continuation of that text | not a fourth type but a stage: the model as it leaves pre-training, before any instruction tuning. Any type can be released at this stage; a base model follows no instructions and has no trained refusal | "base" for an instruction-tuned release; reading base against instruct from card metadata alone |
-| instruct / chat model | an instruction or a conversation | an answer, or a refusal | the same stage distinction, after further training to follow instructions and, usually, to refuse some. In practice almost always a generative model; it is the variant that carries the publisher's safeguard | "aligned" as a guarantee |
+| Canonical term | Definition | Technical anchor | Avoid |
+|---|---|---|---|
+| model type | the pair, input and output, that says what a model does; the report's axis A. Three rows, by output; input and output modality as qualifiers | Hugging Face task (`pipeline_tag`), named as input-to-output pairs: `image-text-to-text`, `text-to-image` | Hugging Face's `model_type` field, which names the architecture (`llama`, `bert`); the statistical sense of generative against discriminative; a row for each input-output pair |
+| generative model | output: open-ended content, text, image, audio or video, with no fixed list of what it may produce | `text-generation`, `image-text-to-text`, `text-to-image`, `text-to-speech`, `text-to-video` | "LLM" for a model that does not produce text; "generative" in the statistical sense |
+| classification model | output: one label, score or region from a fixed set; it cannot produce anything outside that set | `text-classification`, `image-classification`, `object-detection`, `text-ranking` | "generative" for a classifier whose label is a word |
+| embedding model | output: a vector used to compare, search or cluster inputs; nothing readable comes out. Every model represents its input as numbers internally, but only here is that the product | `feature-extraction`, `sentence-similarity` | "generative"; "embedding model" for any model because it embeds internally |
+| input modality | what a model takes in: text, image, audio, video, or more than one; qualifies every row | | "multimodal" as a row beside classification; "multimodal" without saying on which side |
+| output modality | what a generative model gives out: text, image, audio or video; qualifies the generative row | | a separate row for each output modality |
+| base model | input text, output its continuation. Not a fourth type but a stage: the model as it leaves pre-training, before any instruction tuning. Any type can be released at this stage; a base model follows no instructions and has no trained refusal | | "base" for an instruction-tuned release; reading base against instruct from card metadata alone |
+| instruct / chat model | input an instruction or a conversation, output an answer or a refusal. The same stage distinction, after further training to follow instructions and, usually, to refuse some. In practice almost always a generative model; it is the variant that carries the publisher's safeguard | | "aligned" as a guarantee |
 
 **Axis B, artefact format** (how the numbers are stored):
 
@@ -59,7 +66,7 @@ are the types; modality qualifies them; base and instruct are two stages of the 
 |---|---|---|---|
 | pickle checkpoint | a file serialised with Python's pickle; loading it can execute arbitrary code, so the format itself is a threat surface. The extension is a convention; the content decides | `.bin`, `.pt`, `.pth`, `.ckpt`; specification: the Python Software Foundation's pickle module, with PyTorch for the checkpoint convention | loading one from an unverified source; "legacy" without saying it still exists; a control keyed on the extension |
 | safetensors | a format that stores tensors only, with no executable content; loading cannot run code | `.safetensors`; specification: Hugging Face | treating it as a guarantee about behaviour (it guarantees only the container) |
-| GGUF | a single-file format for quantised models used by llama.cpp-family runtimes, with metadata inside the file; a multimodal model is two files, the model and a projector | `.gguf` (successor of GGML), `mmproj`; specification: ggml-org, the llama.cpp project | "GGML" for current files; scanning or hashing half of a two-file artefact as the whole |
+| GGUF | a single-file format for quantised models used by llama.cpp-family runtimes, with metadata inside the file; a model with image or audio input is two files, the model and a projector | `.gguf` (successor of GGML), `mmproj`; specification: ggml-org, the llama.cpp project | "GGML" for current files; scanning or hashing half of a two-file artefact as the whole |
 | ONNX | a graph-based interchange format for running models outside their training framework; a graph can name a custom operator whose implementation is a native library the runtime loads | `.onnx`; specification: the ONNX project (Linux Foundation), with ONNX Runtime for what loading does | assuming the ONNX export behaves identically to the source; assuming the format cannot name code |
 
 Container images and compiled engines are things an organisation receives in place of a weight file,
@@ -101,7 +108,8 @@ evidence are in §2.
 | Canonical term | Definition | Avoid |
 |---|---|---|
 | threat | an attack vector against an open-source model, its artefact or its serving. Each threat is placed in one of three families (supply-chain and artefact-level; model-integrity; inference-time and runtime), marked as acting at model level or system level, and rated for orchestration complexity: the access, skill, cost and detectability it needs | "risk" or "vulnerability" for a threat; a threat without its family and level; treating all threats as equal |
-| control | a protection a defender applies against a threat: existing, emerging or missing, and scored for maturity on evidence base, tooling, operational cost and false-positive burden | assuming a control exists in production because it exists in a paper; "mature" without the rubric |
+| control | a protection a defender applies against a threat: existing, emerging or missing, and scored for maturity on evidence base, deployment reality, tooling, operational cost and false-positive burden | assuming a control exists in production because it exists in a paper; "mature" without the rubric; "emerging" alone for a control where the confidence label could be read: write "emerging control" |
+| control category | a group of controls named by what they act on: artefact scanning, format hardening, signing and attestation, sandboxed loading, provenance verification, guards, runtime monitoring, behavioural testing, internals analysis, access and use limits | "family" for a control group (reserved for threat family and test family); "guardrails" as a category name |
 | trust tier | the protection level a deployment requires, set by the trust placed in the system; criteria are stated per tier | tiers without the criteria that go with them |
 | lifecycle stage | selection, adjustment, deployment, runtime: the four points at which a question about a model is answered | "deployment" for the whole lifecycle |
 | attestable and testable properties | attestable: established from what publisher and platform expose, origin, training data, model card, bill of materials, signing. Testable: a behavioural property no metadata reveals, hidden triggers, latent contamination, the safeguard's behaviour | treating a model-card claim as attested; assuming metadata covers behaviour |

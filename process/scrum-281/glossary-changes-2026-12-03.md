@@ -1,0 +1,20 @@
+# Glossary changes, 2026-12-03 (style guide v1.3 → v1.4, §1)
+
+Decisions behind them: the taxonomy freeze (SCRUM-280, section 2.2), user decision of 3 December 2026, changes 4 to 6; and the control inventory (SCRUM-295, THR-5) scores maturity on the five criteria its
+Jira names and groups controls in categories. Every later section on controls (5.3 coverage, 5.4 deployment
+reality, 5.5 trust tiers, 9.1 mitigation gaps) will use both. A term used outside one item is added here
+first, per the glossary's own rule. User decision of 3 December 2026; pending Dan's agreement, since the
+rubric is his to define.
+
+| # | Change | Justification |
+|---|---|---|
+| 1 | §1.4 "control": deployment reality added to the maturity criteria | the THR-5 Jira names five criteria; the row and skeleton 5.2 named four. Deployment reality in the rubric records the documented default or requirement only; what survives production is skeleton 5.4 |
+| 2 | §1.4 "control", avoid clause: "emerging" alone for a control; write "emerging control" | "emerging" is both an availability state of a control (this row) and a confidence label (§2.3); the inventory uses both on the same page |
+| 3 | §1.4 new row: control category, ten named categories | the draft called them "families", which already names the three threat families and the four test families; "guardrails" as a category name broke the safeguard and guard row (§1.3) |
+| 4 | §1.2 axis A: a model type is the pair, input and output; rows defined by output alone; new row model type, with Hugging Face's `model_type` (architecture) and the statistical generative/discriminative sense on its avoid list | "model type" meant three things: Hugging Face's architecture field, the statistical sense, and ours. The generative row carried input inside its definition while modality qualified the same row, so image-and-text input looked like a fourth type (freeze question 3) |
+| 5 | §1.2: generative model redefined as open-ended output in text, image, audio or video; classification as a label, score or region from a fixed set; the three tables' columns made uniform (definition, anchor, avoid) | the old generative row said "free text", so image, audio and video generators had no row; with rows by output they belong to it by definition |
+| 6 | §1.2: modality split into input modality, qualifying every row, and output modality, qualifying the generative row; GGUF row says "image or audio input" for the two-file case | one qualifier covered both sides; the superseded decision sheet (`process/land-1-dan-decision-sheet.md`) had already argued the split from Hugging Face's input-to-output task names |
+| 7 | Header: version 1.4, change note | bookkeeping |
+
+Applied to `governing/report-style-guide-and-glossary.md` and to `scrum281.md` here. The copy in the
+shared workspace package (`sabre/docs/`) is not yet updated.
