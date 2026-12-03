@@ -22,7 +22,7 @@ tooling availability, false-positive burden, operational cost); Natan applies it
 | Control inventory table: control, maturity score, lifecycle stage, threats addressed, availability | Part 4, Table 4: thirty-five controls, one column each, plus model type and access | met |
 | The "missing" column is a required output | Table 4, "Missing" column, filled for every row; Part 5 for controls that do not exist | met |
 | Scoring reproducible by a third party from the rubric alone | Part 2.4 rules; Table 3 gives the marker behind every level; Part 6 scores K6 step by step; `check295.py` recomputes every total, band and availability | met |
-| Blocked by THR-4 | THR-4 drafted 3 December as a tentative chapter (SCRUM-293): T1 to T21 unchanged; the emerging vectors E1 to E3 added to Table 4 (K4, K16, K22, K27, K28, K30, K34) and Table 5 (M3, M4) | met, tentative |
+| Blocked by THR-4 | THR-4 drafted 3 December as a tentative chapter (SCRUM-293): T1 to T21 unchanged; the emerging vectors E1 to E3 added to Table 4 (K4, K16, K22, K27, K28, K30, K34) and Table 5 (M3, M4); re-aligned 3 December to THR-4's revision: K29 adds T15 evasion, M5 names T15 and T16, no score changed | met, tentative |
 | Dan reviews (0.5d) | subtask 5; the decisions for him are listed below | pending |
 
 Completion check run 3 Dec (`python3 check295.py`): Table 3 and Table 4 agree on all 35 rows; every total,
