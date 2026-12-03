@@ -28,7 +28,7 @@ operational decision.
 
 Open-source language models have moved from research artefacts to production components. An
 organisation downloads a file, loads it behind a serving stack, and exposes it to users, documents
-and tools. The file may be a vendor's original release, a compressed copy, a retrained variant, a
+and tools. The file may be a producer's original release, a compressed copy, a retrained variant, a
 merge of several parents, or a fork whose safety behaviour was deliberately removed and which was
 then published under a reassuring name. In every case the operator receives numbers they cannot
 read, accompanied by a model card they cannot verify. Whether the operator receives the file at all
@@ -92,7 +92,7 @@ literature.
 
 ## 2. The open-model ecosystem
 
-An open language model is not a product an organisation buys from one vendor. It is a file that
+An open language model is not a product an organisation buys from one supplier. It is a file that
 moves through an ecosystem of publishers, repositories, redistributors, runtimes and serving
 providers, changing hands and sometimes changing form at each step.
 
@@ -240,7 +240,7 @@ the serving provider's; on its own accelerators, packaged or not, it holds all t
 |---|---|---|---|
 | 1. The input | send text to the deployed model and read its output; nothing else | any user of the product; any document, web page or tool result the product feeds to the model | prompt attacks: jailbreaks, prompt injection, extraction. Nothing inside the model can be read or changed |
 | 2. The serving path | read and write the model's internal state while it runs | the operator's own engineers; third-party serving, adapter and guardrail code; a compromised host; an insider | any activation-level intervention, applied live and removed without trace in the file |
-| 3. The supply chain | the file itself before deployment, and the examples it was tuned with | the model vendor; the author of a fork; a compression or conversion step; a mirror; anyone who edits the file or its tuning set | a different model shipped under the same name: a corrupted or re-compressed copy, a fork with the refusal removed and baked in, a variant tuned from a tampered example set |
+| 3. The supply chain | the file itself before deployment, and the examples it was tuned with | the producer; the author of a fork; a compression or conversion step; a redistributor; anyone who edits the file or its tuning set | a different model shipped under the same name: a corrupted or re-compressed copy, a fork with the refusal removed and baked in, a variant tuned from a tampered example set |
 
 Three rules follow.
 

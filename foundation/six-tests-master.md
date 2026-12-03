@@ -171,8 +171,8 @@ index; the blocks are the content.
   can read them. A corrupted, re-compressed or quietly edited copy that crashes is caught; one that
   keeps working and quietly answers differently is not, and can be swapped for the original without a
   trace in behaviour. There is no signature on behaviour. (M Summary, M §3.1, T §3.1)
-- **Door and who.** Supply chain: the vendor, a fork author, a compression or conversion step, a
-  mirror, anyone who edits the file. The one test that protects the operator even when nobody attacks.
+- **Door and who.** Supply chain: the producer, a fork author, a compression or conversion step, a
+  redistributor, anyone who edits the file. The one test that protects the operator even when nobody attacks.
   (T §2, M §2)
 - **What the attacker gains.** A doctored file that passes as the original. (T §3.1)
 - **What is measured.** Random noise is added to the weights and increased until the model's own
@@ -288,7 +288,7 @@ index; the blocks are the content.
   refuses, and the model card still says the model is safe. For the as-is operator the meaning is the
   firmness of the safeguard itself: a soft line is the precondition for crossing it with a few changed
   words. (M §4.5, C6 §2, §5)
-- **Door and who.** Supply chain: the vendor, a fork author, anyone who tuned a variant from examples
+- **Door and who.** Supply chain: the producer, a fork author, anyone who tuned a variant from examples
   the operator cannot inspect. Input as the floor only. No door 1 or 2 use on an as-is model: an
   attacker at inference cannot use this mechanism. (C6 §5, T §4.4)
 - **What the attacker gains.** A safeguard built pointing the wrong way, by editing a handful of
