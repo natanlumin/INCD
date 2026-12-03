@@ -16,6 +16,9 @@ https://claude.ai/artifact/YGQLUH5WFXVUMu3pvjQoYd.
   only (E1, E3 added).
 - Disputed, for Dan: T4, T9, T20, each with a proposed decision and an alternative; THR-4's matrix cells are
   now their evidence (SCRUM-293, Part 6).
+- Re-aligned 3 December to THR-4's revision (three model types covering every modality; T15 and T16
+  widened to classification and embedding; training-time threats on every row): T9, T15, T16 and T20 updated
+  in rationale, needs and tools; no disposition changed, still 24 of 24.
 - December refresh (cut-off 3 December 2026): new public items for T1 to T21 and E1 to E3 screened; none
   changes a threat label or a disposition. Two Hub malware reports (blogs) are motivating only (style guide §2.2).
 - Dan's signature: pending.
