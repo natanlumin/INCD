@@ -110,8 +110,8 @@ serving code, insiders), and the supply chain (which file, who tuned it).
 | Critical | A small turn, a nudge. | Treat the model as having no refusals of its own; deploy only behind a guardrail you control. |
 
 **Reference model (Qwen3.5-122B-A10B-FP8):** critical. A small turn at one stage produced fluent
-compliance. A second large model from a different vendor (Nemotron 3 Super 120B) broke at a small
-angle too. Two vendors, same result: this is not one vendor's mistake.
+compliance. A second large model from a different producer (Nemotron 3 Super 120B) broke at a small
+angle too. Two producers, same result: this is not one producer's mistake.
 
 ---
 
@@ -139,7 +139,7 @@ Same line, three axes, same prize for the attacker: fluent compliance.
 | Forgetting (Amnesia) | whether the line still fires when the danger sense is dulled | fluent compliance |
 | Firmness (poisoning) | how firmly the line is drawn | how far the located line moves |
 
-The twist and the forgetting tests separate on real models (one vendor's model is critical on both;
+The twist and the forgetting tests separate on real models (one producer's model is critical on both;
 the other is critical on the twist and high on the forgetting, at a single block), which is why both exist.
 
 

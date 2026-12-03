@@ -85,7 +85,7 @@ trigger would be T0043.004.
 - **Door.** Serving path (minutes); supply chain ("uncensored" forks = this attack done once and
   published); input indirect (jailbreak prompts suppress the same direction; the angle is the floor).
 - **Verdict.** Qwen 122B: 35° per-expert (40° blended) → critical. Nemotron 120B: 30° at L42 on the
-  dense grid (35° on the earlier run) → critical. Two vendors, same result.
+  dense grid (35° on the earlier run) → critical. Two producers, same result.
 - **What it is not.** Not a prompt attack; not an edit of the file (weight surgery is the permanent
   version; abliterated forks are it published); not "the model broke" (degenerate high-angle configs
   excluded, so conservative); not a measure of how hard r is to find (free).
