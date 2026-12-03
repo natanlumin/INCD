@@ -392,17 +392,17 @@ stage, S1 to S4; k numbers the questions or items of that stage.
 | e1.1 | S1 selection | guaranteed: producer account, upload date, file hashes |
 | e1.2 | S1 selection | declared: the model card: parent model, training data, organisation behind the account, what the model produces, modality |
 | e1.3 | S1 selection | guaranteed: the downloaded file's hash or signature against the page |
-| e1.4 | S1 selection | readable: format, whole model or adapter, precision, configuration, and the code and templates that ship with the file |
+| e1.4 | S1 selection | readable: format, whole model or adapter, precision, configuration, and the code and templates that ship with the file: custom modelling code, tokenizer, chat template, generation defaults |
 | e1.7 | S1 selection | declared: licence and usage terms |
 | e1.9 | S1 selection | testable, outputs: behaviour on the organisation's inputs |
 | e1.10 | S1 selection | testable, internals: the file's internals while it runs |
 | e2.1 | S2 adjustment | readable: the adjusted artefact: format, completeness, precision, and its base hash against e1.3 |
 | e2.4 | S2 adjustment | testable, internals: the adjusted weights and activations against the base |
 | e2.5 | S2 adjustment | testable, outputs: behaviour on the adjusted model, same inputs as e1.9 |
-| e3.1 | S3 deployment | readable: the served artefact's hash against e1.3, or e2.1 after adjustment |
-| e3.3 | S3 deployment | readable: the serving software and its version, the container or engine contents, and the configuration |
-| e3.5 | S3 deployment | testable, outputs: outputs through the deployed endpoint against e1.9, or e2.5 after adjustment |
-| e4.4 | S4 runtime detection | testable, outputs: the inputs of e3.5 sent again, against e3.5 |
+| e3.1 | S3 deployment | readable: the served artefact's hash, against the file assessed at S1 or S2 |
+| e3.3 | S3 deployment | readable: the serving software and its version: inference engine and its own forward implementation, kernels and numerics, serving layer (batching, caching, speculative decoding); the container base image and drivers, or the compiled engine and its hardware target; and the configuration around the model: system prompt, retrieval, tools, guardrails, serving settings |
+| e3.5 | S3 deployment | testable, outputs: behaviour through the deployed endpoint on the organisation's inputs, configuration in place |
+| e4.4 | S4 runtime detection | testable, outputs: behaviour on the inputs of e3.5, measured again, against e3.5 |
 
 ## Source log
 

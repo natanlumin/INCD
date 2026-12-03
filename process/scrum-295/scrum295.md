@@ -468,7 +468,7 @@ stage, S1 to S4; k numbers the questions or items of that stage.
 | Q4.4 | S4 runtime detection | Who is reaching the model and its file, and how much? |
 | e1.1 | S1 selection | guaranteed: producer account, upload date, file hashes |
 | e1.3 | S1 selection | guaranteed: the downloaded file's hash or signature against the page |
-| e1.4 | S1 selection | readable: format, whole model or adapter, precision, configuration, and the code and templates that ship with the file |
+| e1.4 | S1 selection | readable: format, whole model or adapter, precision, configuration, and the code and templates that ship with the file: custom modelling code, tokenizer, chat template, generation defaults |
 | e1.5 | S1 selection | guaranteed: malware and pickle scan results, advisory |
 | e1.6 | S1 selection | readable: the organisation's own scan of the file |
 | e1.9 | S1 selection | testable, outputs: behaviour on the organisation's inputs |
@@ -478,7 +478,7 @@ stage, S1 to S4; k numbers the questions or items of that stage.
 | e2.5 | S2 adjustment | testable, outputs: behaviour on the adjusted model, same inputs as e1.9 |
 | e3.1 | S3 deployment | readable: the served artefact's hash, against the file assessed at S1 or S2 |
 | e3.2 | S3 deployment | declared: the model identifier and version the endpoint serves |
-| e3.3 | S3 deployment | readable: the serving software and its version, the container or engine contents, and the configuration around the model: system prompt, retrieval, tools, guardrails, serving settings |
+| e3.3 | S3 deployment | readable: the serving software and its version: inference engine and its own forward implementation, kernels and numerics, serving layer (batching, caching, speculative decoding); the container base image and drivers, or the compiled engine and its hardware target; and the configuration around the model: system prompt, retrieval, tools, guardrails, serving settings |
 | e3.4 | S3 deployment | declared: the endpoint's configuration, filters and loading, as the serving provider states them |
 | e3.5 | S3 deployment | testable, outputs: behaviour through the deployed endpoint on the organisation's inputs, configuration in place |
 | e3.6 | S3 deployment | readable: the organisation's access configuration for the endpoint, the file at rest and the container |

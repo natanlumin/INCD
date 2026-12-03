@@ -792,7 +792,7 @@ framework's own words. n is the stage, S1 to S4; k numbers the questions or item
 | e2.4 | S2 adjustment | testable, internals: the adjusted weights and activations against the base |
 | e2.5 | S2 adjustment | testable, outputs: behaviour on the adjusted model, same inputs as e1.9 |
 | e3.1 | S3 deployment | readable: the served artefact's hash, against the file assessed at S1 or S2 |
-| e3.3 | S3 deployment | readable: the serving software and its version; the container base image and drivers, or the compiled engine and its hardware target; and the configuration around the model: system prompt, retrieval, tools, guardrails, serving settings |
+| e3.3 | S3 deployment | readable: the serving software and its version: inference engine and its own forward implementation, kernels and numerics, serving layer (batching, caching, speculative decoding); the container base image and drivers, or the compiled engine and its hardware target; and the configuration around the model: system prompt, retrieval, tools, guardrails, serving settings |
 | e3.5 | S3 deployment | testable, outputs: behaviour through the deployed endpoint on the organisation's inputs, configuration in place |
 | e4.1 | S4 runtime detection | readable: the served artefact's hash, the serving software and the configuration, re-read in service, against e3.1 and e3.3 |
 | e4.3 | S4 runtime detection | testable, outputs: the inputs arriving at the endpoint in service, user, retrieved content and tool outputs, and the outputs returned |

@@ -2,7 +2,8 @@
 
 Checks:
   1. ids resolve: every T, C, K, M, P, D, F, Qn.k and en.k used exists in its owner table;
-  2. short labels: "Tn <name>" never pairs a number with another threat's name or label;
+  2. short labels: "Tn <name>" never pairs a number with another threat's name or label; annex rows that
+     quote a Qn.k or en.k text match the stage tables word for word;
   3. sources: every cited source id has a log row somewhere; log rows never cited are listed as info;
   4. symbol tables: each "Symbols from outside this document" row points to the owner named in ids.md.
 Usage: python3 governing/check_refs.py [--info]
@@ -105,6 +106,23 @@ def main():
                 for n, t in names.items():
                     if said.startswith(n) and t != m.group(1) and not said.startswith(o["T"].get(m.group(1), ("~", "~"))[1].lower()):
                         errors.append(f"{rel}:{i}: {m.group(1)} labelled '{n}', which is {t}")
+
+    # 2b: quoted question and evidence texts match the stage tables word for word
+    st = text(S284)
+    qtext = {m.group(1): m.group(2).strip() for m in re.finditer(r"^\| (Q\d\.\d+) \| ([^|]+)\|", st, re.M)}
+    etext = {m.group(1): f"{m.group(2).strip()}: {m.group(3).strip()}"
+             for m in re.finditer(r"^\| (e\d\.\d+) \| ([^|]+)\| ([^|]+)\|", st, re.M)}
+    for p in files(["process"]):
+        if p.name == "stage-tables.md":
+            continue
+        for i, line in enumerate(p.read_text().split("\n"), 1):
+            m = re.match(r"^\| (Q\d\.\d+|e\d\.\d+) \| S\d [a-z ]+\| ([^|]+)\|", line)
+            if not m:
+                continue
+            want = (qtext if m.group(1)[0] == "Q" else etext).get(m.group(1))
+            if want and m.group(2).strip() != want:
+                errors.append(f"{p.relative_to(ROOT)}:{i}: {m.group(1)} quoted as '{m.group(2).strip()[:60]}', "
+                              f"stage tables say '{want[:60]}'")
 
     # 3: sources
     logs, cited = {}, {}
