@@ -118,7 +118,7 @@ By proxy the whole framework rests on the behavioural family and on declared sta
 provenance families are front-loaded: internals are measured only while the organisation holds a file it
 has not yet put behind serving software, and guarantees exist only where the platform is. The tooling
 kinds the report compares later, scanners, provenance verifiers, red-team frameworks, runtime monitors,
-are placed by the same rule in `stage-tables.md`, section M; a guard is not among them, because it is a
+are placed by the same rule in `stage-tables.md`, section M; a guardrail is not among them, because it is a
 control assessed with the model, not a method that assesses it.
 
 ## 2. What the blocked items take from here
@@ -143,4 +143,4 @@ research cut-off 6 October 2026. Entries added by this item:
 Uncited: the stage definitions, the four evidence kinds and the mapping rule are the authors' own
 construction on the glossary's rows and carry no source; the glossary rows used are lifecycle stage,
 attestable and testable properties, guaranteed metadata, in possession, by proxy, producer, redistributor,
-test family, acceptance criterion, gap, safeguard and guard, threat.
+test family, acceptance criterion, gap, safeguard, guardrail, guard model, threat.
