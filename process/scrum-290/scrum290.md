@@ -228,7 +228,7 @@ documentation; source log)
 | ModelScan | the file | H5, pickle, SavedModel | byte search for unsafe code signatures | none stated; GGUF, ONNX and safetensors not listed | T3, T6 | TL-02 |
 | fickling | the file | pickle; PyTorch and TorchScript variants | symbolic execution of the pickle; a load-time hook with an import allow-list | imports added to the allow-list are trusted | T3, T6 | TL-03 |
 | ModelAudit | the file | pickle, PyTorch, safetensors, GGUF, ONNX, Keras, SavedModel, chat templates, archives | static analysis without loading; weight-anomaly indicators | a clean scan is not "risk is zero"; runtime-only backdoors may not be visible | T3, T5 templates, T6; P4 | TL-04, TL-05 |
-| The Hub's scans (platform side) | the file, every upload | every file; pickle imports | ClamAV; listing of pickle imports | "not 100% foolproof"; lists kept "in a best-effort manner" | T3 in part | HF-05 to HF-08 |
+| The Hub's scans (platform side) | the file, every upload | every file smaller than 2 GB; pickle imports | ClamAV; listing of pickle imports | "not 100% foolproof"; lists kept "in a best-effort manner" | T3 in part | HF-05 to HF-08 |
 | Bandit | shipped code | Python source files | builds a syntax tree of each file and runs security plugins against it | not stated | T5 code | TL-35 |
 | Semgrep Community Edition | shipped code | source in 30 or more languages | pattern-based static analysis | "will miss many true positives as it can only analyze code within the boundaries of a single function or file"; registry rules report pseudonymous metrics | T5 code | TL-36 |
 | GuardDog | shipped code; packages | packages from PyPI, npm and other registries; a local archive or directory; a requirements file | YARA rules on package source; capabilities and threat indicators correlated into a risk score | threat indicators alone "might be false positives" | T5 code; T8 malicious packages | TL-37 |
@@ -264,7 +264,7 @@ documentation; source log)
   [TL-04]. Of the shipped files it reads the chat templates; its documentation does not state that it
   analyses shipped Python modelling code [TL-04].
 - **The Hub's own scans** are platform-side controls (SCRUM-281), not tools an organisation adopts: ClamAV
-  on every file and a pickle-import scan on every pickled upload [HF-05, HF-06], and the Protect AI and
+  on every file smaller than 2 GB and a pickle-import scan on every pickled upload [HF-05, HF-06], and the Protect AI and
   JFrog scanners on public repositories [HF-07, HF-08]. The Hub states that its lists are kept "in a
   best-effort manner" and that the scan "is not 100% foolproof" [HF-06]. Shipped code is reached only by
   the antivirus signatures; to the Hub it is an ordinary file (supply-chain document, Table 4, row T5).

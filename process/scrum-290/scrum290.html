@@ -344,7 +344,7 @@ documentation; source log)</p>
 <tr>
 <td>The Hub's scans (platform side)</td>
 <td>the file, every upload</td>
-<td>every file; pickle imports</td>
+<td>every file smaller than 2 GB; pickle imports</td>
 <td>ClamAV; listing of pickle imports</td>
 <td>"not 100% foolproof"; lists kept "in a best-effort manner"</td>
 <td>T3 in part</td>
@@ -450,7 +450,7 @@ documentation; source log)</p>
   [TL-04]. Of the shipped files it reads the chat templates; its documentation does not state that it
   analyses shipped Python modelling code [TL-04].</li>
 <li><strong>The Hub's own scans</strong> are platform-side controls (SCRUM-281), not tools an organisation adopts: ClamAV
-  on every file and a pickle-import scan on every pickled upload [HF-05, HF-06], and the Protect AI and
+  on every file smaller than 2 GB and a pickle-import scan on every pickled upload [HF-05, HF-06], and the Protect AI and
   JFrog scanners on public repositories [HF-07, HF-08]. The Hub states that its lists are kept "in a
   best-effort manner" and that the scan "is not 100% foolproof" [HF-06]. Shipped code is reached only by
   the antivirus signatures; to the Hub it is an ordinary file (supply-chain document, Table 4, row T5).</li>
