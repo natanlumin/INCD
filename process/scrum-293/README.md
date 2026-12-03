@@ -16,7 +16,7 @@ ecosystems, derivative contamination at scale).
 
 | Criterion | Where in `scrum293.md` | State |
 |---|---|---|
-| Every threat crossed against every model type | Part 2, Table 2: T1 to T21 × five columns (three rows and two generative qualifiers) | met, proposed |
+| Every threat crossed against every model type | Part 2, Table 2: T1 to T21 × the glossary's three rows; qualifiers in the last column | met, proposed |
 | Every threat crossed against every artefact format | Part 3, Table 3: T1 to T21 × four formats and the engine or container column | met, proposed |
 | Scored for applicability | Part 1: est, emg, ne, na, the first two the report's confidence labels | proposed for Dan |
 | Matrix complete with no unexplained blanks | every cell holds a value; Table 4 gives the basis of every row and the reason for every emg, ne and na; `check293.py` fails on a blank | met |
@@ -25,8 +25,8 @@ ecosystems, derivative contamination at scale).
 | The matrix is the input inventory for ADV-2; no row leaves it without a classification decision | Part 6: twenty-four rows; T1 to T21 and E1 to E3 all classified in SCRUM-294 (24/24, 3 Dec) | met |
 | Dan (0.5d) | the scale and the cells | pending |
 
-Completion check run 3 Dec (`python3 check293.py`): 21 threats and 3 vectors present in every table, 210 threat
-cells and 30 vector cells all valued, every EM source logged and cited, no dashes. Repository checks:
+Completion check run 3 Dec (`python3 check293.py`): 21 threats and 3 vectors present in every table, 168 threat
+cells and 24 vector cells all valued, every EM source logged and cited, no dashes. Repository checks:
 `check_terms.py` 0 hits, `check_refs.py` 0 errors.
 
 ## Decisions
@@ -40,7 +40,8 @@ cells and 30 vector cells all valued, every EM source logged and cited, no dashe
 3. **T1 to T21 keep their numbers and names.** SCRUM-294, SCRUM-295, the report draft and `governing/ids.md`
    already use them; THR-4 adds cells, not ids. The emerging vectors get new ids, E1 to E3.
 4. **Cells follow the owner entries.** Every value is read from the threat's own "applies to" line, label and
-   evidence; where the entry is silent the cell is ne. No new threat evidence is introduced; the six new
+   evidence; where the entry is silent but the mechanism reaches the cell, it is emg; ne only where
+   that reach is itself open (no model type is immune to a threat that acts through training). No new threat evidence is introduced; the six new
    sources (EM-01 to EM-06) serve the emerging outlook only.
 5. **Research cut-off.** Written to 12 October 2026 from the start, moved to 3 December 2026 with the
    whole report; the E3 basis was re-checked on the 3 December pulls (71 per cent) and no cell changed.

@@ -28,7 +28,7 @@ def table(caption, ncells):
 
 threats = {f"T{i}" for i in range(1, 22)}
 vectors = {"E1", "E2", "E3"}
-for caption, n, want in [("**Table 2.", 5, threats), ("**Table 3.", 5, threats), ("**Table 6.", 10, vectors)]:
+for caption, n, want in [("**Table 2.", 3, threats), ("**Table 3.", 5, threats), ("**Table 6.", 8, vectors)]:
     rows = table(caption, n)
     if set(rows) != want:
         errors.append(f"{caption} rows: missing {sorted(want - set(rows))}, extra {sorted(set(rows) - want)}")
@@ -48,7 +48,7 @@ errors += [f"{c} in log, never cited" for c in sorted(log - cited)]
 if re.search("[–—]", s):
     errors.append("em or en dash present")
 
-cells = sum(len(v) for v in table("**Table 2.", 5).values()) + sum(len(v) for v in table("**Table 3.", 5).values())
+cells = sum(len(v) for v in table("**Table 2.", 3).values()) + sum(len(v) for v in table("**Table 3.", 5).values())
 print(f"{len(threats)} threats, {len(vectors)} vectors, {cells} threat cells; {len(log)} EM sources")
 print("\n".join(errors) if errors else "all checks pass")
 sys.exit(1 if errors else 0)
