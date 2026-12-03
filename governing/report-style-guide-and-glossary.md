@@ -182,7 +182,7 @@ well it is supported: by a source, by a weaker source, or by the authors' judgem
   a legend, not on the drawing.
 - Colour: colour-blind-safe palette; bands use the same colours throughout (one colour per band,
   fixed in the shared workspace).
-- No vendor logos; model names as in their model cards.
+- No company logos; model names as in their model cards.
 - Numbering: Figure n and Table n per chapter; cross-references by number, never "below".
 
 ### 3.3 Boxes
