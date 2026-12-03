@@ -22,7 +22,7 @@ ecosystems, derivative contamination at scale).
 | Matrix complete with no unexplained blanks | every cell holds a value; Table 4 gives the basis of every row and the reason for every emg, ne and na; `check293.py` fails on a blank | met |
 | Short forward view on the three named vectors | Part 5: E1 agentic supply chain, E2 MCP and tool ecosystems, E3 derivative contamination at scale | met |
 | Emerging items separated from established ones and labelled with confidence | Part 5: each vector split into established, emerging and forecast; Table 5; E ids kept apart from T ids | met |
-| The matrix is the input inventory for ADV-2; no row leaves it without a classification decision | Part 6: twenty-four rows; T1 to T21 already classified in SCRUM-294; E1 to E3 to be classified there | open until SCRUM-294 adds E1 to E3 |
+| The matrix is the input inventory for ADV-2; no row leaves it without a classification decision | Part 6: twenty-four rows; T1 to T21 and E1 to E3 all classified in SCRUM-294 (24/24, 3 Dec) | met |
 | Dan (0.5d) | the scale and the cells | pending |
 
 Completion check run 3 Dec (`python3 check293.py`): 21 threats and 3 vectors present in every table, 210 threat
@@ -47,11 +47,9 @@ cells and 30 vector cells all valued, every EM source logged and cited, no dashe
 
 ## Hand-offs
 
-- **SCRUM-294 (ADV-2):** add rows E1 to E3 with a disposition, rationale and date; re-check the completeness
-  count against 24. T1 to T21 need no re-keying. Disputed rows T4, T9, T20 now have their matrix cells as
+- **SCRUM-294 (ADV-2):** done 3 Dec: rows E1 to E3 added (E1 theo, E2 demo, E3 theo); completeness 24/24. T1 to T21 need no re-keying. Disputed rows T4, T9, T20 now have their matrix cells as
   evidence.
-- **SCRUM-295 (THR-5):** the "threats addressed" column gains E rows where a control applies (K33 and K34
-  for E2; K16 for E1); the "model type" column can be checked against Table 2.
+- **SCRUM-295 (THR-5):** done 3 Dec: E entries on K4, K16, K22, K27, K28, K30, K34 and M3, M4; the "model type" column can be checked against Table 2.
 - **5.3 threat-to-control coverage (THR-6):** Table 2 crossed with SCRUM-295, Table 4.
 - **Report draft:** 4.5 from Parts 2 to 4, 4.7 from Part 5, through a paste list.
 
