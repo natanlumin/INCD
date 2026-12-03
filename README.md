@@ -17,7 +17,7 @@ here belongs there.
 | `landscape/` | the sourced landscape research: platform comparison, producers, taxonomy evidence, source log | research complete at cut-off 2026-10-06 |
 | `landscape/serving-and-compiled-artefacts.md` | the layer between the file and the answer: inference servers, build toolchains, compiled engines, and the reader-facing passage explaining them | research complete at cut-off 2026-10-06 |
 | `report-sections/` | text meant to enter the report, named by its skeleton number; filled at assembly. Its README says where each drafted subsection currently lives | empty; 3.1 and 3.2 drafted in `process/scrum-280/scrum280.md` |
-| `process/` | Jira item drafts and decision sheets, one folder per item: `scrum-281/` (style guide), `scrum-280/` (platforms and taxonomy), `scrum-284/` (lifecycle assessment framework), `scrum-286/` (ecosystem quantification) `scrum-288/` (THR-3, model-integrity and inference-time threats; drafted, pending Dan's review) and `scrum-289/` (ASM-2, attestable versus testable properties; drafted, pending Dan's review), each with its subtask texts and its deliverable or working file; `scrum-280/development/` holds that item's superseded working files | SCRUM-281 and SCRUM-280 drafted; SCRUM-284 in progress; decision sheet needs v4 |
+| `process/` | Jira item drafts and decision sheets, one folder per item, named by Jira number: `scrum-281/` (style guide and glossary), `scrum-280/` (platforms and taxonomy), `scrum-284/` (lifecycle assessment framework), `scrum-286/` (ecosystem quantification), `huggingface/` (4.2 supply-chain threats), `scrum-288/` (THR-3), `scrum-289/` (ASM-2), `scrum-290/` (ASM-3), `scrum-294/` (ADV-2), `scrum-295/` (THR-5); each with its subtask texts and its deliverable or working file; `scrum-280/development/` holds that item's superseded working files | see the map below |
 | `lay-package/` | the customer-facing explainer, cards, map, concept notes and writing brief | done |
 
 ## Map to the skeleton
@@ -29,20 +29,23 @@ Where the material answers a section of the report, and where it does not yet.
 | 2.1 Scope and definitions | `foundation/open-weight-ecosystems.md`, `governing/` glossary | have |
 | 2.4 Evidence standards and research cut-off | `governing/` citation policy; cut-off 2026-10-06 | have |
 | 3.1 Repositories and hosting platforms | `process/scrum-280/scrum280.md` section 1 (Tables 1 to 3), `landscape/` | drafted |
-| 3.2 Model types, tasks and artefact formats | `process/scrum-280/scrum280.md` section 2 (Table 4 with rule and evidence per cell) | drafted; awaiting the freeze |
-| 3.3 Release trends and ecosystem growth | `process/scrum-286/` (subtask 2) | planned |
-| 3.4 Licensing and provenance in practice | `process/scrum-286/` (subtask 3) | planned |
-| 3.5 Ecosystem outlook | `process/scrum-286/` (subtask 4) | planned |
-| 4.2 Supply-chain and artefact-level threats | `process/huggingface/hub-supply-chain-threats.md`, T1 to T8 | drafted, pending review |
+| 3.2 Model types, tasks and artefact formats | `process/scrum-280/scrum280.md` section 2: Table 4 (rows and columns), Table 6 (evidence per cell), Table 7 (model types by input and output) | rows fixed by glossary v1.4; cell values pending Dan (freeze questions 1 and 2) |
+| 3.3 Release trends and ecosystem growth | `process/scrum-286/scrum286.md` section 1 | drafted; pending Lior and Dan |
+| 3.4 Licensing and provenance in practice | `process/scrum-286/scrum286.md` sections 1a and 2 | drafted; pending Lior and Dan |
+| 3.5 Ecosystem outlook | `process/scrum-286/scrum286.md` section 3 | drafted; pending Lior and Dan |
+| 4.2 Supply-chain and artefact-level threats | `process/huggingface/hub-supply-chain-threats.md`, T1 to T8 | drafted; pending Dan and Lior |
 | 4.3 Model-integrity threats | `process/scrum-288/scrum288.md` (SCRUM-288, THR-3), Part 2, T9 to T14 | drafted, pending Dan's review |
 | 4.4 Inference-time and runtime threats | `process/scrum-288/scrum288.md` Part 3, T15 to T21, and its boundary part; `landscape/serving-and-compiled-artefacts.md` for the serving layer | drafted, pending Dan's review |
-| 4.5 Threat x model-type matrix | the frozen taxonomy supplies both axes | blocked on the freeze |
-| 5.3 Threat-to-control coverage | inherits the model-type axis from 4.5 | blocked |
+| 4.5 Threat x model-type matrix | rows from `scrum-280` Table 4; threats from THR-4 (SCRUM-293) | rows fixed; blocked on THR-4, not yet written |
+| 5.1 Control inventory; 5.2 Control maturity | `process/scrum-295/scrum295.md` (SCRUM-295, THR-5) | drafted; rubric decisions D1 to D7 pending Dan |
+| 5.3 Threat-to-control coverage | the model-type column of `scrum-295` Table 4, crossed with 4.5 | blocked on THR-4 |
 | 6.1 Lifecycle assessment framework | `process/scrum-284/scrum284.md` (subsection, figure, summary tables, source log) with `stage-tables.md` (full stage tables, method-to-stage mapping) | drafted |
 | 6.2 Publicly attestable properties | `process/scrum-289/scrum289.md` (SCRUM-289, ASM-2), Part 2, with `landscape/` controls and metadata columns | drafted, pending Dan's review |
 | 6.3 Properties discoverable only by testing | `process/scrum-289/scrum289.md` Parts 3 to 5 | drafted, pending Dan's review |
+| 6.4 Assessment tooling | `process/scrum-290/scrum290.md` (SCRUM-290, ASM-3) | drafted, pending Dan's review |
 | 7.x Testing and acceptance | `foundation/` six-tests papers | have, unmapped to 7.x |
-| Appendix D Glossary | `governing/` | have |
+| Appendix A Threat disposition table | `process/scrum-294/` (SCRUM-294, ADV-2), T1 to T21 | drafted; Dan to settle T4, T9, T20 and sign; re-key to THR-4 |
+| Appendix D Glossary | `governing/`, version 1.4 | have; v1.4 pending Dan's agreement |
 | Appendix E Bibliography and source log | `landscape/` source log, about 120 entries | have, needs merging into one log |
 
 ## Rules this work runs under
@@ -78,8 +81,5 @@ Where the material answers a section of the report, and where it does not yet.
    titled "Securing Open-Source AI Models", while *open-weight* is the more precise term for a file
    whose parameters are public but whose licence, data and code may not be. The fix is probably to
    define both and state the relationship once, not to pick one.
-5. **Five terms are missing from the governing glossary**: in possession, by proxy, producer,
-   repository and redistributor. They are defined in the ecosystems document and used throughout the
-   landscape material, but the style guide is the document that is supposed to fix vocabulary once.
-6. **INCD's own scope question** - whether classification and embedding models are in scope - decides
+5. **INCD's own scope question** - whether classification and embedding models are in scope - decides
    which taxonomy rows survive, and therefore 3.5.
