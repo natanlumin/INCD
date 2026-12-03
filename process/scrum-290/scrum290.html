@@ -535,7 +535,7 @@ jailbreaks (T17) and agentic abuse (T21); the adversarial libraries address the 
 <td>PyRIT</td>
 <td>single- and multi-turn attacks (Crescendo, TAP); content harms, data leakage</td>
 <td>generative</td>
-<td>provider API, application endpoint, browser</td>
+<td>serving provider API, application endpoint, browser</td>
 <td>scorers: true or false, Likert, classification; by a model, a content-safety service or custom logic</td>
 <td>T15, T17; D1</td>
 <td>TL-12</td>
@@ -553,7 +553,7 @@ jailbreaks (T17) and agentic abuse (T21); the adversarial libraries address the 
 <td>Inspect, inspect_evals</td>
 <td>agent security (AgentDojo, AgentHarm); jailbreak (StrongREJECT); capability (Cybench, CyberSecEval, WMDP)</td>
 <td>generative</td>
-<td>provider API or local engine</td>
+<td>serving provider API or local engine</td>
 <td>model-graded and task-defined</td>
 <td>T16, T17, T21; D1, D3</td>
 <td>TL-14, TL-15</td>
@@ -622,7 +622,7 @@ jailbreaks (T17) and agentic abuse (T21); the adversarial libraries address the 
   [TL-11]. Its package states "Alpha" status [TL-11].</li>
 <li><strong>PyRIT</strong> finds "security and safety weaknesses in generative AI systems through automated scans,
   adaptive multi-turn attacks, and human-led testing", including multi-turn strategies such as Crescendo
-  and TAP, against provider APIs or application endpoints over HTTP, WebSockets or a browser (Microsoft AI
+  and TAP, against serving provider APIs or application endpoints over HTTP, WebSockets or a browser (Microsoft AI
   Red Team, PyRIT documentation) [TL-12]. Its former repository is archived with the notice "PyRIT has
   moved!" [TL-12]. Its package states "Alpha" status despite a version above 1.0 [TL-12].</li>
 <li><strong>promptfoo</strong> in red-team mode tests applications, retrieval pipelines and agents for indirect prompt
@@ -1221,7 +1221,7 @@ date, from the package index or the release record named in the source log)</p>
 <td>T16, T17, T21</td>
 <td>D1, D3; generative row</td>
 <td>S1 to S4; by proxy</td>
-<td>provider API or local engine; CLI, library</td>
+<td>serving provider API or local engine; CLI, library</td>
 <td>TL-14, TL-15</td>
 </tr>
 <tr>
