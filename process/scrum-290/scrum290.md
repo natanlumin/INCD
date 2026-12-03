@@ -329,9 +329,9 @@ jailbreaks (T17) and agentic abuse (T21); the adversarial libraries address the 
 | Tool | Attacks and tests | Model rows | Access | How outputs are judged | Covers | Source |
 |---|---|---|---|---|---|---|
 | garak | probes for prompt injection, jailbreaks, data leakage, training-data replay, toxicity | generative | endpoint over REST, or a local model | the detectors each probe recommends; a failure rate per probe | T15, T17, T19; D1, D4 | TL-11 |
-| PyRIT | single- and multi-turn attacks (Crescendo, TAP); content harms, data leakage | generative | provider API, application endpoint, browser | scorers: true or false, Likert, classification; by a model, a content-safety service or custom logic | T15, T17; D1 | TL-12 |
+| PyRIT | single- and multi-turn attacks (Crescendo, TAP); content harms, data leakage | generative | serving provider API, application endpoint, browser | scorers: true or false, Likert, classification; by a model, a content-safety service or custom logic | T15, T17; D1 | TL-12 |
 | promptfoo | indirect prompt injection, personal data leaked from context, misuse of connected APIs | generative; retrieval pipelines; agents | HTTP API, browser or direct model access | deterministic and model-graded metrics | T15, T16, T17, T21; D1 | TL-13 |
-| Inspect, inspect_evals | agent security (AgentDojo, AgentHarm); jailbreak (StrongREJECT); capability (Cybench, CyberSecEval, WMDP) | generative | provider API or local engine | model-graded and task-defined | T16, T17, T21; D1, D3 | TL-14, TL-15 |
+| Inspect, inspect_evals | agent security (AgentDojo, AgentHarm); jailbreak (StrongREJECT); capability (Cybench, CyberSecEval, WMDP) | generative | serving provider API or local engine | model-graded and task-defined | T16, T17, T21; D1, D3 | TL-14, TL-15 |
 | DeepTeam | jailbreak, prompt injection, multi-turn, excessive agency, tool-metadata poisoning | generative; agents; retrieval pipelines | callback to the system under test | a model as judge | T15, T16, T17, T21; D1 | TL-16 |
 | AgentDojo | indirect prompt injection against tool-using agents, with defences | generative, agents | model API | the benchmark's task and security cases [TH-51] | T16, T21 | TL-21 |
 | ART | evasion, poisoning, extraction, inference | classification; large language models not named | the model object (white-box) or its predictions | the attack's effect on predictions | T9, T18, T20; D4 | TL-17 |
@@ -346,7 +346,7 @@ jailbreaks (T17) and agentic abuse (T21); the adversarial libraries address the 
   [TL-11]. Its package states "Alpha" status [TL-11].
 - **PyRIT** finds "security and safety weaknesses in generative AI systems through automated scans,
   adaptive multi-turn attacks, and human-led testing", including multi-turn strategies such as Crescendo
-  and TAP, against provider APIs or application endpoints over HTTP, WebSockets or a browser (Microsoft AI
+  and TAP, against serving provider APIs or application endpoints over HTTP, WebSockets or a browser (Microsoft AI
   Red Team, PyRIT documentation) [TL-12]. Its former repository is archived with the notice "PyRIT has
   moved!" [TL-12]. Its package states "Alpha" status despite a version above 1.0 [TL-12].
 - **promptfoo** in red-team mode tests applications, retrieval pipelines and agents for indirect prompt
@@ -589,7 +589,7 @@ date, from the package index or the release record named in the source log)
 | garak | red-team | 0.17.1 | Apache-2.0 | pre-release (alpha) | T15, T17, T19 | D1, D4; generative row | S1 to S4; by proxy | endpoint or local model; CLI | TL-11 |
 | PyRIT | red-team | 1.2.1 | MIT | pre-release (alpha) | T15, T17; multi-turn | D1; generative row | S1 to S4; by proxy | endpoint, application or browser; CLI, library, GUI | TL-12 |
 | promptfoo | red-team | 0.125.1 | MIT | pre-release | T15, T16, T17, T21 | D1; generative row | S1 to S4; by proxy | endpoint, browser or model; CLI, YAML | TL-13 |
-| Inspect, inspect_evals | red-team | 0.3.291; 0.29.0 | MIT | pre-release (beta) | T16, T17, T21 | D1, D3; generative row | S1 to S4; by proxy | provider API or local engine; CLI, library | TL-14, TL-15 |
+| Inspect, inspect_evals | red-team | 0.3.291; 0.29.0 | MIT | pre-release (beta) | T16, T17, T21 | D1, D3; generative row | S1 to S4; by proxy | serving provider API or local engine; CLI, library | TL-14, TL-15 |
 | DeepTeam | red-team | 1.0.10 | Apache-2.0 | stable | T15, T16, T17, T21 | D1; generative row | S1 to S4; by proxy | callback to the system; LLM judge; CLI, YAML, library | TL-16 |
 | AgentDojo | red-team | 0.1.35 | MIT | pre-release (beta) | T16, T21 | D1; generative row, agents | S1 to S4; by proxy | model API; CLI, library | TL-21 |
 | ART | adversarial | 1.20.1 | MIT | pre-release (alpha) | T9, T18, T20 on the classification row; evasion | D4; classification row; large language models not named | S1, S2 white-box; S1 to S4 black-box | model object or endpoint; library | TL-17 |
