@@ -25,6 +25,7 @@ S288 = "process/scrum-288/scrum288.md"
 S289 = "process/scrum-289/scrum289.md"
 S284 = "process/scrum-284/stage-tables.md"
 S295 = "process/scrum-295/scrum295.md"
+S293 = "process/scrum-293/scrum293.md"
 
 
 def files(dirs):
@@ -58,6 +59,8 @@ def owner_ids():
     o["F"] = set(re.findall(r"^\| (F\d) [a-z]", s284, re.M))
     o["K"] = set(re.findall(r"^\| (K\d+) \|", s295[s295.index("**Table 4."):s295.index("**Table 5.")], re.M))
     o["M"] = set(re.findall(r"^\| (M\d+) \|", s295[s295.index("**Table 5."):], re.M))
+    s293 = text(S293)
+    o["E"] = set(re.findall(r"^\| (E\d+) [A-Za-z]", s293[s293.index("**Table 6."):], re.M))
     return o
 
 
@@ -73,17 +76,18 @@ def main():
     info = "--info" in sys.argv
     errors, notes = [], []
     o = owner_ids()
-    for k in "TCPDQeFKM":
+    for k in "TCPDQeFKME":
         if not o[k]:
             errors.append(f"owner table for {k} not found (ids.md out of date?)")
 
     # 1 and 2: ids and labels
     pat = {"T": r"(?<![.\w])T(\d{1,2})\b", "C": r"\bC(\d+)\b", "K": r"\bK(\d+)\b", "M": r"\bM(\d+)\b",
-           "P": r"\bP(\d+)\b", "D": r"\bD(\d+)\b", "F": r"\bF(\d)\b", "Q": r"\bQ(\d\.\d+)\b", "e": r"\be(\d\.\d+)\b"}
+           "P": r"\bP(\d+)\b", "D": r"\bD(\d+)\b", "F": r"\bF(\d)\b", "Q": r"\bQ(\d\.\d+)\b", "e": r"\be(\d\.\d+)\b",
+           "E": r"\bE(\d+)\b"}
     # ids that are cited only where the set's owner is named nearby; elsewhere the letter means something else
     context = {"C": r"C1 to C18|C\d+ \(|Hub|control", "K": r"K\d+|control", "M": r"missing|M\d+ ",
                "P": r"propert|P1 to P6|SCRUM-289", "D": r"propert|D1 to D5|SCRUM-289|discoverable",
-               "F": r"famil|F1 to F4"}
+               "F": r"famil|F1 to F4", "E": r"vector|emerging|E1 to E3|agentic|MCP|derivative contamination"}
     names = {}
     for t, (full, short) in o["T"].items():
         for n in {full, short}:
@@ -145,7 +149,7 @@ def main():
     # 4: symbol tables
     owner_word = {"T1": "SCRUM-288|supply-chain|hub-supply-chain|threats document", "T9": "SCRUM-288",
                   "P": "SCRUM-289", "D": "SCRUM-289", "S": "SCRUM-284", "Q": "SCRUM-284", "e": "SCRUM-284",
-                  "F": "SCRUM-284", "K": "SCRUM-295", "M": "SCRUM-295", "C": "supply-chain|hub-supply-chain|Hub"}
+                  "F": "SCRUM-284", "E": "SCRUM-293", "K": "SCRUM-295", "M": "SCRUM-295", "C": "supply-chain|hub-supply-chain|Hub"}
     for p in files(["process"]):
         s = p.read_text()
         if "## Symbols from outside" not in s:

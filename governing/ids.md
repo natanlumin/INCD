@@ -21,9 +21,11 @@ owner tables listed below; a new set needs a line there too.
 | P1 to P6 | attestable properties | SCRUM-289 (`process/scrum-289/scrum289.md`) | Part 2; Part 4, Table 3 | 6.2 |
 | D1 to D5 | properties discoverable only by testing | SCRUM-289 | Part 3; Part 4, Table 3 | 6.3 |
 | K1 to K35 | controls in the inventory | SCRUM-295 (`process/scrum-295/scrum295.md`) | Part 4, Table 4 (evidence in Table 3) | 5.1, 5.2 |
+| E1 to E3 | emerging vectors: agentic supply chain, MCP and tool ecosystems, derivative contamination at scale | SCRUM-293 (`process/scrum-293/scrum293.md`) | Part 5, Tables 5 and 6 | 4.7 |
+| est, emg, ne, na | applicability values of the threat matrix | SCRUM-293 | Part 1 | 4.5 |
 | M1 to M10 | missing controls | SCRUM-295 | Part 5, Table 5 | 5.1, 9.1, 9.2 |
 | Table 9 tools; maturity grades | assessment tools and their grades | SCRUM-290 (`process/scrum-290/scrum290.md`) | Table 9, Table 10 | 6.4 |
-| source ids (HF-, SC-, SV-, TX-, LC-, KG-, MS-, GH-, CG-, PR-, TH-, TL-, CT-, EC-, LD-, SG-, RV- and others) | dated sources | the document that first cites the source | that document's source log; the report's Appendix E merges them | Appendix E |
+| source ids (EM-, HF-, SC-, SV-, TX-, LC-, KG-, MS-, GH-, CG-, PR-, TH-, TL-, CT-, EC-, LD-, SG-, RV- and others) | dated sources | the document that first cites the source | that document's source log; the report's Appendix E merges them | Appendix E |
 
 ## Short labels
 

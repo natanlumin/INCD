@@ -17,7 +17,7 @@ here belongs there.
 | `landscape/` | the sourced landscape research: platform comparison, producers, taxonomy evidence, source log | research read 2026-10-06, before the cut-off 2026-10-12 |
 | `landscape/serving-and-compiled-artefacts.md` | the layer between the file and the answer: inference servers, build toolchains, compiled engines, and the reader-facing passage explaining them | research read 2026-10-06, before the cut-off 2026-10-12 |
 | `report-sections/` | text meant to enter the report, named by its skeleton number; filled at assembly. Its README says where each drafted subsection currently lives | empty; 3.1 and 3.2 drafted in `process/scrum-280/scrum280.md` |
-| `process/` | Jira item drafts and decision sheets, one folder per item, named by Jira number: `scrum-281/` (style guide and glossary), `scrum-280/` (platforms and taxonomy), `scrum-284/` (lifecycle assessment framework), `scrum-286/` (ecosystem quantification), `huggingface/` (4.2 supply-chain threats), `scrum-288/` (THR-3), `scrum-289/` (ASM-2), `scrum-290/` (ASM-3), `scrum-294/` (ADV-2), `scrum-295/` (THR-5); each with its subtask texts and its deliverable or working file; `scrum-280/development/` holds that item's superseded working files | see the map below |
+| `process/` | Jira item drafts and decision sheets, one folder per item, named by Jira number: `scrum-281/` (style guide and glossary), `scrum-280/` (platforms and taxonomy), `scrum-284/` (lifecycle assessment framework), `scrum-286/` (ecosystem quantification), `huggingface/` (4.2 supply-chain threats), `scrum-288/` (THR-3), `scrum-289/` (ASM-2), `scrum-290/` (ASM-3), `scrum-293/` (THR-4), `scrum-294/` (ADV-2), `scrum-295/` (THR-5); each with its subtask texts and its deliverable or working file; `scrum-280/development/` holds that item's superseded working files | see the map below |
 | `lay-package/` | the customer-facing explainer, cards, map, concept notes and writing brief | done |
 
 ## Map to the skeleton
@@ -36,9 +36,9 @@ Where the material answers a section of the report, and where it does not yet.
 | 4.2 Supply-chain and artefact-level threats | `process/huggingface/hub-supply-chain-threats.md`, T1 to T8 | drafted; pending Dan and Lior |
 | 4.3 Model-integrity threats | `process/scrum-288/scrum288.md` (SCRUM-288, THR-3), Part 2, T9 to T14 | drafted, pending Dan's review |
 | 4.4 Inference-time and runtime threats | `process/scrum-288/scrum288.md` Part 3, T15 to T21, and its boundary part; `landscape/serving-and-compiled-artefacts.md` for the serving layer | drafted, pending Dan's review |
-| 4.5 Threat x model-type matrix | rows from `scrum-280` Table 4; threats from THR-4 (SCRUM-293) | rows fixed; blocked on THR-4, not yet written |
+| 4.5 Threat x model-type matrix; 4.7 Emerging and forecast threats | `process/scrum-293/scrum293.md` (SCRUM-293, THR-4), Parts 2 to 5 | drafted 3 Dec as a tentative chapter; scale and cells proposed for Dan |
 | 5.1 Control inventory; 5.2 Control maturity | `process/scrum-295/scrum295.md` (SCRUM-295, THR-5) | drafted; rubric decisions R1 to R7 pending Dan |
-| 5.3 Threat-to-control coverage | the model-type column of `scrum-295` Table 4, crossed with 4.5 | blocked on THR-4 |
+| 5.3 Threat-to-control coverage | the model-type column of `scrum-295` Table 4, crossed with SCRUM-293 Table 2 | inputs drafted; not yet written |
 | 6.1 Lifecycle assessment framework | `process/scrum-284/scrum284.md` (subsection, figure, summary tables, source log) with `stage-tables.md` (full stage tables, method-to-stage mapping) | drafted |
 | 6.2 Publicly attestable properties | `process/scrum-289/scrum289.md` (SCRUM-289, ASM-2), Part 2, with `landscape/` controls and metadata columns | drafted, pending Dan's review |
 | 6.3 Properties discoverable only by testing | `process/scrum-289/scrum289.md` Parts 3 to 5 | drafted, pending Dan's review |
